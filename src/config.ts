@@ -10,7 +10,7 @@ export const INSTAGRAM = "";
 export const META_PIXEL_ID: string | null = null;
 
 /** Dirección pública de la web (Open Graph y canónica). Cambiar cuando esté truki.com.ar. */
-export const SITIO = "https://existenciallag.github.io/truki-web";
+export const SITIO = "https://lagcito.github.io/truki-web";
 
 /** La web puede vivir en una subcarpeta (GitHub Pages: /truki-web). Todo link interno pasa por acá. */
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
