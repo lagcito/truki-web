@@ -40,7 +40,7 @@ const { juegos, titulo, detalle } = Astro.props;
 
 <style>
   .gondola { margin-top: 34px; }
-  .cartelito { font-family: var(--f-mano); font-size: 26px; font-weight: 700; margin: 0 0 -6px 8px; display: inline-block; transform: rotate(-2deg); }
+  .cartelito { font-family: var(--f-mano); font-size: 26px; font-weight: 700; margin: 0 0 -6px 8px; display: inline-block; }
   .cartelito small { font-weight: 500; color: var(--gris); font-size: inherit; }
   .deslizar { overflow-x: auto; padding: 24px 4px 4px; scrollbar-width: thin; }
   .fila { display: flex; gap: clamp(28px, 3vw, 40px); padding-left: 22px; padding-right: 40px; min-width: max-content; }
@@ -48,12 +48,12 @@ const { juegos, titulo, detalle } = Astro.props;
   .arriba { align-items: flex-end; padding-top: 26px; }
   .abajo { padding-top: 14px; padding-bottom: 8px; }
   .lugar { width: clamp(150px, 17vw, 190px); flex: none; position: relative; }
-  .arriba .lugar:nth-child(4n+1) .objeto { transform: rotate(-2deg); }
-  .arriba .lugar:nth-child(4n+2) .objeto { transform: rotate(1.5deg); }
+  .arriba .lugar:nth-child(4n+1) .objeto { transform: rotate(-1deg); }
+  .arriba .lugar:nth-child(4n+2) .objeto { transform: rotate(.5deg); }
   .arriba .lugar:nth-child(4n+3) .objeto { transform: rotate(-.5deg); }
-  .arriba .lugar:nth-child(4n) .objeto { transform: rotate(2.5deg); }
+  .arriba .lugar:nth-child(4n) .objeto { transform: rotate(1deg); }
   .arriba .objeto:hover { transform: translateY(-10px) rotate(0); }
-  .lugar .estrella { position: absolute; right: -26px; top: -26px; transform: rotate(10deg); z-index: 3; pointer-events: none; }
+  .lugar .estrella { position: absolute; right: -26px; top: -26px; transform: rotate(6deg); z-index: 3; pointer-events: none; }
   .lugar .sello { position: absolute; left: -16px; bottom: 18px; z-index: 3; pointer-events: none; }
   /* Debajo de la tabla: escrito a mano, cada uno un poco corrido, como etiquetas pegadas a mano */
   .abajo .lugar:nth-child(odd) { padding-left: 4px; }

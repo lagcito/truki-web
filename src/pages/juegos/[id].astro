@@ -76,7 +76,7 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
   .ficha .envoltura { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; padding-block: 64px 40px; }
   @media (max-width: 820px) { .ficha .envoltura { grid-template-columns: 1fr; } .foto { max-width: 340px; } }
   .foto { position: relative; padding: 0 20px 30px; }
-  .foto .objeto { transform: rotate(-2.5deg); }
+  .foto .objeto { transform: rotate(-1deg); }
   .foto .estrella { position: absolute; right: -10px; top: -30px; transform: rotate(12deg); }
   .foto .tapa { position: absolute; left: -10px; right: -10px; bottom: 0; height: 30px; background: linear-gradient(var(--madera-clara) 0 9px, var(--madera) 9px, var(--madera-osc)); border-radius: 2px; z-index: -1; }
   .texto { display: flex; flex-direction: column; gap: 22px; }

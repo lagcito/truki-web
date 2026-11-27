@@ -45,10 +45,10 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
       {GONDOLAS.map((g) => (
         <Estante juegos={JUEGOS.filter((j) => j.gondola === g.id)} titulo={g.nombre} detalle={g.detalle}>
           {g.id === "solo" && (
-            <div class="cartel-estante">
+            <div class="cartel-estante pizarrita">
               <h3>Llevá los dos</h3>
               <p>Faro y Salamanca, para las noches de escribir.</p>
-              <span class="ahora">{plata(paraVos.precio)}</span>
+              <span class="ahora tiza-amarilla">{plata(paraVos.precio)}</span>
               <Llevar item={paraVos} texto="llevalos" conPrecio={false} />
             </div>
           )}
@@ -84,7 +84,7 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
 <style>
   .portada .envoltura { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-block: 56px 0; }
   @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } }
-  .pizarron { background: var(--pizarron); color: #EEF0E8; border: 14px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 60px rgba(0,0,0,.45), 6px 10px 0 rgba(0,0,0,.1); padding: 22px 26px 24px; font-family: var(--f-mano); transform: rotate(-1deg); margin-bottom: 36px; }
+  .pizarron { background: var(--pizarron); color: #EEF0E8; border: 14px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 60px rgba(0,0,0,.45), 6px 10px 0 rgba(0,0,0,.1); padding: 22px 26px 24px; font-family: var(--f-mano); margin-bottom: 36px; }
   .pizarron h1 { font-weight: 700; font-size: clamp(42px, 6vw, 66px); line-height: .95; }
   .pizarron h1 span { color: var(--amarillo); }
   .bajada { font-size: 26px; margin: 12px 0 18px; opacity: .9; line-height: 1.15; }
@@ -108,10 +108,10 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
   @media (max-width: 600px) { .mostrador-portada { height: 250px; } .mostrador-portada img { width: 104px; } .globo { bottom: 140px; font-size: 22px; } .mostrador-portada img:nth-of-type(3) { display: none; } }
   @keyframes asoma { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
 
-  .cartel-estante { align-self: center; position: relative; width: 210px; flex: none; background: var(--rosa-fluo); padding: 20px 18px 18px; clip-path: var(--rasgado); transform: rotate(-3deg); filter: drop-shadow(0 4px 3px rgba(0,0,0,.2)); }
-  .cartel-estante h3 { font-family: var(--f-fibron); font-weight: 400; font-size: 26px; line-height: 1; }
-  .cartel-estante p { margin: 6px 0; font-size: 14px; }
-  .cartel-estante .ahora { font-family: var(--f-fibron); font-size: 34px; display: block; }
+  .cartel-estante { align-self: center; width: 210px; flex: none; }
+  .cartel-estante h3 { font-size: 30px; }
+  .cartel-estante p { margin: 6px 0; font-size: 20px; line-height: 1.1; }
+  .cartel-estante .ahora { font-size: 40px; font-weight: 700; display: block; line-height: 1; margin-bottom: 6px; }
 
   .zona-mostrador { margin-top: 56px; background: var(--noche); color: var(--papel); padding-block: 56px 64px; }
 </style>

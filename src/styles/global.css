@@ -28,7 +28,6 @@
   --f-mano: "Caveat", "Bradley Hand", cursive;
   --f-ticket: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --rasgado: polygon(0% 8%, 4% 0%, 9% 6%, 15% 1%, 22% 7%, 30% 2%, 38% 6%, 46% 0%, 55% 5%, 63% 1%, 71% 7%, 79% 2%, 87% 6%, 94% 0%, 100% 5%, 99% 50%, 100% 94%, 93% 100%, 85% 94%, 77% 99%, 68% 93%, 59% 100%, 50% 95%, 41% 100%, 33% 94%, 24% 99%, 16% 93%, 8% 100%, 0% 95%, 1% 50%);
   --estrella: polygon(50% 0%, 61% 12%, 77% 6%, 79% 22%, 95% 25%, 88% 40%, 100% 50%, 88% 60%, 95% 75%, 79% 78%, 77% 94%, 61% 88%, 50% 100%, 39% 88%, 23% 94%, 21% 78%, 5% 75%, 12% 60%, 0% 50%, 12% 40%, 5% 25%, 21% 22%, 23% 6%, 39% 12%);
   --ancho: 1120px;
   color-scheme: light;
@@ -47,7 +46,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 .envoltura { max-width: var(--ancho); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.pared { background-color: var(--pared); background-image: linear-gradient(90deg, rgba(28,26,30,.07) 1px, transparent 1px), linear-gradient(rgba(28,26,30,.07) 1px, transparent 1px); background-size: 44px 44px; }
+.pared { background-color: var(--pared); }
 .seccion { padding-block: 64px 20px; }
 section[id] { scroll-margin-top: 20px; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -59,15 +58,19 @@ section[id] { scroll-margin-top: 20px; }
 .lapiz { font-family: var(--f-mano); font-size: 22px; line-height: 1; color: var(--gris); text-decoration: underline; text-underline-offset: 4px; }
 .lapiz:hover { color: var(--tinta); }
 
-/* ---------- carteles de papel rasgado con cinta ---------- */
-.con-cinta { position: relative; display: inline-block; }
-.cinta { position: absolute; width: 70px; height: 22px; background: rgba(255,240,180,.8); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.con-cinta > .cinta { top: -8px; left: 22px; transform: rotate(-8deg); z-index: 2; }
-.rotulo { display: inline-block; background: #FFFDF6; clip-path: var(--rasgado); padding: 18px 28px 16px; transform: rotate(-1.5deg); filter: drop-shadow(0 3px 2px rgba(0,0,0,.15)); }
-.rotulo h2, .rotulo h1 { font-family: var(--f-fibron); font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); line-height: 1; }
-.rotulo p { font-family: var(--f-mano); font-size: 22px; line-height: 1.1; margin-top: 4px; color: var(--gris); max-width: 36ch; }
-.rotulo.amarillo { background: var(--amarillo); }
-.rotulo.amarillo p { color: #4A3F1C; }
+/* ---------- títulos pintados en la pared ---------- */
+.rotulo h2, .rotulo h1 { font-family: var(--f-fibron); font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1; color: var(--tinta); }
+.rotulo p { font-family: var(--f-mano); font-size: 24px; line-height: 1.1; margin-top: 6px; color: var(--gris); max-width: 40ch; }
+.rotulo.amarillo h2, .rotulo.amarillo h1 { color: var(--amarillo); }
+.rotulo.amarillo p { color: #CFC7BB; }
+
+/* ---------- pizarrita: pizarra chica con marco de madera, escrita con tiza ---------- */
+.pizarrita { background: var(--pizarron); color: #EEF0E8; border: 10px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 40px rgba(0,0,0,.45), 0 10px 16px -8px rgba(0,0,0,.4); padding: 18px 20px 18px; font-family: var(--f-mano); }
+.pizarrita h3, .pizarrita h1 { font-family: var(--f-mano); font-weight: 700; line-height: 1; }
+.pizarrita a { text-decoration: none; }
+.pizarrita .tiza-amarilla { color: var(--amarillo); }
+.pizarrita .tachado { text-decoration: line-through; text-decoration-color: rgba(238,240,232,.7); opacity: .7; }
+.pizarrita .llevar { color: #EEF0E8; text-decoration-color: rgba(238,240,232,.5); }
 
 /* ---------- estrella fluo de precio y sello ---------- */
 .estrella { width: 96px; height: 96px; display: grid; place-items: center; background: var(--fluo); clip-path: var(--estrella); font-family: var(--f-fibron); font-size: 22px; line-height: 1; text-align: center; color: var(--tinta); }
@@ -89,4 +92,4 @@ section[id] { scroll-margin-top: 20px; }
 .tabla { height: 30px; position: relative; background: linear-gradient(var(--madera-clara) 0 9px, var(--madera) 9px, var(--madera-osc)); border-radius: 2px; box-shadow: 0 14px 18px -10px rgba(0,0,0,.45); }
 
 /* ---------- aviso flotante ---------- */
-.aviso-flotante { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) rotate(-1deg); z-index: 50; background: var(--fluo); color: var(--tinta); padding: 14px 22px; font-family: var(--f-mano); font-size: 24px; line-height: 1.1; clip-path: var(--rasgado); filter: drop-shadow(0 4px 4px rgba(0,0,0,.2)); max-width: calc(100% - 32px); text-align: center; }
+.aviso-flotante { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; background: var(--pizarron); color: #EEF0E8; border: 6px solid var(--madera); border-radius: 3px; padding: 12px 20px; font-family: var(--f-mano); font-size: 24px; line-height: 1.1; box-shadow: 0 8px 16px rgba(0,0,0,.3); max-width: calc(100% - 32px); text-align: center; }
