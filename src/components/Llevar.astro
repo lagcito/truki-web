@@ -1,5 +1,5 @@
 ---
-// Botón de compra con forma de etiqueta de precio. Lleva al carrito de Tiendanube (cart-link).
+// Botón de compra. Lleva al carrito de Tiendanube (cart-link).
 // Si el producto todavía no está cargado en la tienda, avisa en vez de llevar a un link roto.
 import { linkCompra, plata } from "../data/productos";
 
@@ -8,11 +8,12 @@ interface Props {
   texto?: string;
   conPrecio?: boolean;
   grande?: boolean;
+  amarillo?: boolean;
 }
-const { item, texto = "Llevalo", conPrecio = true, grande = false } = Astro.props;
+const { item, texto = "Comprar", conPrecio = false, grande = false, amarillo = false } = Astro.props;
 const href = linkCompra(item);
 ---
-<a class:list={["llevar", { grande }]} href={href ?? "#"} data-pendiente={href ? undefined : ""} data-producto={item.id} data-precio={item.precio}>
+<a class:list={["llevar", { grande, amarillo }]} href={href ?? "#"} data-pendiente={href ? undefined : ""} data-producto={item.id} data-precio={item.precio}>
   <span class="t">{texto}</span>
   {conPrecio && <span class="p">{plata(item.precio)}</span>}
 </a>

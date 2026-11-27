@@ -1,0 +1,25 @@
+---
+// Una mano de cartas abierta en abanico. Se abre al cargar; cada carta sube al pasar.
+import { r } from "../config";
+interface Props { ids: string[]; ancho?: number; abertura?: number }
+const { ids, ancho = 170, abertura = 11 } = Astro.props;
+const centro = (ids.length - 1) / 2;
+---
+<div class="mano" style={`--ancho:${ancho}px`} aria-hidden="true">
+  {ids.map((id, i) => {
+    const g = (i - centro) * abertura;
+    return (
+      <div class="naipe" style={`--g:${g}deg; --i:${i}; z-index:${i}`}>
+        <img src={r(`/img/${id}@2x.webp`)} alt="" width="880" height="1200" />
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .mano { position: relative; height: calc(var(--ancho) * 2.05); display: flex; justify-content: center; align-items: flex-end; }
+  .naipe { position: absolute; bottom: 12px; width: var(--ancho); transform-origin: 50% 165%; transform: rotate(var(--g)); transition: transform .4s cubic-bezier(.3,1.3,.5,1); animation: abrir .9s cubic-bezier(.2,.9,.3,1.1) both; animation-delay: calc(var(--i) * 60ms); }
+  .naipe img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 26px -10px rgba(0,0,0,.4); }
+  .naipe:hover { transform: rotate(var(--g)) translateY(-40px); z-index: 20 !important; }
+  @keyframes abrir { from { transform: rotate(0deg) translateY(40px); } }
+</style>

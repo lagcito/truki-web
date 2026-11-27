@@ -1,8 +1,8 @@
 # truki-web
 
-La web de Truki Games: el **Almacén Truki**. Es un sitio estático hecho con Astro. Se cobra con
+La web de Truki Games, en el estilo **«La mesa»** (elegido el 2026-11-27): minimalista, con las cartas reales que se abren en abanico y se inclinan en 3D. Es un sitio estático hecho con Astro. Se cobra con
 Tiendanube: cada juego y cada combo tiene un link que lo agrega al carrito de la tienda.
-Decisiones en `../truki-market/docs/VENTA_ARGENTINA.md` y el boceto en `../truki-market/web-boceto/almacen/`.
+Decisiones en `../truki-market/docs/VENTA_ARGENTINA.md`. Estilos comparados: https://claude.ai/artifact/Dh8UFGWKoFDUhLuMcSw5hE (el 4, «Colectivo», queda como posible variación).
 
 **En línea:** https://lagcito.github.io/truki-web/ (GitHub Pages, se publica sola con cada push a `main`).
 
@@ -19,7 +19,7 @@ Requiere Node 22.12 o más nuevo (Astro 6).
 
 | Ruta | Qué es |
 |---|---|
-| `/` | Portada con pizarrón, estantes, mostrador con 4 minijuegos, combos, cómo se compra, yapa |
+| `/` | Portada con la mano de cartas, los 10 juegos con filtros, 4 minijuegos, combos, cómo se compra y Herencia de regalo |
 | `/juegos/<id>` | Un juego: descripción, qué trae, link para llevarlo, minijuego si tiene, combos. Es el destino de los anuncios |
 | `/combos/<id>` | Un combo, con todos sus juegos en el estante |
 

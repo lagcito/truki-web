@@ -1,122 +1,104 @@
 ---
-import { r } from "../config";
 import Base from "../layouts/Base.astro";
 import Rotulo from "../components/Rotulo.astro";
-import Estante from "../components/Estante.astro";
+import Mano from "../components/Mano.astro";
+import Tarjeta from "../components/Tarjeta.astro";
 import Mostrador from "../components/Mostrador.astro";
 import Combos from "../components/Combos.astro";
 import ComoSeCompra from "../components/ComoSeCompra.astro";
-import Yapa from "../components/Yapa.astro";
-import Bichito from "../components/Bichito.astro";
-import Llevar from "../components/Llevar.astro";
 import Confianza from "../components/Confianza.astro";
-import { COMBOS, GONDOLAS, JUEGOS, plata, precioSuelto, juego } from "../data/productos";
+import Yapa from "../components/Yapa.astro";
+import { COMBOS, JUEGOS, plata } from "../data/productos";
+import { r } from "../config";
 
 const destacado = COMBOS.find((c) => c.id === "sobremesa-de-fiestas")!;
-const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
+const FILTROS = [
+  { id: "todos", t: "Todos" },
+  { id: "rapidos", t: "Para la sobremesa" },
+  { id: "grupo", t: "Para grupos grandes" },
+  { id: "solo", t: "Para una persona" },
+  { id: "probar", t: "Se prueban online" },
+];
 ---
-<Base titulo="Truki · juegos de acá para imprimir en casa" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Probalos antes de comprar.">
-  <section class="portada" aria-label="Portada">
-    <div class="envoltura">
-      <div class="pizarron">
-        <h1>Juegos de acá<br /><span>para imprimir</span> en casa</h1>
-        <p class="bajada">Comprás, te llega el PDF, lo imprimís y esta noche se juega. Antes de llevarlo, lo probás en el mostrador.</p>
-        <div class="hoy">
-          <span class="que">Hoy</span>
-          <a class="nombre" href={r(`/combos/${destacado.id}`)}>{destacado.nombre}</a>
-          <span class="precio">{plata(destacado.precio)}</span>
-          <span class="detalle">{destacado.items.map((id) => juego(id).nombre).join(", ")}. <s>{plata(precioSuelto(destacado))}</s> sueltos</span>
-        </div>
-        <div class="ctas"><Llevar item={destacado} texto="Llevá el combo" conPrecio={false} grande /><a class="lapiz" href="#probar">o probá un juego gratis</a></div>
-      </div>
-      <div class="mostrador-portada" aria-hidden="true">
-        <img src={r("/img/pulseada.webp")} alt="" width="440" height="600" />
-        <img src={r("/img/lunfardo.webp")} alt="" width="440" height="600" />
-        <img src={r("/img/herencia.webp")} alt="" width="440" height="600" />
-        <Bichito class="bichito" />
-        <div class="globo">¿Qué va a llevar?</div>
-        <div class="tapa"></div>
+<Base titulo="Truki · juegos de acá para imprimir en casa" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Probalos gratis antes de comprar.">
+  <section class="hero envoltura">
+    <div class="texto">
+      <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>
+      <h1>Juegos de acá para imprimir en casa.</h1>
+      <p>Diez juegos de cartas y de mesa en PDF, hechos en Buenos Aires. Comprás, te llega al mail, lo imprimís y esta noche se juega.</p>
+      <div class="ctas">
+        <a class="llevar grande" href="#juegos">Ver los juegos</a>
+        <a class="lapiz" href="#probar">Probá uno gratis</a>
       </div>
     </div>
+    <Mano ids={["lunfardo", "pulseada", "herencia", "sabotaje", "faro"]} />
   </section>
 
   <Confianza />
 
-  <section class="seccion" id="estante">
-    <div class="envoltura">
-      <Rotulo ceja="10 juegos" titulo="El estante" bajada="Cada juego es un PDF listo para imprimir en A4. Los que dicen «se prueba online» los podés jugar acá antes de comprarlos." />
-      {GONDOLAS.map((g) => (
-        <Estante juegos={JUEGOS.filter((j) => j.gondola === g.id)} titulo={g.nombre} detalle={g.detalle}>
-          {g.id === "solo" && (
-            <div class="cartel-estante pizarrita">
-              <h3>Llevá los dos</h3>
-              <p>Faro y Salamanca, para las noches de escribir.</p>
-              <span class="ahora tiza-amarilla">{plata(paraVos.precio)}</span>
-              <Llevar item={paraVos} texto="Llevá los dos" conPrecio={false} />
-            </div>
-          )}
-        </Estante>
-      ))}
+  <section class="seccion envoltura" id="juegos">
+    <div class="cabeza-seccion">
+      <Rotulo ceja="10 juegos" titulo="Los juegos" bajada="Cada uno es un PDF listo para imprimir en A4. Pasá el mouse por las cartas." />
+      <div class="filtros" role="group" aria-label="Filtrar juegos">
+        {FILTROS.map((f, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-filtro={f.id}>{f.t}</button>)}
+      </div>
+    </div>
+    <div class="grilla" id="grilla">
+      {JUEGOS.map((j) => <Tarjeta j={j} />)}
     </div>
   </section>
 
-  <section class="zona-mostrador" id="probar">
-    <div class="envoltura">
-      <Rotulo ceja="Gratis, sin registrarte" titulo="Probá antes de llevar" bajada="Elegí un juego del mostrador. Es una muestra con el contenido real del juego." amarillo />
-    </div>
-    <Mostrador juegos={["lunfardo", "pulseada", "faro", "salamanca"]} />
-  </section>
-
-  <section class="seccion" id="combos">
-    <div class="envoltura">
-      <Rotulo ceja="Más barato que suelto" titulo="Combos" bajada="Juegos armados por ocasión." />
-      <Combos combos={COMBOS} />
+  <section class="seccion envoltura" id="probar">
+    <div class="oscuro">
+      <Rotulo ceja="Gratis, sin registrarte" titulo="Probá antes de comprar" bajada="Una muestra de cada juego, con su contenido real." oscuro />
+      <Mostrador juegos={["lunfardo", "pulseada", "faro", "salamanca"]} />
     </div>
   </section>
 
-  <section class="seccion" id="compra">
-    <div class="envoltura">
-      <Rotulo ceja="Preguntas frecuentes" titulo="Cómo se compra" bajada="Un ticket de ejemplo y lo que siempre preguntan en el mostrador." />
-      <ComoSeCompra />
-    </div>
+  <section class="seccion envoltura" id="combos">
+    <Rotulo ceja="Más barato que suelto" titulo="Combos" bajada="Juegos armados por ocasión." />
+    <Combos combos={COMBOS} />
+  </section>
+
+  <section class="seccion envoltura" id="compra">
+    <Rotulo ceja="Preguntas frecuentes" titulo="Cómo se compra" />
+    <ComoSeCompra />
   </section>
 
   <Yapa />
 </Base>
 
 <style>
-  .portada .envoltura { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-block: 64px 0; }
-  .portada { border-bottom: 0; }
-  @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } }
-  .pizarron { background: var(--pizarron); color: #EEF0E8; border: 14px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 60px rgba(0,0,0,.45), 0 18px 30px -16px rgba(0,0,0,.5); padding: 26px 30px 28px; font-family: var(--f-mano); margin-bottom: 40px; }
-  .pizarron h1 { font-weight: 700; font-size: clamp(42px, 6vw, 66px); line-height: .95; }
-  .pizarron h1 span { color: var(--amarillo); }
-  .bajada { font-size: 26px; margin: 12px 0 18px; opacity: .9; line-height: 1.15; }
-  .hoy { border-top: 2px dashed rgba(238,240,232,.35); padding-top: 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
-  .que { font-size: 22px; text-transform: uppercase; color: var(--amarillo); }
-  .nombre { font-size: 32px; font-weight: 700; text-decoration: none; }
-  .precio { font-size: 44px; font-weight: 700; color: var(--amarillo); margin-left: auto; }
-  .detalle { flex-basis: 100%; font-size: 22px; opacity: .85; }
-  .hoy s { opacity: .6; }
-  .ctas { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; margin-top: 6px; }
-  .ctas .lapiz { color: #EEF0E8; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center; padding-block: clamp(32px, 6vw, 72px) clamp(40px, 6vw, 72px); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .hero :global(.mano) { --ancho: 128px !important; } }
+  .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .aviso-combo { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; text-decoration: none; background: var(--blanco); padding: 6px 14px 6px 6px; border-radius: 99px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .aviso-combo span { background: var(--amarillo); border-radius: 99px; padding: 2px 10px; font-weight: 600; font-size: 13px; }
+  .aviso-combo:hover { box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+  h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: .98; letter-spacing: -.035em; font-variation-settings: "opsz" 96; }
+  .texto > p { font-size: 19px; color: var(--suave); max-width: 42ch; }
+  .ctas { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 4px; }
 
-  .mostrador-portada { position: relative; height: 300px; }
-  .mostrador-portada .tapa { position: absolute; left: -20px; right: -20px; bottom: 0; height: 30px; background: linear-gradient(var(--madera-clara), var(--madera-osc)); border-radius: 4px 4px 0 0; }
-  .mostrador-portada img { position: absolute; width: 132px; height: auto; border-radius: 6px; box-shadow: 0 6px 12px rgba(0,0,0,.25); }
-  .mostrador-portada img:nth-of-type(1) { left: 4%; bottom: 22px; transform: rotate(-11deg); }
-  .mostrador-portada img:nth-of-type(2) { left: 26%; bottom: 34px; transform: rotate(2deg); z-index: 1; }
-  .mostrador-portada img:nth-of-type(3) { left: 48%; bottom: 20px; transform: rotate(12deg); }
-  .mostrador-portada :global(.bichito) { position: absolute; right: 2%; bottom: 26px; width: 110px; animation: asoma 4s ease-in-out infinite; }
-  .globo { position: absolute; right: 2%; bottom: 150px; background: #fff; border: 2px solid var(--tinta); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; padding: 12px 18px; font-family: var(--f-mano); font-size: 26px; line-height: 1; }
-  .globo::after { content: ""; position: absolute; right: 44px; bottom: -14px; width: 18px; height: 16px; background: #fff; border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); transform: skewX(30deg) rotate(20deg); }
-  @media (max-width: 600px) { .pizarron { margin-bottom: 8px; } .mostrador-portada { height: 210px; } .mostrador-portada img { width: 104px; } .globo { bottom: 140px; font-size: 22px; } .mostrador-portada img:nth-of-type(3) { display: none; } }
-  @keyframes asoma { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+  .cabeza-seccion { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(24px, 4vw, 40px); }
+  .cabeza-seccion :global(.rotulo) { margin-bottom: 0; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtros button { border: 1px solid var(--linea); background: var(--blanco); border-radius: 99px; padding: 7px 14px; font-size: 14px; font-weight: 500; transition: background .15s, color .15s, border-color .15s; }
+  .filtros button:hover { border-color: var(--tinta); }
+  .filtros button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
+  .grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(18px, 2.4vw, 32px); }
+  @media (max-width: 1000px) { .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .cartel-estante { align-self: center; width: 210px; flex: none; }
-  .cartel-estante h3 { font-size: 30px; }
-  .cartel-estante p { margin: 6px 0; font-size: 20px; line-height: 1.1; }
-  .cartel-estante .ahora { font-size: 40px; font-weight: 700; display: block; line-height: 1; margin-bottom: 6px; }
-
-  .zona-mostrador { margin-top: 56px; background: var(--noche); color: var(--papel); padding-block: 56px 64px; }
+  .oscuro { background: var(--tinta); color: var(--blanco); border-radius: 28px; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) clamp(16px, 4vw, 48px); }
 </style>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>("[data-filtro]");
+  botones.forEach((b) => b.addEventListener("click", () => {
+    botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const f = b.dataset.filtro!;
+    document.querySelectorAll<HTMLElement>("#grilla .tarjeta").forEach((t) => {
+      t.hidden = f !== "todos" && !(t.dataset.filtros ?? "").split(" ").includes(f);
+    });
+  }));
+</script>

@@ -1,45 +1,40 @@
 ---
-import { r } from "../config";
-// La yapa: Herencia gratis a cambio del mail, en una bolsita de papel madera.
+// Herencia gratis a cambio del mail.
 // PENDIENTE: conectar el formulario a un servicio de mails (Brevo, MailerLite o el de Tiendanube).
 // Mientras tanto, el formulario no manda nada y lo dice.
+import { r } from "../config";
 ---
-<section class="yapa" id="yapa">
-  <div class="envoltura">
-    <div class="bolsa">
-      <img class="asoma" src={r("/img/herencia.webp")} alt="Una carta de Herencia asomando de la bolsa" width="440" height="600" loading="lazy" />
-      <div class="papel">
-        <h2>Llevate <span>la yapa</span></h2>
-        <p>Te mandamos Herencia completo, gratis: 33 cachivaches del tío Tito que nadie quiere heredar. Se juega de 3 a 7, en 15 minutos.</p>
-        <form id="form-yapa" novalidate>
-          <label for="mail-yapa">Tu mail:</label>
-          <input id="mail-yapa" name="email" type="email" placeholder="nombre@ejemplo.com" autocomplete="email" required />
-          <button class="mandar" type="submit">¡Dale!</button>
-          <p class="aviso" id="aviso-yapa" aria-live="polite"></p>
-        </form>
-      </div>
+<section class="envoltura seccion" id="yapa">
+  <div class="caja">
+    <div class="texto">
+      <span class="ceja">Gratis</span>
+      <h2>Llevate Herencia de regalo</h2>
+      <p>33 cachivaches del tío Tito que nadie quiere heredar. Se juega de 3 a 7, en 15 minutos. Dejanos tu mail y te lo mandamos completo.</p>
+      <form id="form-yapa" novalidate>
+        <label class="solo-lectores" for="mail-yapa">Tu mail</label>
+        <input id="mail-yapa" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
+        <button class="llevar" type="submit">Quiero el juego</button>
+        <p class="aviso" id="aviso-yapa" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="carta" aria-hidden="true">
+      <span class="inclina" data-inclina><img src={r("/img/herencia@2x.webp")} alt="" width="880" height="1200" loading="lazy" /><span class="brillo"></span></span>
     </div>
   </div>
 </section>
 
 <style>
-  .yapa { padding-block: 70px 64px; }
-  .envoltura { display: flex; justify-content: center; }
-  .bolsa { position: relative; width: min(560px, 100%); margin-top: 90px; }
-  .asoma { position: absolute; width: 140px; height: auto; left: 54%; top: -110px; transform: rotate(9deg); border-radius: 6px; box-shadow: 0 6px 10px rgba(0,0,0,.25); }
-  .papel { position: relative; background: var(--kraft); padding: 46px clamp(20px, 5vw, 44px) 36px; clip-path: polygon(0% 4%, 3% 0%, 6% 4%, 9% 0%, 12% 4%, 15% 0%, 18% 4%, 21% 0%, 24% 4%, 27% 0%, 30% 4%, 33% 0%, 36% 4%, 39% 0%, 42% 4%, 45% 0%, 48% 4%, 51% 0%, 54% 4%, 57% 0%, 60% 4%, 63% 0%, 66% 4%, 69% 0%, 72% 4%, 75% 0%, 78% 4%, 81% 0%, 84% 4%, 87% 0%, 90% 4%, 93% 0%, 96% 4%, 100% 0%, 97% 100%, 3% 100%);
-    background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 2px, transparent 2px 7px); filter: drop-shadow(0 10px 8px rgba(0,0,0,.2)); }
-  h2 { font-stretch: 125%; font-weight: 850; text-transform: uppercase; font-size: clamp(30px, 5vw, 44px); line-height: 1; }
-  h2 span { display: inline-block; border: 3px solid var(--rojo); color: var(--rojo); padding: 0 10px; transform: rotate(-4deg); border-radius: 4px; }
-  p { margin: 12px 0 18px; max-width: 44ch; }
-  form { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
-  label { font-weight: 700; font-size: 15px; padding-bottom: 8px; }
-  input { flex: 1 1 200px; min-width: 0; border: 0; border-bottom: 2px solid var(--tinta); background: transparent; padding: 4px 2px; font-size: 18px; color: var(--tinta); border-radius: 0; }
-  input::placeholder { color: rgba(28,26,30,.45); }
-  input:focus { outline: none; border-bottom-color: var(--rojo); }
-  .mandar { width: 92px; height: 92px; flex: none; display: grid; place-items: center; background: var(--rojo); color: #fff; clip-path: var(--estrella); font-family: var(--f-fibron); font-size: 18px; line-height: 1; transform: rotate(-8deg); transition: transform .2s; }
-  .mandar:hover { transform: rotate(8deg) scale(1.05); }
-  .aviso { flex-basis: 100%; font-weight: 600; font-size: 15px; margin: 4px 0 0; min-height: 1.2em; }
+  .caja { background: var(--amarillo); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; overflow: hidden; }
+  @media (max-width: 760px) { .caja { grid-template-columns: 1fr; } .carta { max-width: 220px; } }
+  .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.02; letter-spacing: -.03em; margin: 8px 0 14px; }
+  .texto > p { font-size: 17px; max-width: 46ch; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  input { flex: 1 1 220px; min-width: 0; min-height: 52px; border: 0; border-radius: 99px; padding: 0 22px; font: inherit; font-size: 16px; background: var(--blanco); color: var(--tinta); }
+  input:focus { outline: 2px solid var(--tinta); }
+  form :global(.llevar) { min-height: 52px; padding: 0 24px; }
+  .aviso { flex-basis: 100%; font-weight: 600; font-size: 15px; min-height: 1.3em; }
+  .carta { perspective: 900px; justify-self: center; width: min(280px, 100%); transform: rotate(6deg); }
 </style>
 
 <script>
@@ -49,7 +44,7 @@ import { r } from "../config";
     const mail = (document.getElementById("mail-yapa") as HTMLInputElement).value.trim();
     const aviso = document.getElementById("aviso-yapa")!;
     aviso.textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)
-      ? "Todavía no estamos mandando la yapa. Muy pronto."
+      ? "Todavía no estamos mandando el regalo. Muy pronto."
       : "A ese mail le falta algo. Revisalo y probá de nuevo.";
   });
 </script>

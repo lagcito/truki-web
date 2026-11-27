@@ -1,100 +1,71 @@
-/* Almacén Truki: la fachada y el adentro de un almacén de barrio.
-   Casi no hay botones: se toca el objeto (mazo, libro, cartel, estrella de precio).
-   Base de marca (marca-assets/direcciones, dirección A): amarillo colectivo, tinta, papel. */
-@import "@fontsource-variable/archivo/standard.css";
-@import "@fontsource/permanent-marker/400.css";
-@import "@fontsource/caveat/500.css";
-@import "@fontsource/caveat/700.css";
+/* Truki · estilo «La mesa» (elegido 2026-11-27).
+   Minimalista y cálido: fondo liso, mucho aire, las cartas reales como protagonistas
+   y con movimiento (abanico, inclinación 3D con brillo). El amarillo de la marca es
+   el único acento de color; cada minijuego conserva el estilo de su propio juego. */
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
 :root {
-  --papel: #F6F0E2;
-  --tinta: #1C1A1E;
+  --fondo: #F4F4F1;
+  --blanco: #FFFFFF;
+  --tinta: #17171A;
+  --suave: #6F6C66;
+  --linea: #E3E1DB;
   --amarillo: #FFC72C;
   --rojo: #C9302C;
-  --birome: #1F3F8F;
-  --fluo: #F4FF5C;
-  --rosa-fluo: #FF8FB8;
-  --pizarron: #22302A;
-  --madera: #9A6535;
-  --madera-clara: #C08A52;
-  --madera-osc: #5E3A1C;
-  --pared: #DCE7E1;
-  --kraft: #C9A06A;
-  --gris: #645E55;
-  --noche: #2A2530;
 
-  --f-texto: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
-  --f-fibron: "Permanent Marker", "Comic Sans MS", cursive;
-  --f-mano: "Caveat", "Bradley Hand", cursive;
-  --f-ticket: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-texto: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
 
-  --estrella: polygon(50% 0%, 61% 12%, 77% 6%, 79% 22%, 95% 25%, 88% 40%, 100% 50%, 88% 60%, 95% 75%, 79% 78%, 77% 94%, 61% 88%, 50% 100%, 39% 88%, 23% 94%, 21% 78%, 5% 75%, 12% 60%, 0% 50%, 12% 40%, 5% 25%, 21% 22%, 23% 6%, 39% 12%);
-  --ancho: 1120px;
+  --ancho: 1180px;
+  --radio: 12px;
+  --sombra-carta: 0 1px 1px rgba(0,0,0,.08), 0 22px 38px -18px rgba(0,0,0,.45);
   color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--pared); color: var(--tinta); font-family: var(--f-texto); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--f-texto); font-size: 16px; line-height: 1.5; overflow-x: hidden; font-variation-settings: "opsz" 14; }
 img { max-width: 100%; }
-h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; font-weight: 700; letter-spacing: -.02em; font-variation-settings: "opsz" 72; }
 p { margin: 0; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-:focus-visible { outline: 3px dashed var(--rojo); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-.envoltura { max-width: var(--ancho); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.pared { background-color: var(--pared); }
-.seccion { padding-block: 64px 20px; }
-section[id] { scroll-margin-top: 20px; }
+.envoltura { max-width: var(--ancho); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.seccion { padding-block: clamp(56px, 8vw, 96px) 0; }
+section[id] { scroll-margin-top: 72px; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- compra: etiqueta de precio amarilla (el único botón de la web) ---------- */
-.llevar { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 18px 10px 30px; background: var(--amarillo); color: var(--tinta); font-family: var(--f-texto); font-weight: 800; font-size: 16px; line-height: 1.1; text-decoration: none; position: relative;
-  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); transition: background .15s, transform .15s; }
-.llevar::before { content: ""; position: absolute; left: 11px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--tinta); box-shadow: inset 0 0 0 2.5px #E0A800; }
-.llevar:hover { background: #FFD45C; transform: translateX(2px); }
-.llevar .p { padding-left: 12px; border-left: 1.5px solid rgba(28,26,30,.35); font-variant-numeric: tabular-nums; }
-.llevar.grande { font-size: 19px; min-height: 54px; padding: 14px 24px 14px 36px; }
-.lapiz { font-family: var(--f-texto); font-weight: 600; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; opacity: .85; }
-.lapiz:hover { opacity: 1; }
+/* ---------- títulos de sección ---------- */
+.rotulo { display: flex; flex-direction: column; gap: 10px; margin-bottom: clamp(24px, 4vw, 40px); }
+.rotulo .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.rotulo h2, .rotulo h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.02; letter-spacing: -.03em; font-variation-settings: "opsz" 96; }
+.rotulo p { font-size: 18px; color: var(--suave); max-width: 52ch; }
+.rotulo.oscuro h2, .rotulo.oscuro h1 { color: var(--blanco); }
+.rotulo.oscuro .ceja, .rotulo.oscuro p { color: #A9A69F; }
 
-/* ---------- títulos de sección: letras de cartel de comercio ---------- */
-.rotulo { display: flex; flex-direction: column; gap: 10px; }
-.rotulo .ceja { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); }
-.rotulo h2, .rotulo h1 { font-family: var(--f-texto); font-stretch: 125%; font-weight: 850; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(30px, 4.4vw, 50px); line-height: .98; color: var(--tinta); }
-.rotulo p { font-size: 18px; line-height: 1.45; color: var(--gris); max-width: 56ch; }
-.rotulo.amarillo h2, .rotulo.amarillo h1 { color: var(--papel); }
-.rotulo.amarillo .ceja { color: var(--amarillo); }
-.rotulo.amarillo p { color: #BDB5AA; }
+/* ---------- botones ---------- */
+.llevar { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 9px 18px; border-radius: 99px; background: var(--tinta); color: var(--blanco); font-weight: 600; font-size: 15px; line-height: 1.1; text-decoration: none; transition: background .15s, transform .15s; }
+.llevar:hover { background: #3A3A40; }
+.llevar:active { transform: scale(.97); }
+.llevar .p { opacity: .7; font-variant-numeric: tabular-nums; }
+.llevar.grande { min-height: 52px; padding: 13px 24px; font-size: 17px; }
+.llevar.amarillo { background: var(--amarillo); color: var(--tinta); }
+.llevar.amarillo:hover { background: #FFD45C; }
+.lapiz { font-weight: 600; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgba(23,23,26,.35); }
+.lapiz:hover { text-decoration-color: currentColor; }
 
-/* ---------- pizarrita: pizarra chica con marco de madera, escrita con tiza ---------- */
-.pizarrita { background: var(--pizarron); color: #EEF0E8; border: 10px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 40px rgba(0,0,0,.45), 0 10px 16px -8px rgba(0,0,0,.4); padding: 18px 20px 18px; font-family: var(--f-mano); }
-.pizarrita h3, .pizarrita h1 { font-family: var(--f-mano); font-weight: 700; line-height: 1; }
-.pizarrita a { text-decoration: none; }
-.pizarrita .tiza-amarilla { color: var(--amarillo); }
-.pizarrita .tachado { text-decoration: line-through; text-decoration-color: rgba(238,240,232,.7); opacity: .7; }
-
-/* ---------- estrella fluo de precio y sello ---------- */
-.estrella { width: 96px; height: 96px; display: grid; place-items: center; background: var(--fluo); clip-path: var(--estrella); font-family: var(--f-fibron); font-size: 22px; line-height: 1; text-align: center; color: var(--tinta); }
-.estrella.grande { width: 128px; height: 128px; font-size: 30px; }
-.sello { display: inline-block; background: var(--tinta); color: var(--amarillo); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 2px; }
-
-/* ---------- objetos: mazo, libro, sobres ---------- */
-.objeto { display: block; position: relative; text-decoration: none; transition: transform .25s; }
-.objeto img { display: block; width: 100%; height: auto; }
-.objeto.mazo img { border-radius: 7px; box-shadow: 2px 2px 0 #F3EDE0, 2px 2px 0 1px #B8AE9A, 4px 4px 0 1px #F3EDE0, 4px 4px 0 2px #B8AE9A, 6px 6px 0 2px #F3EDE0, 6px 6px 0 3px #B8AE9A, 10px 12px 14px rgba(0,0,0,.25); }
-.objeto.libro img { border-radius: 2px 6px 6px 2px; border-left: 9px solid rgba(0,0,0,.35); box-shadow: inset 4px 0 6px rgba(0,0,0,.25), 3px 0 0 #E9E1CF, 5px 0 0 #CFC4AE, 10px 12px 14px rgba(0,0,0,.25); }
-.objeto.sobres { padding-right: 8px; }
-.objeto.sobres::before, .objeto.sobres::after { content: ""; position: absolute; inset: 0; background: #F2E9D6; border: 1px solid #CDBF9F; border-radius: 2px; }
-.objeto.sobres::before { transform: rotate(-7deg) translate(-6px, 4px); }
-.objeto.sobres::after { transform: rotate(5deg) translate(8px, 2px); background: var(--kraft); }
-.objeto.sobres img { position: relative; z-index: 1; border-radius: 2px; box-shadow: 8px 10px 14px rgba(0,0,0,.25); }
-
-/* ---------- tabla de estante ---------- */
-.tabla { height: 30px; position: relative; background: linear-gradient(var(--madera-clara) 0 9px, var(--madera) 9px, var(--madera-osc)); border-radius: 2px; box-shadow: 0 14px 18px -10px rgba(0,0,0,.45); }
+/* ---------- cartas: inclinación 3D con brillo ---------- */
+.inclina { display: block; position: relative; border-radius: var(--radio); transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.8,.3,1); will-change: transform; }
+.inclina.activa { transition: transform .06s linear; }
+.inclina img { display: block; width: 100%; height: auto; border-radius: var(--radio); box-shadow: var(--sombra-carta); }
+.inclina .brillo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), rgba(255,255,255,.6), rgba(255,255,255,0) 55%); opacity: 0; transition: opacity .2s; mix-blend-mode: soft-light; }
+.inclina.activa .brillo { opacity: 1; }
+.sello { display: inline-flex; align-items: center; gap: 6px; background: var(--blanco); color: var(--tinta); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.sello::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amarillo); box-shadow: 0 0 0 2px rgba(255,199,44,.35); }
 
 /* ---------- aviso flotante ---------- */
-.aviso-flotante { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; background: var(--pizarron); color: #EEF0E8; border: 6px solid var(--madera); border-radius: 3px; padding: 12px 20px; font-family: var(--f-mano); font-size: 24px; line-height: 1.1; box-shadow: 0 8px 16px rgba(0,0,0,.3); max-width: calc(100% - 32px); text-align: center; }
+.aviso-flotante { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; background: var(--tinta); color: var(--blanco); padding: 12px 20px; border-radius: 99px; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100% - 32px); text-align: center; animation: subir .3s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes subir { from { transform: translate(-50%, 20px); opacity: 0; } }

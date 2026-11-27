@@ -1,10 +1,10 @@
 ---
-import { r } from "../config";
-// El mostrador donde se prueban los juegos. Con varios minijuegos, los juegos están
-// apoyados sobre el mostrador y el que elegís se levanta. Con uno solo, va directo.
-// Debajo de cada minijuego hay una nota de papel con qué trae el juego y el link para llevarlo.
+// Donde se prueban los juegos. Con varios minijuegos, arriba se elige con las cartas de cada uno;
+// con uno solo, va directo. Debajo de cada minijuego: qué trae el juego y el botón de compra.
+// Cada minijuego conserva el estilo de su propio juego.
 import type { Minijuego } from "../data/productos";
 import { juego } from "../data/productos";
+import { r } from "../config";
 import Llevar from "./Llevar.astro";
 import Lunfardo from "./minijuegos/Lunfardo.astro";
 import Pulseada from "./minijuegos/Pulseada.astro";
@@ -25,67 +25,62 @@ const varios = juegos.length > 1;
 ---
 <div class="mostrador" data-mostrador>
   {varios && (
-    <div class="envoltura">
-      <div class="objetos" role="tablist" aria-label="Juegos para probar">
-        {juegos.map((id, i) => (
-          <button class="objeto-juego" role="tab" id={`tab-${id}`} aria-controls={`j-${id}`} aria-selected={i === 0 ? "true" : "false"} data-juego={id} type="button">
-            <img src={r(`/img/${id}.webp`)} alt="" width="440" height="600" loading="lazy" />
-            <span>{INFO[id].titulo}</span>
-          </button>
-        ))}
-      </div>
+    <div class="elegir" role="tablist" aria-label="Juegos para probar">
+      {juegos.map((id, i) => (
+        <button class="opcion" role="tab" id={`tab-${id}`} aria-controls={`j-${id}`} aria-selected={i === 0 ? "true" : "false"} data-juego={id} type="button">
+          <img src={r(`/img/${id}.webp`)} alt="" width="440" height="600" />
+          <span><b>{juego(id).nombre}</b>{INFO[id].titulo}</span>
+        </button>
+      ))}
     </div>
   )}
-  <div class="tapa" aria-hidden="true"></div>
-  <div class="envoltura">
-    {juegos.map((id, i) => {
-      const Componente = COMPONENTES[id];
-      const j = juego(id);
-      return (
-        <div class:list={["juego", { activo: i === 0 }]} id={`j-${id}`} role={varios ? "tabpanel" : undefined} aria-labelledby={varios ? `tab-${id}` : undefined}>
-          <Componente />
-          <div class="nota">
-            <p>{INFO[id].nota}</p>
-            <div class="acciones">
-              {INFO[id].otra && <button class="lapiz" type="button" id={INFO[id].otra.id}>{INFO[id].otra.texto}</button>}
-              <Llevar item={j} texto={`Llevá ${j.nombre}`} />
-            </div>
+  {juegos.map((id, i) => {
+    const Componente = COMPONENTES[id];
+    const j = juego(id);
+    return (
+      <div class:list={["juego", { activo: i === 0 }]} id={`j-${id}`} role={varios ? "tabpanel" : undefined} aria-labelledby={varios ? `tab-${id}` : undefined}>
+        <div class="tablero"><Componente /></div>
+        <div class="nota">
+          <p>{INFO[id].nota}</p>
+          <div class="acciones">
+            {INFO[id].otra && <button class="lapiz" type="button" id={INFO[id].otra.id}>{INFO[id].otra.texto}</button>}
+            <Llevar item={j} texto={`Comprar ${j.nombre}`} conPrecio amarillo />
           </div>
         </div>
-      );
-    })}
-  </div>
+      </div>
+    );
+  })}
 </div>
 
 <style>
-  .mostrador { position: relative; }
-  .objetos { display: flex; gap: clamp(14px, 3vw, 36px); align-items: flex-end; padding: 30px 10px 0; flex-wrap: wrap; }
-  .objeto-juego { width: 108px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .objeto-juego img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 12px rgba(0,0,0,.4); transform: rotate(var(--g, -4deg)); transition: transform .2s; }
-  .objeto-juego:nth-child(2) { --g: 3deg; } .objeto-juego:nth-child(3) { --g: -2deg; } .objeto-juego:nth-child(4) { --g: 5deg; }
-  .objeto-juego span { font-size: 13px; font-weight: 700; line-height: 1.2; color: #BDB5AA; text-align: center; }
-  .objeto-juego:hover img { transform: translateY(-6px) rotate(0); }
-  .objeto-juego[aria-selected="true"] img { transform: translateY(-22px) rotate(0) scale(1.06); box-shadow: 0 20px 22px rgba(0,0,0,.5); }
-  .objeto-juego[aria-selected="true"] span { color: var(--amarillo); }
-  .tapa { height: 22px; background: linear-gradient(var(--madera-clara) 0 7px, var(--madera) 7px, var(--madera-osc)); }
-  .juego { display: none; }
-  .juego.activo { display: block; }
-  /* La nota es el frente de madera del mostrador, debajo del juego */
-  .nota { display: flex; gap: 10px 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(var(--madera-clara) 0 8px, var(--madera) 8px, var(--madera-osc)); color: #FBF3E4; padding: 20px 24px 18px; border-radius: 0 0 4px 4px; box-shadow: 0 14px 18px -10px rgba(0,0,0,.5); }
-  .nota p { font-size: 15px; max-width: 56ch; }
-  .nota :global(.lapiz) { color: #F0DFC4; }
-  .acciones { display: flex; gap: 10px 24px; align-items: center; flex-wrap: wrap; }
+  .elegir { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+  @media (max-width: 760px) { .elegir { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .opcion { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.06); color: #CFCBC3; text-align: left; transition: background .2s, color .2s; }
+  .opcion img { width: 40px; height: auto; border-radius: 4px; flex: none; transform: rotate(-4deg); transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+  .opcion span { font-size: 13px; line-height: 1.25; }
+  .opcion b { display: block; font-size: 15px; font-weight: 600; color: var(--blanco); }
+  .opcion:hover { background: rgba(255,255,255,.1); }
+  .opcion:hover img { transform: rotate(0) translateY(-3px); }
+  .opcion[aria-selected="true"] { background: var(--blanco); color: var(--suave); }
+  .opcion[aria-selected="true"] b { color: var(--tinta); }
+  .opcion[aria-selected="true"] img { transform: rotate(0) scale(1.08); }
+  .juego { display: none; border-radius: 18px; overflow: hidden; background: var(--blanco); }
+  .juego.activo { display: block; animation: entrar .35s ease-out; }
+  @keyframes entrar { from { opacity: .4; transform: translateY(8px); } }
+  .tablero { overflow: hidden; }
+  .nota { display: flex; gap: 12px 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 18px 22px; color: var(--tinta); }
+  .nota p { font-size: 15px; color: var(--suave); max-width: 56ch; }
+  .acciones { display: flex; gap: 10px 22px; align-items: center; flex-wrap: wrap; }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-mostrador]").forEach((m) => {
-    const objetos = m.querySelectorAll<HTMLElement>(".objeto-juego");
-    objetos.forEach((o) => o.addEventListener("click", () => {
-      objetos.forEach((x) => x.setAttribute("aria-selected", String(x === o)));
+    const opciones = m.querySelectorAll<HTMLElement>(".opcion");
+    opciones.forEach((o) => o.addEventListener("click", () => {
+      opciones.forEach((x) => x.setAttribute("aria-selected", String(x === o)));
       m.querySelectorAll(".juego").forEach((j) => j.classList.toggle("activo", j.id === "j-" + o.dataset.juego));
     }));
   });
-  // Desde el estante: /#probar-lunfardo abre ese juego en el mostrador
   const pedido = location.hash.match(/^#probar-(\w+)/);
   if (pedido) document.getElementById("tab-" + pedido[1])?.click();
 </script>
