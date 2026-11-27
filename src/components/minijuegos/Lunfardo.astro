@@ -3,8 +3,11 @@
 // Tiene el estilo de su propio juego, no el del almacén.
 import "@fontsource/abril-fatface/400.css";
 import "@fontsource/oswald/700.css";
+import { r } from "../../config";
+interface Props { modo?: "libre" | "diario" }
+const { modo = "libre" } = Astro.props;
 ---
-<div class="j-lunfardo">
+<div class="j-lunfardo" data-modo={modo} data-base={r("")}>
   <div class="marco">
     <svg class="rulo a" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
     <svg class="rulo b" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
@@ -12,8 +15,9 @@ import "@fontsource/oswald/700.css";
     <svg class="rulo d" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
     <div class="cabeza">
       <span class="mazo" id="lf-mazo">De la abuela</span>
-      <h3>Se te va el bondi</h3>
-      <p class="sub">Adiviná la palabra antes de que arranque</p>
+      {modo === "diario"
+        ? <><h3>El bondi del día <span id="lf-numero"></span></h3><p class="sub">Una palabra en lunfardo por día. Seis errores y se te va.</p></>
+        : <><h3>Se te va el bondi</h3><p class="sub">Adiviná la palabra antes de que arranque</p></>}
     </div>
     <div class="escena" aria-hidden="true">
       <svg viewBox="0 0 640 150">
@@ -50,6 +54,14 @@ import "@fontsource/oswald/700.css";
       <div class="veredicto" id="lf-veredicto"></div>
       <p class="def" id="lf-def"></p>
       <p class="ej" id="lf-ej"></p>
+      <a class="lf-dicc" id="lf-dicc" href="#">Ver en el diccionario de lunfardo →</a>
+      {modo === "diario" && (
+        <div class="lf-compartir" id="lf-compartir" hidden>
+          <pre id="lf-texto"></pre>
+          <button type="button" id="lf-copiar">Compartir resultado</button>
+          <p id="lf-manana"></p>
+        </div>
+      )}
     </div>
   </div>
 </div>
@@ -80,6 +92,11 @@ import "@fontsource/oswald/700.css";
 .resultado-lunfardo { max-width: 560px; margin: 18px auto 0; background: #F6F0E2; color: var(--fl-negro); border: 3px solid var(--fl-rosa); border-radius: 6px; padding: 16px 18px; }
 .resultado-lunfardo .veredicto { font-family: "Abril Fatface", Georgia, serif; font-size: 24px; }
 .resultado-lunfardo .def { font-weight: 700; margin: 6px 0 4px; }
+.lf-dicc { display: inline-block; margin-top: 10px; font-weight: 600; color: #B83D73; }
+.lf-compartir { margin-top: 16px; border-top: 2px dashed #E8649B; padding-top: 14px; display: grid; gap: 10px; }
+.lf-compartir pre { margin: 0; font-family: inherit; font-size: 15px; white-space: pre-wrap; background: #fff; border-radius: 6px; padding: 10px 12px; }
+.lf-compartir button { justify-self: start; background: #17151A; color: #fff; border: 0; border-radius: 99px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+.lf-compartir p { font-size: 14px; color: #4A4550; margin: 0; }
 .resultado-lunfardo .ej { font-style: italic; font-family: Georgia, serif; color: #4A4550; margin: 0; }
 .teclado { gap: 8px; max-width: 640px; }
 .teclado button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 40%, #FBF6E9 0 58%, #CFC6B4 60%); color: #17151A; box-shadow: 0 0 0 2px #8C8794, 0 4px 0 #0E0C10; font-family: "Abril Fatface", Georgia, serif; font-weight: 400; font-size: 18px; transition: transform .08s, box-shadow .08s; }
@@ -92,6 +109,7 @@ import "@fontsource/oswald/700.css";
 
 <script>
 import datos from "../../data/juegos/lunfardo.json";
+import { slug, palabraDelDia, hastaMedianocheAR } from "../../data/lunfardo";
 const DATOS: any = { lunfardo: datos };
 const $ = (id: string): any => document.getElementById(id);
 const azar = (a: any[]) => a[Math.floor(Math.random() * a.length)];
@@ -100,12 +118,21 @@ const azar = (a: any[]) => a[Math.floor(Math.random() * a.length)];
 const MAX_ERR = 6;
 const LETRAS = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
 const base = ch => ch === "Ñ" ? "Ñ" : ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const raiz = document.querySelector<HTMLElement>(".j-lunfardo");
+const diario = raiz?.dataset.modo === "diario";
+const BASE = raiz?.dataset.base || "";
+// El bondi del día promete lunfardo: las palabras «Del interior» son regionalismos y quedan afuera.
+const dia = palabraDelDia(DATOS.lunfardo.filter((p) => p.m !== "Del interior"));
+const CLAVE = "truki-bondi-" + dia.fecha;
 let lf = null;
 function nuevaPalabra() {
-  let w; do { w = azar(DATOS.lunfardo); } while (lf && w.p === lf.w.p);
+  let w;
+  if (diario) { w = dia.palabra; if ($("lf-numero")) $("lf-numero").textContent = "#" + dia.numero; }
+  else { do { w = azar(DATOS.lunfardo); } while (lf && w.p === lf.w.p); }
   lf = { w, up: w.p.toUpperCase(), usadas: new Set(), err: 0, fin: false };
   $("lf-mazo").textContent = w.m;
   $("lf-resultado").hidden = true;
+  $("lf-dicc").href = BASE + "/lunfardo#" + slug(w.p);
   $("lf-teclado").innerHTML = LETRAS.map(l => `<button type="button" data-letra="${l}" aria-label="Letra ${l}">${l}</button>`).join("");
   pintarLunfardo();
 }
@@ -121,6 +148,7 @@ function pintarLunfardo() {
 function letra(l) {
   if (!lf || lf.fin || lf.usadas.has(l)) return;
   lf.usadas.add(l);
+  if (diario) { try { localStorage.setItem(CLAVE, [...lf.usadas].join("")); } catch {} }
   const btn = document.querySelector(`[data-letra="${l}"]`);
   const esta = [...lf.up].some(ch => base(ch) === l);
   if (btn) { btn.disabled = true; btn.classList.add(esta ? "bien" : "mal"); }
@@ -133,6 +161,7 @@ function letra(l) {
     $("lf-ej").textContent = "«" + lf.w.e + "»";
     $("lf-resultado").hidden = false;
     document.querySelectorAll("#lf-teclado button").forEach(b => b.disabled = true);
+    if (diario) mostrarCompartir(gano);
   }
   pintarLunfardo();
 }
@@ -143,7 +172,33 @@ document.addEventListener("keydown", e => {
   const k = e.key.toUpperCase();
   if (k.length === 1 && LETRAS.includes(k)) letra(k);
 });
-$("lf-otra").onclick = nuevaPalabra;
+if ($("lf-otra")) $("lf-otra").onclick = nuevaPalabra;
+
+function mostrarCompartir(gano) {
+  const err = lf.err;
+  const texto = `Truki · El bondi del día #${dia.numero}\n${gano ? `🚌 Subí con ${err} ${err === 1 ? "error" : "errores"}` : "🚏 Se me fue el bondi"}\n${"🟥".repeat(err)}${"⬜".repeat(MAX_ERR - err)}\n${location.origin}${BASE}/bondi`;
+  $("lf-texto").textContent = texto;
+  $("lf-compartir").hidden = false;
+  const reloj = () => {
+    const ms = hastaMedianocheAR(), h = Math.floor(ms / 3600e3), m = Math.floor((ms % 3600e3) / 60e3);
+    $("lf-manana").textContent = `Nueva palabra en ${h} h ${m} min.`;
+  };
+  reloj(); setInterval(reloj, 30e3);
+  $("lf-copiar").onclick = async () => {
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text: texto });
+      else { await navigator.clipboard.writeText(texto); $("lf-copiar").textContent = "¡Copiado! Pegalo en WhatsApp"; }
+    } catch {
+      const sel = getSelection(), rango = document.createRange(); rango.selectNodeContents($("lf-texto")); sel.removeAllRanges(); sel.addRange(rango);
+      $("lf-copiar").textContent = "Copialo con Ctrl+C";
+    }
+  };
+}
 
 nuevaPalabra();
+if (diario) {
+  let guardadas = "";
+  try { guardadas = localStorage.getItem(CLAVE) || ""; } catch {}
+  [...guardadas].forEach(l => letra(l));
+}
 </script>

@@ -1,0 +1,5 @@
+# Google solo lee robots.txt en la raíz del dominio: este archivo sirve cuando la web esté en truki.com.ar.
+User-agent: *
+Allow: /
+
+Sitemap: https://lagcito.github.io/truki-web/sitemap-index.xml

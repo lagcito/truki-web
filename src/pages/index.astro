@@ -11,6 +11,7 @@ import Confianza from "../components/Confianza.astro";
 import Yapa from "../components/Yapa.astro";
 import { COMBOS, JUEGOS, plata } from "../data/productos";
 import { r } from "../config";
+import { organizacion, sitio } from "../data/seo";
 
 const destacado = COMBOS.find((c) => c.id === "sobremesa-de-fiestas")!;
 const FILTROS = [
@@ -21,7 +22,7 @@ const FILTROS = [
   { id: "probar", t: "Se prueban online" },
 ];
 ---
-<Base titulo="Truki · juegos de acá para imprimir en casa" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Probalos gratis antes de comprar.">
+<Base titulo="Juegos de mesa argentinos para imprimir en casa | Truki" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Lunfardo, inflación, el tío Tito y más. Probalos gratis antes de comprar." jsonld={[organizacion, sitio]}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>

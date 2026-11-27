@@ -21,12 +21,21 @@ Requiere Node 22.12 o más nuevo (Astro 6).
 |---|---|
 | `/` | Portada con la mano de cartas, los 10 juegos con filtros, 4 minijuegos, combos, cómo se compra y Herencia de regalo |
 | `/juegos/<id>` | Un juego: descripción, qué trae, link para llevarlo, minijuego si tiene, combos. Es el destino de los anuncios |
-| `/combos/<id>` | Un combo, con todos sus juegos en el estante |
+| `/combos/<id>` | Un combo, con todos sus juegos |
+| `/lunfardo` | «Palabras en lunfardo y su significado»: las 54 palabras del juego, por tema, y «cómo se dice ___ en lunfardo». Página para SEO |
+| `/bondi` | El bondi del día: una palabra por día (igual para todos, hora argentina), con resultado para compartir |
 
 - `src/data/productos.ts`: catálogo, precios y combos. **Acá se cargan los ID de variante de Tiendanube** (`varianteTN`).
 - `src/config.ts`: URL de la tienda, Instagram, píxel de Meta, dominio.
 - `src/components/minijuegos/`: Lunfardo (se te va el bondi), Pulseada (¿en qué año?), Faro (la guardia de hoy) y Salamanca (tirá la taba). Cada uno tiene el estilo de su juego.
 - `src/data/juegos/*.json` y `public/img/`: los genera `npm run importar`. No editarlos a mano.
+
+## SEO
+
+- `sitemap-index.xml` lo genera `@astrojs/sitemap` en cada build.
+- `public/robots.txt` sirve recién con dominio propio (Google solo lo lee en la raíz).
+- Datos estructurados (schema.org) en `src/data/seo.ts`: Organization y WebSite en la portada, Product en juegos y combos (el precio aparece cuando el producto tiene `varianteTN`), DefinedTermSet en `/lunfardo`.
+- Estrategia y datos de búsqueda: `../truki-market/docs/SEO_Y_PUBLICIDAD.md`.
 
 ## Pendiente para salir
 

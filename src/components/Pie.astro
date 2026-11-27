@@ -17,6 +17,11 @@ const anio = new Date().getFullYear();
     <nav aria-label="Combos y ayuda">
       <h2>Combos</h2>
       <ul>{COMBOS.map((c) => <li><a href={r(`/combos/${c.id}`)}>{c.nombre}</a></li>)}</ul>
+      <h2 class="otro">Gratis</h2>
+      <ul>
+        <li><a href={r("/bondi")}>El bondi del día</a></li>
+        <li><a href={r("/lunfardo")}>Palabras en lunfardo y su significado</a></li>
+      </ul>
       <h2 class="otro">Ayuda</h2>
       <ul>
         <li><a href={r("/#compra")}>Cómo se compra</a></li>

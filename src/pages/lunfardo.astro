@@ -1,0 +1,127 @@
+---
+// "Palabras en lunfardo y su significado": la búsqueda propia más fuerte (Google Trends AR, 2026-11-27).
+// Sale de las mismas cartas del juego Lunfardo (npm run importar). Ver truki-market/docs/SEO_Y_PUBLICIDAD.md.
+import Base from "../layouts/Base.astro";
+import Llevar from "../components/Llevar.astro";
+import palabras from "../data/juegos/lunfardo.json";
+import { juego, plata } from "../data/productos";
+import { slug } from "../data/lunfardo";
+import { r } from "../config";
+import { abs } from "../data/seo";
+
+const lunfardo = juego("lunfardo");
+const MAZOS = [
+  { id: "Tango y arrabal", d: "Las palabras de las letras de tango y del conventillo." },
+  { id: "Calle y cana", d: "Ladrones, policías y la cárcel: de acá sale buena parte del lunfardo." },
+  { id: "Plata y laburo", d: "Para hablar de plata, de no tenerla y de pedirla." },
+  { id: "Cuerpo y pilcha", d: "La cabeza, la cara, el sombrero y los zapatos." },
+  { id: "De la abuela", d: "Palabras que se siguen usando en casa." },
+  { id: "Del interior", d: "No son lunfardo porteño: son palabras típicas de otras provincias." },
+];
+// Para quien busca "cómo se dice ___ en lunfardo" (muy común en crucigramas).
+const COMO_SE_DICE: [string, string[]][] = [
+  ["Plata, dinero", ["Morlaco", "Mosca", "Toco"]], ["Pobreza", ["Mishiadura"]], ["Pedir prestado", ["Mangar"]],
+  ["Cárcel", ["Cafúa"]], ["Policía", ["Botón"]], ["Ladrón", ["Lunfa", "Escruchante"]], ["Robo de bolsillo", ["Punga"]],
+  ["Delator, buchón", ["Batidor", "Botón"]], ["Paliza", ["Biaba"]], ["Revólver", ["Bufoso"]],
+  ["Cabeza", ["Sabiola", "Zabeca", "Bocho"]], ["Cara", ["Escracho"]], ["Nariz", ["Naso"]],
+  ["Zapato", ["Tamango"]], ["Sombrero", ["Funyi"]], ["Pantalón", ["Lompa"]],
+  ["Cama", ["Catrera"]], ["Departamento, pieza", ["Bulín"]], ["Mujer", ["Percanta"]], ["Médico", ["Tordo"]],
+  ["Enamoramiento", ["Metejón"]], ["Engañar", ["Engrupir"]], ["Persona fácil de engañar", ["Otario"]],
+  ["Lío, alboroto", ["Batifondo", "Matete"]], ["Diccionario", ["Mataburros"]], ["Gastado, venido a menos", ["Fané"]],
+];
+const porMazo = (m: string) => palabras.filter((p) => p.m === m).sort((a, b) => a.p.localeCompare(b.p, "es"));
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "Palabras en lunfardo y su significado",
+  url: abs("/lunfardo"),
+  inLanguage: "es-AR",
+  hasDefinedTerm: palabras.map((p) => ({ "@type": "DefinedTerm", name: p.p, description: p.d, url: abs(`/lunfardo#${slug(p.p)}`) })),
+};
+---
+<Base titulo="Palabras en lunfardo y su significado, con ejemplos | Truki" descripcion={`${palabras.length} palabras del lunfardo argentino con su significado y un ejemplo de uso: bulín, metejón, chirimbolo, morlaco, cafúa y más. Con un juego diario para aprenderlas.`} jsonld={jsonld}>
+  <article class="envoltura">
+    <header class="cabeza">
+      <span class="ceja">Diccionario · {palabras.length} palabras</span>
+      <h1>Palabras en lunfardo y su significado</h1>
+      <p class="intro">El lunfardo es la jerga que nació en Buenos Aires a fines del siglo XIX, entre el puerto, los conventillos y el tango, con muchas palabras traídas por los inmigrantes. Acá van {palabras.length} palabras con su significado y un ejemplo de cómo se usan.</p>
+      <div class="ctas">
+        <a class="llevar" href={r("/bondi")}>Jugá El bondi del día</a>
+        <a class="lapiz" href="#como-se-dice">Cómo se dice ___ en lunfardo</a>
+      </div>
+      <nav class="indice" aria-label="Temas">
+        {MAZOS.map((m) => <a href={`#${slug(m.id)}`}>{m.id}</a>)}
+      </nav>
+    </header>
+
+    {MAZOS.map((m) => (
+      <section class="mazo" id={slug(m.id)}>
+        <h2>{m.id}</h2>
+        <p class="desc">{m.d}</p>
+        <dl class="palabras">
+          {porMazo(m.id).map((p) => (
+            <div class="palabra" id={slug(p.p)}>
+              <dt>{p.p}</dt>
+              <dd><p>{p.d}</p><p class="ej">«{p.e}»</p></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <section class="mazo" id="como-se-dice">
+      <h2>Cómo se dice en lunfardo</h2>
+      <p class="desc">Para crucigramas y para cuando te falta la palabra.</p>
+      <table>
+        <thead><tr><th scope="col">En castellano</th><th scope="col">En lunfardo</th></tr></thead>
+        <tbody>
+          {COMO_SE_DICE.map(([es, lf]) => (
+            <tr><td>{es}</td><td>{lf.map((w, i) => <>{i > 0 && ", "}<a href={`#${slug(w)}`}>{w.toLowerCase()}</a></>)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="juego">
+      <img src={r("/img/lunfardo@2x.webp")} alt="Una carta del juego Lunfardo" width="880" height="1200" loading="lazy" />
+      <div>
+        <span class="ceja">El juego</span>
+        <h2>Lunfardo, el juego de cartas</h2>
+        <p>Uno lee la palabra, los demás inventan una definición que suene creíble y se vota cuál es la verdadera. Estas {palabras.length} palabras, en cartas para imprimir en casa. De 4 a 10 jugadores.</p>
+        <div class="ctas"><Llevar item={lunfardo} texto="Comprar Lunfardo" conPrecio /><a class="lapiz" href={r("/juegos/lunfardo")}>Ver el juego</a></div>
+      </div>
+    </aside>
+  </article>
+</Base>
+
+<style>
+  .cabeza { padding-block: 40px 8px; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+  .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "opsz" 96; }
+  .intro { font-size: 19px; color: var(--suave); }
+  .ctas { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .indice a { text-decoration: none; background: var(--blanco); border: 1px solid var(--linea); border-radius: 99px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+  .indice a:hover { border-color: var(--tinta); }
+  .mazo { padding-top: 56px; scroll-margin-top: 72px; }
+  .mazo h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.02em; }
+  .desc { color: var(--suave); margin: 6px 0 20px; }
+  .palabras { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .palabras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .palabras { grid-template-columns: 1fr; } }
+  .palabra { background: var(--blanco); border-radius: 16px; padding: 18px 20px; scroll-margin-top: 80px; transition: box-shadow .3s; }
+  .palabra:target { box-shadow: 0 0 0 3px var(--amarillo); }
+  dt { font-size: 22px; font-weight: 700; letter-spacing: -.01em; font-variation-settings: "opsz" 48; }
+  dd { margin: 6px 0 0; display: grid; gap: 6px; }
+  .ej { color: var(--suave); font-style: italic; font-size: 15px; }
+  table { width: 100%; max-width: 760px; border-collapse: collapse; background: var(--blanco); border-radius: 16px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 18px; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); font-weight: 600; }
+  td a { font-weight: 600; }
+  .juego { margin-top: 72px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; background: var(--blanco); border-radius: 28px; padding: clamp(24px, 4vw, 44px); }
+  @media (max-width: 640px) { .juego { grid-template-columns: 1fr; } .juego img { max-width: 160px; } }
+  .juego img { width: 100%; height: auto; border-radius: 10px; box-shadow: var(--sombra-carta); transform: rotate(-4deg); }
+  .juego > div { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .juego h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.02em; }
+  .juego p { color: var(--suave); max-width: 52ch; }
+</style>
