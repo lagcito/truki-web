@@ -4,6 +4,8 @@ La web de Truki Games: el **Almacén Truki**. Es un sitio estático hecho con As
 Tiendanube: cada juego y cada combo tiene un link que lo agrega al carrito de la tienda.
 Decisiones en `../truki-market/docs/VENTA_ARGENTINA.md` y el boceto en `../truki-market/web-boceto/almacen/`.
 
+**En línea:** https://lagcito.github.io/truki-web/ (GitHub Pages, se publica sola con cada push a `main`).
+
 ## Correr
 
     npm install
@@ -31,7 +33,7 @@ Requiere Node 22.12 o más nuevo (Astro 6).
 1. Crear la tienda en Tiendanube (plan Inicial), cargar los 10 juegos y los 4 combos como productos digitales, y poner la URL en `src/config.ts`.
 2. Copiar el ID de variante de cada producto en `src/data/productos.ts`. Está en Productos → Más opciones → Compartir link del carrito: es el número al final del link. Mientras falte, el link "llevalo" avisa que todavía no está a la venta.
 3. Configurar el 10% de descuento por transferencia en Tiendanube (el ticket de ejemplo lo muestra).
-4. Dominio `truki.com.ar` y hosting en Cloudflare Pages o Netlify: build `npm run build`, carpeta `dist`.
+4. Dominio `truki.com.ar`: conectarlo a GitHub Pages (o pasar a Cloudflare Pages). Al cambiar de dirección, actualizar `SITIO` en `src/config.ts` y `site`/`base` en `astro.config.mjs`.
 5. Píxel de Meta: poner el ID en `src/config.ts`. La web ya manda `PageView` y `AddToCart`.
 6. La yapa: conectar el formulario a un servicio de mails. Hoy no manda nada y lo avisa.
 7. Usuario de Instagram en `src/config.ts`.
