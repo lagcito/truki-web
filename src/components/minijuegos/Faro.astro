@@ -1,0 +1,84 @@
+---
+// Minijuego Faro: la guardia de esta noche. Datos: src/data/juegos/faro.json (npm run importar).
+// Tiene el estilo de su propio juego, no el del almacén.
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/700.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/oswald/500.css";
+---
+<div class="j-faro">
+  <div class="haz" aria-hidden="true"></div>
+  <div class="grid">
+    <svg class="torre" viewBox="0 0 180 300" aria-hidden="true">
+      <path d="M60 290 L74 90 H106 L120 290 Z" fill="#F2EEE3"/>
+      <path d="M63 250 L117 250 L119 275 L61 275 Z M67 190 H113 L115 215 H65 Z M70 130 H110 L112 155 H68 Z" fill="#C9302C"/>
+      <rect x="70" y="62" width="40" height="28" fill="#F5D77A"/>
+      <path d="M64 62 H116 L90 36 Z" fill="#1C1A1E"/>
+      <rect x="62" y="88" width="56" height="6" fill="#1C1A1E"/>
+      <path d="M0 292 Q45 282 90 292 T180 292 V300 H0 Z" fill="#0D1C36"/>
+    </svg>
+    <div>
+      <h3>Faro</h3>
+      <p class="sub">La guardia de esta noche</p>
+      <div class="reloj"><span class="hora" id="fa-hora">--:--</span><span id="fa-explica">El último número de los minutos elige la guardia.</span></div>
+      <div class="cielos" id="fa-cielos" role="group" aria-label="¿Cómo está el cielo?"></div>
+      <div class="bitacora" aria-live="polite">
+        <div class="rotulo" id="fa-rotulo">Bitácora</div>
+        <p class="ficcion" id="fa-ficcion"></p>
+        <div class="rotulo">Vos</div>
+        <p class="vos" id="fa-vos"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+/* Faro: noche azul, la luz que gira */
+.j-faro { --fa-azul: #14284A; --fa-luz: #F5D77A; background: var(--fa-azul); color: #E9EDF5; padding: 26px clamp(14px, 3vw, 32px) 30px; position: relative; overflow: hidden; }
+.j-faro .grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; position: relative; }
+@media (max-width: 680px) { .j-faro .grid { grid-template-columns: 1fr; } .j-faro .torre { display: none; } }
+.j-faro h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1; }
+.j-faro .sub { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 20px; color: var(--fa-luz); margin: 4px 0 16px; }
+.reloj { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 15px; margin-bottom: 14px; }
+.reloj .hora { font-family: "Oswald", sans-serif; font-size: 34px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.reloj .hora em { font-style: normal; color: var(--fa-luz); border-bottom: 2px solid var(--fa-luz); }
+.cielos { display: flex; gap: 8px; flex-wrap: wrap; }
+.cielo { border: 1.5px solid #4C6490; background: transparent; color: #E9EDF5; border-radius: 99px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+.cielo[aria-pressed="true"] { background: var(--fa-luz); color: var(--fa-azul); border-color: var(--fa-luz); }
+.bitacora { margin-top: 20px; background: #F2EEE3; color: #1E2433; border-radius: 3px; padding: 18px 22px 20px; background-image: repeating-linear-gradient(transparent 0 29px, #C9D3E3 29px 30px); background-position: 0 14px; font-family: "Cormorant Garamond", Georgia, serif; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.bitacora .rotulo { font-family: var(--f-texto); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7A6A48; }
+.bitacora .ficcion { font-style: italic; font-size: 21px; line-height: 30px; margin: 2px 0 10px; }
+.bitacora .vos { font-size: 24px; font-weight: 700; line-height: 30px; margin: 2px 0 0; }
+.haz { position: absolute; left: 90px; top: 70px; width: 900px; height: 120px; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(245,215,122,.35), rgba(245,215,122,0)); clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%); animation: barrido 9s linear infinite; pointer-events: none; }
+@keyframes barrido { 0% { transform: rotate(-8deg); opacity: .9 } 50% { transform: rotate(8deg); opacity: .5 } 100% { transform: rotate(-8deg); opacity: .9 } }
+.cielo { border-radius: 40% 60% 55% 45% / 60% 50% 50% 40%; }
+</style>
+
+<script>
+import datos from "../../data/juegos/faro.json";
+const DATOS: any = { faro: datos };
+const $ = (id: string): any => document.getElementById(id);
+const azar = (a: any[]) => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- Faro: la guardia de esta noche ---------- */
+let faCielo = null;
+function pintarFaro() {
+  const ahora = new Date();
+  const hh = String(ahora.getHours()).padStart(2, "0"), mm = String(ahora.getMinutes()).padStart(2, "0");
+  const digito = +mm[1];
+  const esNoche = ahora.getHours() >= 20 || ahora.getHours() < 7;
+  if (!faCielo) faCielo = esNoche ? "noche" : "despejado";
+  $("fa-hora").innerHTML = `${hh}:${mm[0]}<em>${mm[1]}</em>`;
+  $("fa-explica").textContent = `Guardia ${digito}. ${esNoche ? "Afuera ya es de noche: va la tabla Noche." : "¿Cómo está el cielo por tu ventana?"}`;
+  $("fa-cielos").innerHTML = Object.entries(DATOS.faro.cielos).map(([k, n]) =>
+    `<button class="cielo" type="button" data-cielo="${k}" aria-pressed="${k === faCielo}">${n}</button>`).join("");
+  const [fic, vos] = DATOS.faro.guardias[faCielo][digito];
+  $("fa-rotulo").textContent = `Bitácora · ${DATOS.faro.cielos[faCielo]} · guardia ${digito}`;
+  $("fa-ficcion").textContent = fic;
+  $("fa-vos").textContent = vos;
+}
+$("fa-cielos").addEventListener("click", e => { const b = e.target.closest("[data-cielo]"); if (b) { faCielo = b.dataset.cielo; pintarFaro(); } });
+$("fa-reloj").onclick = pintarFaro;
+
+pintarFaro();
+</script>

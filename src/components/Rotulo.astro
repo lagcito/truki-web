@@ -1,0 +1,13 @@
+---
+// Cartel de sección: papel rasgado pegado con cinta, escrito con fibrón.
+interface Props { titulo: string; bajada?: string; amarillo?: boolean; nivel?: 1 | 2 }
+const { titulo, bajada, amarillo = false, nivel = 2 } = Astro.props;
+const H = nivel === 1 ? "h1" : "h2";
+---
+<div class="con-cinta">
+  <span class="cinta" aria-hidden="true"></span>
+  <div class:list={["rotulo", { amarillo }]}>
+    <H>{titulo}</H>
+    {bajada && <p>{bajada}</p>}
+  </div>
+</div>

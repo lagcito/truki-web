@@ -1,0 +1,46 @@
+---
+import { r } from "../config";
+// Carteles fluo de papel rasgado, pegados con cinta, cada uno con su inclinación.
+import type { Combo } from "../data/productos";
+import { juego, plata, precioSuelto } from "../data/productos";
+import Llevar from "./Llevar.astro";
+
+interface Props { combos: Combo[] }
+const { combos } = Astro.props;
+---
+<div class="combos">
+  {combos.map((c) => (
+    <article class="cartel">
+      <span class="cinta" aria-hidden="true"></span>
+      <div class="hoja">
+        <h3><a href={r(`/combos/${c.id}`)}>{c.nombre}</a></h3>
+        <p class="para">{c.para}</p>
+        {c.id === "todo-truki"
+          ? <ul><li>Los diez juegos del estante</li></ul>
+          : <ul>{c.items.map((id) => <li>{juego(id).nombre}</li>)}</ul>}
+        <span class="antes"><span class="solo-lectores">Sueltos: </span>{plata(precioSuelto(c))}</span>
+        <span class="estrella grande"><span class="solo-lectores">Combo: </span>{plata(c.precio)}</span>
+        <Llevar item={c} texto="llevá el combo" conPrecio={false} />
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .combos { display: flex; flex-wrap: wrap; gap: 34px 30px; margin-top: 30px; align-items: flex-start; }
+  .cartel { position: relative; flex: 1 1 230px; max-width: 300px; }
+  .hoja { background: #FFF6A8; clip-path: var(--rasgado); padding: 28px 22px 26px; filter: drop-shadow(0 6px 4px rgba(0,0,0,.18)); display: flex; flex-direction: column; gap: 4px; min-height: 290px; }
+  .cartel:nth-child(4n+1) { transform: rotate(-2deg); }
+  .cartel:nth-child(4n+2) { transform: rotate(1.5deg); margin-top: 18px; } .cartel:nth-child(4n+2) .hoja { background: #FFD3E3; }
+  .cartel:nth-child(4n+3) { transform: rotate(-1deg); } .cartel:nth-child(4n+3) .hoja { background: #D3F2CF; }
+  .cartel:nth-child(4n) { transform: rotate(2.5deg); margin-top: 12px; } .cartel:nth-child(4n) .hoja { background: var(--amarillo); }
+  .cartel > .cinta { top: -6px; left: calc(50% - 35px); transform: rotate(-4deg); z-index: 2; }
+  h3 { font-family: var(--f-fibron); font-weight: 400; font-size: 30px; line-height: 1; }
+  h3 a { text-decoration: none; }
+  .para { font-family: var(--f-mano); font-size: 21px; line-height: 1.1; margin: 2px 0 6px; }
+  ul { margin: 0; padding: 0; list-style: none; font-size: 15px; font-weight: 600; }
+  li::before { content: "✓ "; color: var(--rojo); font-weight: 900; }
+  .antes { font-family: var(--f-fibron); font-size: 20px; text-decoration: line-through; text-decoration-color: var(--rojo); text-decoration-thickness: 3px; color: #5C554C; margin-top: auto; }
+  .estrella { margin: -6px 0 0 -6px; transform: rotate(-8deg); }
+  .cartel:nth-child(4n) .estrella { background: #fff; }
+</style>

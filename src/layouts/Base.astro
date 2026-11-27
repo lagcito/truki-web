@@ -1,0 +1,66 @@
+---
+import "../styles/global.css";
+import Fachada from "../components/Fachada.astro";
+import Pie from "../components/Pie.astro";
+import { META_PIXEL_ID, SITIO, r } from "../config";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+}
+const { titulo, descripcion, imagen = "/img/pulseada@2x.webp" } = Astro.props;
+const origen = new URL(SITIO).origin;
+const canonica = new URL(Astro.url.pathname, origen).toString();
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href={r("/favicon.svg")} type="image/svg+xml" />
+    <meta name="theme-color" content="#1C1A1E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={new URL(r(imagen), origen).toString()} />
+    <meta property="og:url" content={canonica} />
+    {META_PIXEL_ID && (
+      <script is:inline define:vars={{ META_PIXEL_ID }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+      </script>
+    )}
+  </head>
+  <body>
+    <Fachada />
+    <main class="pared">
+      <slot />
+    </main>
+    <Pie />
+    <p class="aviso-flotante" id="aviso-flotante" role="status" hidden></p>
+    <script>
+      // Productos que todavía no están cargados en Tiendanube: avisar en vez de llevar a un link roto.
+      // Los que sí están: avisar al píxel de Meta antes de ir al carrito.
+      const aviso = document.getElementById("aviso-flotante")!;
+      let timer: number | undefined;
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLElement>(".llevar");
+        if (!a) return;
+        if (a.dataset.pendiente !== undefined) {
+          e.preventDefault();
+          aviso.textContent = "Todavía no está a la venta: estamos cargando la tienda. Volvé en unos días.";
+          aviso.hidden = false;
+          clearTimeout(timer);
+          timer = window.setTimeout(() => (aviso.hidden = true), 4000);
+        } else if ("fbq" in window) {
+          (window as any).fbq("track", "AddToCart", { content_ids: [a.dataset.producto], value: Number(a.dataset.precio), currency: "ARS" });
+        }
+      });
+    </script>
+  </body>
+</html>

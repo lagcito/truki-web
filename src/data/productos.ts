@@ -1,0 +1,176 @@
+// Catálogo: juegos sueltos y combos. Precios de truki-market/docs/VENTA_ARGENTINA.md (2026-11-27).
+// `varianteTN` es el ID de variante del producto en Tiendanube, para el cart-link
+// (Productos → Más opciones → Compartir link del carrito). Mientras sea null, el link
+// de compra se muestra como "todavía no está a la venta".
+import { TIENDA_URL } from "../config";
+
+export type Gondola = "rapidos" | "grupo" | "solo";
+export type Forma = "mazo" | "libro" | "sobres";
+export type Minijuego = "lunfardo" | "pulseada" | "faro" | "salamanca";
+
+export interface Juego {
+  id: string;
+  nombre: string;
+  gancho: string;
+  descripcion: string[];
+  trae: string;
+  jugadores: string;
+  duracion: string;
+  edad?: string;
+  precio: number;
+  gondola: Gondola;
+  forma: Forma;
+  minijuego?: Minijuego;
+  varianteTN: number | null;
+}
+
+export interface Combo {
+  id: string;
+  nombre: string;
+  para: string;
+  descripcion: string;
+  items: string[];
+  precio: number;
+  varianteTN: number | null;
+}
+
+export const GONDOLAS: { id: Gondola; nombre: string; detalle: string }[] = [
+  { id: "rapidos", nombre: "Para la sobremesa", detalle: "rápidos, de cartas" },
+  { id: "grupo", nombre: "Para la juntada grande", detalle: "una noche entera" },
+  { id: "solo", nombre: "Para vos solo", detalle: "para escribir" },
+];
+
+export const JUEGOS: Juego[] = [
+  {
+    id: "lunfardo", nombre: "Lunfardo", gondola: "rapidos", forma: "mazo", minijuego: "lunfardo",
+    gancho: "Inventá definiciones falsas para palabras reales del lunfardo.",
+    descripcion: [
+      "Uno lee una palabra real y poco conocida: bulín, metejón, chirimbolo. Los demás inventan una definición que suene creíble, y después se vota cuál es la verdadera.",
+      "Son 54 palabras en seis mazos: tango y arrabal, plata y laburo, calle y cana, cuerpo y pilcha, del interior y de la abuela. Con fileteado porteño.",
+    ],
+    trae: "17 hojas A4: cartas, dorsos y reglamento.",
+    jugadores: "4 a 10", duracion: "30 min", edad: "+12", precio: 4900, varianteTN: null,
+  },
+  {
+    id: "pulseada", nombre: "Pulseada de Precios", gondola: "rapidos", forma: "mazo", minijuego: "pulseada",
+    gancho: "Ordená en el tiempo precios reales de la Argentina.",
+    descripcion: [
+      "Cada carta tiene un producto y lo que costaba: un viaje en subte a $0,45, un litro de nafta en australes. Hay que ponerla en la línea de tiempo en el año correcto.",
+      "Son 112 precios reales de 1990 a 2026, cada uno con su fuente. La inflación argentina hecha juego de mesa.",
+    ],
+    trae: "26 hojas A4: cartas doble faz y reglamento.",
+    jugadores: "2 a 8", duracion: "20 min", edad: "+12", precio: 4900, varianteTN: null,
+  },
+  {
+    id: "herencia", nombre: "Herencia", gondola: "rapidos", forma: "mazo",
+    gancho: "Se murió el tío Tito y nadie quiere quedarse con sus cachivaches.",
+    descripcion: [
+      "Sale un cachivache: el perro que muerde a todos, el mate curado hace cuarenta años. Te lo quedás o pagás una ficha para pasárselo al siguiente. Gana el que menos carga.",
+      "33 objetos numerados. Si juntás números seguidos, solo cuenta el más bajo.",
+    ],
+    trae: "11 hojas A4: cartas, 70 fichas y reglamento.",
+    jugadores: "3 a 7", duracion: "15 min", edad: "+10", precio: 4900, varianteTN: null,
+  },
+  {
+    id: "mudanza", nombre: "Mudanza", gondola: "rapidos", forma: "mazo",
+    gancho: "Encastrá los muebles en el plano antes que los demás.",
+    descripcion: [
+      "Cada uno recibe el plano de un departamento y tiene que cubrir todo el piso con los muebles que pide la carta. El primero que termina, gana el punto.",
+      "36 departamentos, todos con solución verificada. Los muebles se recortan.",
+    ],
+    trae: "13 hojas A4: cartas, muebles para recortar, soluciones y reglamento.",
+    jugadores: "1 a 4", duracion: "20 min", edad: "+8", precio: 4900, varianteTN: null,
+  },
+  {
+    id: "fogon", nombre: "Fogón", gondola: "grupo", forma: "mazo",
+    gancho: "Preguntas para la ronda, de las livianas a las que cuestan.",
+    descripcion: [
+      "Un mazo para sentarse en ronda y contar cosas: historias, confesiones, desafíos. Cada carta marca con llamitas cuánto se anima a preguntar.",
+      "102 cartas. Arranca liviano y se pone profundo cuando el grupo quiere.",
+    ],
+    trae: "24 hojas A4: cartas con dorsos y reglas.",
+    jugadores: "3 o más", duracion: "lo que dure la charla", precio: 6900, varianteTN: null,
+  },
+  {
+    id: "consorcio", nombre: "Reunión de Consorcio", gondola: "grupo", forma: "mazo",
+    gancho: "Votá las expensas con un objetivo secreto.",
+    descripcion: [
+      "Cada vecino tiene una ficha oculta con los temas que quiere y el que odia. En ocho rondas, la asamblea vota propuestas que suben o bajan las expensas.",
+      "Se vota en secreto y se discute a los gritos. Probado en un simulador antes de imprimirlo.",
+    ],
+    trae: "17 hojas A4: cartas, planilla y manual.",
+    jugadores: "4 a 8", duracion: "30 a 40 min", edad: "+12", precio: 6900, varianteTN: null,
+  },
+  {
+    id: "sabotaje", nombre: "Sabotaje", gondola: "grupo", forma: "mazo",
+    gancho: "Roles ocultos en una nave rumbo a la colonia. Dos modos.",
+    descripcion: [
+      "Una nave retrofuturista va rumbo a la colonia y hay saboteadores entre la tripulación. En el modo Misiones nadie queda afuera; en el modo Nave hay noche, día y un Capitán que narra.",
+      "72 cartas y un manual con el guion del Capitán.",
+    ],
+    trae: "17 hojas A4: cartas, bitácora y manual.",
+    jugadores: "5 a 13", duracion: "20 a 45 min", edad: "+12", precio: 9900, varianteTN: null,
+  },
+  {
+    id: "escape", nombre: "Escape del Departamento", gondola: "grupo", forma: "sobres",
+    gancho: "Una sala de escape en 11 hojas A4. Se juega una vez.",
+    descripcion: [
+      "El tío Tito dejó la caja fuerte con la herencia y hay 60 minutos antes de que llegue el escribano. Cada sobre es una hoja que se dobla y se cierra con cinta.",
+      "La cadena de acertijos está verificada de punta a punta.",
+    ],
+    trae: "11 hojas A4 para armar los sobres, y la solución aparte.",
+    jugadores: "1 a 6", duracion: "60 min", edad: "+12", precio: 9900, varianteTN: null,
+  },
+  {
+    id: "faro", nombre: "Faro", gondola: "solo", forma: "libro", minijuego: "faro",
+    gancho: "Un diario con forma de juego para quien mantiene una luz prendida.",
+    descripcion: [
+      "Sos quien cuida un faro en el fin del mundo. Cada noche mirás el cielo por tu ventana y el reloj: eso elige la guardia. La ficción ocupa dos líneas; lo que escribís es tu vida.",
+      "50 guardias. No hace falta nada más que el libro y algo para escribir.",
+    ],
+    trae: "Libro A5 de 18 páginas.",
+    jugadores: "1", duracion: "un rato por noche", precio: 5900, varianteTN: null,
+  },
+  {
+    id: "salamanca", nombre: "Salamanca", gondola: "solo", forma: "libro", minijuego: "salamanca",
+    gancho: "Rol gauchesco en solitario. El pacto se cobra en siete inviernos.",
+    descripcion: [
+      "Hiciste un pacto en la Salamanca y en siete inviernos vienen a cobrarte. Mientras tanto andás por la pampa y cada noche escribís en tu libreta.",
+      "40 noches, una por carta del mazo español. Hace falta un mazo, una taba o una moneda, y siete porotos.",
+    ],
+    trae: "Libro A5 de 26 páginas.",
+    jugadores: "1", duracion: "40 noches", precio: 5900, varianteTN: null,
+  },
+];
+
+export const COMBOS: Combo[] = [
+  {
+    id: "sobremesa-de-fiestas", nombre: "Sobremesa de fiestas", para: "Navidad y Año Nuevo, con la familia",
+    descripcion: "Cuatro juegos cortos para después de comer, cuando nadie se quiere levantar de la mesa.",
+    items: ["pulseada", "herencia", "lunfardo", "mudanza"], precio: 12900, varianteTN: null,
+  },
+  {
+    id: "noche-de-grupo-grande", nombre: "Noche de grupo grande", para: "cumpleaños y juntadas de 6 a 12",
+    descripcion: "Para cuando son muchos y la noche es larga.",
+    items: ["sabotaje", "consorcio", "escape"], precio: 17900, varianteTN: null,
+  },
+  {
+    id: "para-vos", nombre: "Para vos", para: "para regalar o regalarse",
+    descripcion: "Los dos libros para escribir de noche.",
+    items: ["faro", "salamanca"], precio: 8900, varianteTN: null,
+  },
+  {
+    id: "todo-truki", nombre: "Todo Truki", para: "los diez juegos del estante",
+    descripcion: "Todo el estante, de una.",
+    items: JUEGOS.map((j) => j.id), precio: 29900, varianteTN: null,
+  },
+];
+
+export const juego = (id: string) => JUEGOS.find((j) => j.id === id)!;
+export const plata = (n: number) => "$" + n.toLocaleString("es-AR");
+export const precioSuelto = (c: Combo) => c.items.reduce((s, id) => s + juego(id).precio, 0);
+export const combosDe = (id: string) => COMBOS.filter((c) => c.id !== "todo-truki" && c.items.includes(id));
+
+/** Link al carrito de Tiendanube, o null si el producto todavía no está cargado. */
+export const linkCompra = (item: { varianteTN: number | null }) =>
+  item.varianteTN ? `${TIENDA_URL}/cart-link/${item.varianteTN}` : null;

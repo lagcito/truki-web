@@ -1,0 +1,101 @@
+---
+// Minijuego Pulseada: ¿en qué año?. Datos: src/data/juegos/pulseada.json (npm run importar).
+// Tiene el estilo de su propio juego, no el del almacén.
+import "@fontsource/oswald/500.css";
+import "@fontsource/oswald/700.css";
+---
+<div class="j-pulseada">
+  <div class="cabeza">
+    <h3>¿En qué año?</h3>
+    <div class="marcador"><span>Acertadas: <b id="pu-puntos">0</b></span><span>Boletos: <b id="pu-vidas">3</b></span></div>
+  </div>
+  <div class="carta-actual">
+    <div class="cartita grande" id="pu-actual"></div>
+    <div class="instr"><strong>Ponela en la línea</strong>Tocá el hueco donde va este precio. Si le errás, perdés un boleto. Con tres errores se termina.</div>
+  </div>
+  <div class="linea-tiempo"><div class="fila" id="pu-linea"></div></div>
+  <p class="msj-pulseada" id="pu-msj" aria-live="polite"></p>
+</div>
+
+<style is:global>
+/* Pulseada: cartel de transporte (azul, blanco, precio con fibrón) */
+.j-pulseada { --pu-azul: #1F7BD8; background: #F4F1EA; color: var(--tinta); padding: 22px clamp(14px, 3vw, 28px) 26px; }
+.j-pulseada .cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--pu-azul); color: #fff; padding: 10px 14px; border-radius: 4px; }
+.j-pulseada .cabeza h3 { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 22px; }
+.j-pulseada .marcador { font-family: "Oswald", sans-serif; font-size: 16px; display: flex; gap: 16px; font-variant-numeric: tabular-nums; }
+.carta-actual { display: flex; gap: 18px; align-items: center; justify-content: center; margin: 20px 0 10px; flex-wrap: wrap; text-align: center; }
+.cartita { width: 150px; min-height: 196px; background: #FBF8F1; border: 2px solid #CFC7B6; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 8px; text-align: center; flex: none; position: relative; }
+.cartita .cat { font-family: "Oswald", sans-serif; font-size: 11px; color: #fff; background: var(--pu-azul); padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .05em; }
+.cartita .prod { font-family: Georgia, serif; font-size: 14px; line-height: 1.2; }
+.cartita .px { font-family: var(--f-fibron); background: var(--amarillo); border: 1.5px solid var(--tinta); padding: 2px 8px; font-size: 20px; transform: rotate(-4deg); white-space: nowrap; }
+.cartita .anio { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 22px; color: var(--pu-azul); font-variant-numeric: tabular-nums; }
+.cartita .anio.oculto { color: #B3AA97; }
+.cartita.grande { width: 190px; min-height: 236px; border-color: var(--pu-azul); box-shadow: 0 8px 0 rgba(31,123,216,.18); }
+.cartita.grande .prod { font-size: 17px; } .cartita.grande .px { font-size: 28px; }
+.cartita.error { border-color: var(--rojo); } .cartita.error .anio { color: var(--rojo); }
+.cartita.nueva { animation: aparecer .5s; }
+@keyframes aparecer { from { transform: translateY(-14px); opacity: .3 } }
+.carta-actual .instr { max-width: 260px; text-align: left; font-size: 15px; }
+.carta-actual .instr strong { font-family: "Oswald", sans-serif; font-size: 22px; display: block; color: var(--pu-azul); text-transform: uppercase; }
+.linea-tiempo { overflow-x: auto; padding: 8px 2px 12px; }
+.linea-tiempo .fila { display: flex; align-items: center; gap: 6px; width: max-content; margin: 0 auto; }
+.hueco { width: 44px; height: 196px; border: 2px dashed #9DB9D9; border-radius: 8px; background: transparent; color: var(--pu-azul); font-family: "Oswald", sans-serif; font-weight: 700; font-size: 14px; flex: none; }
+.hueco:hover:not(:disabled) { background: rgba(31,123,216,.1); border-style: solid; }
+.hueco:disabled { opacity: .3; cursor: default; }
+.msj-pulseada { text-align: center; min-height: 26px; font-weight: 700; margin: 4px 0 0; }
+
+</style>
+
+<script>
+import datos from "../../data/juegos/pulseada.json";
+const DATOS: any = { pulseada: datos };
+const $ = (id: string): any => document.getElementById(id);
+const azar = (a: any[]) => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- Pulseada: ¿en qué año? ---------- */
+let pu = null;
+const cartaPulseada = (c, conAnio, clase = "", id = "") => `<div class="cartita ${clase}"${id ? ` id="${id}"` : ""}>
+  <span class="cat">${c.c}</span><span class="prod">${c.n}</span><span class="px">${c.m} ${c.p}</span>
+  <span class="anio ${conAnio ? "" : "oculto"}">${conAnio ? c.y : "¿año?"}</span></div>`;
+function nuevaPulseada() {
+  const mazo = [...DATOS.pulseada].sort(() => Math.random() - .5);
+  pu = { mazo, linea: [mazo.pop()], actual: mazo.pop(), puntos: 0, vidas: 3, fin: false, ultima: null, error: null };
+  $("pu-msj").textContent = "";
+  pintarPulseada();
+}
+function pintarPulseada() {
+  $("pu-puntos").textContent = pu.puntos;
+  $("pu-vidas").textContent = pu.vidas;
+  $("pu-actual").outerHTML = pu.fin
+    ? `<div class="cartita grande" id="pu-actual"><span class="cat">Fin</span><span class="prod">Acertaste ${pu.puntos} ${pu.puntos === 1 ? "precio" : "precios"}.</span><button class="lapiz" type="button" id="pu-otra">jugar otra ↻</button><span></span></div>`
+    : cartaPulseada(pu.actual, false, "grande", "pu-actual");
+  const filas = [];
+  pu.linea.forEach((c, i) => {
+    filas.push(`<button class="hueco" type="button" data-hueco="${i}" ${pu.fin ? "disabled" : ""} aria-label="Poner antes de ${c.y}">acá</button>`);
+    filas.push(cartaPulseada(c, true, (c === pu.ultima ? "nueva " : "") + (c === pu.error ? "error" : "")));
+  });
+  filas.push(`<button class="hueco" type="button" data-hueco="${pu.linea.length}" ${pu.fin ? "disabled" : ""} aria-label="Poner al final">acá</button>`);
+  $("pu-linea").innerHTML = filas.join("");
+  const otra = $("pu-otra"); if (otra) otra.onclick = nuevaPulseada;
+}
+$("pu-linea").addEventListener("click", e => {
+  const b = e.target.closest("[data-hueco]"); if (!b || pu.fin) return;
+  const i = +b.dataset.hueco, y = pu.actual.y, L = pu.linea;
+  const bien = (i === 0 || L[i - 1].y <= y) && (i === L.length || y <= L[i].y);
+  let pos = i;
+  if (bien) { pu.puntos++; pu.error = null; $("pu-msj").textContent = `¡Bien! ${pu.actual.n}: ${pu.actual.m} ${pu.actual.p} en ${y}.`; }
+  else {
+    pu.vidas--; pu.error = pu.actual;
+    pos = L.findIndex(c => c.y > y); if (pos < 0) pos = L.length;
+    $("pu-msj").textContent = `No. Era ${y} (${pu.actual.era}). Quedó en su lugar, en rojo.`;
+  }
+  L.splice(pos, 0, pu.actual); pu.ultima = pu.actual;
+  if (pu.vidas <= 0 || !pu.mazo.length) pu.fin = true; else pu.actual = pu.mazo.pop();
+  pintarPulseada();
+  const nueva = document.querySelector("#pu-linea .cartita.nueva");
+  if (nueva) nueva.scrollIntoView({ block: "nearest", inline: "center" });
+});
+$("pu-reiniciar").onclick = nuevaPulseada;
+
+nuevaPulseada();
+</script>

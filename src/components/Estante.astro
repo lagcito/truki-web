@@ -1,0 +1,66 @@
+---
+import { r } from "../config";
+// Un estante de madera con juegos parados encima (mazo, libro u hojas) y la estrella de precio.
+// Abajo de la tabla, cada juego tiene su nombre, para cuántos es y el link para llevarlo.
+// En el celular el estante se desliza de costado, como mirar una góndola.
+import type { Juego } from "../data/productos";
+import { plata } from "../data/productos";
+import Llevar from "./Llevar.astro";
+
+interface Props { juegos: Juego[]; titulo?: string; detalle?: string }
+const { juegos, titulo, detalle } = Astro.props;
+---
+<div class="gondola">
+  {titulo && <p class="cartelito">{titulo} {detalle && <small>· {detalle}</small>}</p>}
+  <div class="deslizar">
+    <div class="fila arriba">
+      {juegos.map((j) => (
+        <div class="lugar">
+          <a class:list={["objeto", j.forma]} href={r(`/juegos/${j.id}`)} aria-label={`${j.nombre}: ver el juego`}>
+            <img src={r(`/img/${j.id}.webp`)} srcset={r(`/img/${j.id}.webp`) + " 440w, " + r(`/img/${j.id}@2x.webp`) + " 880w"} sizes="190px" alt="" width="440" height="600" loading="lazy" decoding="async" />
+          </a>
+          <span class="estrella" aria-hidden="true">{plata(j.precio)}</span>
+          {j.minijuego && <span class="sello" aria-hidden="true">¡Pro&shy;balo acá!</span>}
+        </div>
+      ))}
+      <slot />
+    </div>
+    <div class="tabla"></div>
+    <div class="fila abajo">
+      {juegos.map((j) => (
+        <div class="lugar">
+          <h3><a href={r(`/juegos/${j.id}`)}>{j.nombre}</a></h3>
+          <p class="para">{j.jugadores === "1" ? "para una persona" : `de ${j.jugadores}`} · {j.duracion}</p>
+          <Llevar item={j} />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .gondola { margin-top: 34px; }
+  .cartelito { font-family: var(--f-mano); font-size: 26px; font-weight: 700; margin: 0 0 -6px 8px; display: inline-block; transform: rotate(-2deg); }
+  .cartelito small { font-weight: 500; color: var(--gris); font-size: inherit; }
+  .deslizar { overflow-x: auto; padding: 24px 4px 4px; scrollbar-width: thin; }
+  .fila { display: flex; gap: clamp(28px, 3vw, 40px); padding-left: 22px; padding-right: 40px; min-width: max-content; }
+  @media (min-width: 900px) { .fila { min-width: 0; } }
+  .arriba { align-items: flex-end; padding-top: 26px; }
+  .abajo { padding-top: 14px; padding-bottom: 8px; }
+  .lugar { width: clamp(150px, 17vw, 190px); flex: none; position: relative; }
+  .arriba .lugar:nth-child(4n+1) .objeto { transform: rotate(-2deg); }
+  .arriba .lugar:nth-child(4n+2) .objeto { transform: rotate(1.5deg); }
+  .arriba .lugar:nth-child(4n+3) .objeto { transform: rotate(-.5deg); }
+  .arriba .lugar:nth-child(4n) .objeto { transform: rotate(2.5deg); }
+  .arriba .objeto:hover { transform: translateY(-10px) rotate(0); }
+  .lugar .estrella { position: absolute; right: -26px; top: -26px; transform: rotate(10deg); z-index: 3; pointer-events: none; }
+  .lugar .sello { position: absolute; left: -16px; bottom: 18px; z-index: 3; pointer-events: none; }
+  /* Debajo de la tabla: escrito a mano, cada uno un poco corrido, como etiquetas pegadas a mano */
+  .abajo .lugar:nth-child(odd) { padding-left: 4px; }
+  .abajo .lugar:nth-child(even) { padding-left: 14px; }
+  .abajo h3 { font-size: 18px; font-weight: 800; line-height: 1.15; }
+  .abajo h3 a { text-decoration: none; }
+  .abajo h3 a:hover { text-decoration: underline; }
+  .abajo .para { font-family: var(--f-mano); font-size: 20px; line-height: 1.1; color: var(--gris); margin: 2px 0 8px; }
+  .abajo :global(.llevar) { font-size: 22px; }
+</style>

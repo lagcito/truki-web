@@ -1,0 +1,19 @@
+---
+import { r } from "../config";
+import Base from "../layouts/Base.astro";
+import Rotulo from "../components/Rotulo.astro";
+import Bichito from "../components/Bichito.astro";
+---
+<Base titulo="No está · Truki" descripcion="Esa página no existe.">
+  <section class="seccion">
+    <div class="envoltura vacio">
+      <Bichito class="bichi" />
+      <Rotulo titulo="Eso no lo tenemos" bajada="Buscamos en el depósito y no hay nada con ese nombre." nivel={1} />
+      <a class="lapiz" href={r("/")}>volver al almacén</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 80px; }
+  .vacio :global(.bichi) { width: 120px; }
+</style>

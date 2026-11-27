@@ -1,0 +1,113 @@
+---
+// Minijuego Salamanca: sacá una carta, tirá la taba. Datos: src/data/juegos/salamanca.json (npm run importar).
+// Tiene el estilo de su propio juego, no el del almacén.
+import "@fontsource/im-fell-english/400.css";
+import "@fontsource/im-fell-english/400-italic.css";
+---
+<div class="j-salamanca">
+  <div class="cabeza">
+    <h3>Salamanca</h3>
+    <p class="sub">El pacto que se cobra en siete inviernos</p>
+  </div>
+  <div class="mesa">
+    <div>
+      <div class="naipe" id="sa-naipe">
+        <span class="num" id="sa-num">1</span>
+        <svg id="sa-palo-dibujo" viewBox="0 0 70 90" aria-hidden="true"></svg>
+        <span class="palo" id="sa-palo">Oros</span>
+        <span class="num abajo" id="sa-num2">1</span>
+      </div>
+      <div class="controles-sal">
+        <button class="btn-sal" type="button" id="sa-sacar">Sacá una carta</button>
+      </div>
+    </div>
+    <div class="noche" aria-live="polite">
+      <span class="brava" id="sa-brava" hidden>Carta brava: anda el Mandinga</span>
+      <h4 id="sa-titulo"></h4>
+      <p class="lugar" id="sa-lugar"></p>
+      <p class="txt" id="sa-txt"></p>
+      <div class="tiro">
+        <svg id="taba" viewBox="0 0 64 40" aria-hidden="true"><path d="M8 12 C2 4 18 0 22 8 C28 4 36 4 42 8 C46 0 62 4 56 12 C62 18 62 24 56 28 C62 36 46 40 42 32 C36 36 28 36 22 32 C18 40 2 36 8 28 C2 24 2 18 8 12 Z" fill="#F4EAD2" stroke="#2B2118" stroke-width="2"/><path d="M20 20 H44" stroke="#2B2118" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+        <button class="btn-sal" type="button" id="sa-tirar">Tirá la taba</button>
+      </div>
+      <p class="desenlace" id="sa-desenlace"></p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+/* Salamanca: grabado de almanaque, sepia y rojo */
+.j-salamanca { --sa-papel: #EFE6D2; --sa-tinta: #2B2118; --sa-rojo: #9E2A1F; background: var(--sa-papel); color: var(--sa-tinta); padding: 26px clamp(14px, 3vw, 32px) 30px; font-family: "IM Fell English", Georgia, serif; border: 10px double #B9A27A; }
+.j-salamanca .cabeza { text-align: center; }
+.j-salamanca h3 { font-weight: 400; font-size: clamp(32px, 5vw, 46px); letter-spacing: .12em; text-transform: uppercase; }
+.j-salamanca .sub { font-style: italic; font-size: 19px; margin: 0; }
+.j-salamanca .mesa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; margin-top: 22px; align-items: start; }
+@media (max-width: 640px) { .j-salamanca .mesa { grid-template-columns: 1fr; justify-items: center; } }
+.naipe { width: 150px; height: 230px; background: #FBF6EA; border: 2px solid var(--sa-tinta); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px; position: relative; }
+.naipe .num { font-size: 34px; line-height: 1; align-self: flex-start; color: var(--sa-rojo); }
+.naipe .num.abajo { align-self: flex-end; transform: rotate(180deg); }
+.naipe svg { width: 70px; height: 90px; }
+.naipe .palo { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.naipe.dorso { background: repeating-linear-gradient(45deg, var(--sa-rojo) 0 6px, #B8452F 6px 12px); }
+.naipe.dorso * { visibility: hidden; }
+.controles-sal { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.btn-sal { font-family: "IM Fell English", Georgia, serif; font-size: 18px; border: 2px solid var(--sa-tinta); background: transparent; color: var(--sa-tinta); padding: 6px 14px; border-radius: 2px; }
+.btn-sal:hover:not(:disabled) { background: var(--sa-tinta); color: var(--sa-papel); }
+.btn-sal:disabled { opacity: .35; cursor: default; }
+.noche h4 { font-weight: 400; font-size: 28px; margin: 0; }
+.noche .lugar { font-style: italic; color: var(--sa-rojo); margin: 0 0 8px; }
+.noche p.txt { font-size: 19px; line-height: 1.45; margin: 0 0 12px; max-width: 60ch; }
+.noche .brava { display: inline-block; color: var(--sa-papel); background: var(--sa-rojo); padding: 1px 8px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+.tiro { display: flex; gap: 14px; align-items: center; margin-top: 6px; }
+#taba { width: 64px; height: 40px; flex: none; }
+#taba.tirando { animation: girar .9s ease-out; }
+@keyframes girar { 0% { transform: translateY(0) rotate(0) } 40% { transform: translateY(-30px) rotate(400deg) } 100% { transform: translateY(0) rotate(720deg) } }
+.desenlace { font-size: 19px; line-height: 1.45; margin: 0; }
+.desenlace b { color: var(--sa-rojo); letter-spacing: .1em; text-transform: uppercase; font-weight: 400; }
+.btn-sal { border-radius: 3px 16px 4px 14px / 14px 4px 16px 3px; }
+</style>
+
+<script>
+import datos from "../../data/juegos/salamanca.json";
+const DATOS: any = { salamanca: datos };
+const $ = (id: string): any => document.getElementById(id);
+const azar = (a: any[]) => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- Salamanca: sacá una carta, tirá la taba ---------- */
+const DIBUJOS = {
+  oros: '<circle cx="35" cy="45" r="26" fill="#D9A92B" stroke="#2B2118" stroke-width="2"/><circle cx="35" cy="45" r="15" fill="none" stroke="#9E2A1F" stroke-width="2"/><circle cx="35" cy="45" r="4" fill="#9E2A1F"/>',
+  copas: '<path d="M14 14 H56 C56 40 46 50 35 52 C24 50 14 40 14 14 Z" fill="#C9772E" stroke="#2B2118" stroke-width="2"/><path d="M35 52 V72 M22 78 H48" stroke="#2B2118" stroke-width="5" stroke-linecap="round"/><path d="M18 22 H52" stroke="#9E2A1F" stroke-width="2"/>',
+  espadas: '<path d="M35 6 L41 18 V64 H29 V18 Z" fill="#B9C2C9" stroke="#2B2118" stroke-width="2"/><path d="M18 64 H52" stroke="#9E2A1F" stroke-width="6" stroke-linecap="round"/><path d="M35 66 V84" stroke="#2B2118" stroke-width="7" stroke-linecap="round"/>',
+  bastos: '<path d="M30 84 L26 30 C22 10 48 4 46 26 L40 84 Z" fill="#7A9A3E" stroke="#2B2118" stroke-width="2"/><circle cx="33" cy="40" r="3" fill="#2B2118"/><circle cx="38" cy="56" r="3" fill="#2B2118"/><circle cx="34" cy="70" r="3" fill="#2B2118"/>',
+};
+let sa = null;
+function sacarNaipe() {
+  const n = azar(DATOS.salamanca.noches);
+  sa = { n, tirada: false };
+  const nombre = n.palo[0].toUpperCase() + n.palo.slice(1);
+  $("sa-num").textContent = $("sa-num2").textContent = n.n;
+  $("sa-palo").textContent = nombre;
+  $("sa-palo-dibujo").innerHTML = DIBUJOS[n.palo];
+  $("sa-naipe").classList.remove("dorso");
+  $("sa-naipe").setAttribute("aria-label", `${n.n} de ${nombre}`);
+  $("sa-brava").hidden = !n.brava;
+  $("sa-titulo").textContent = n.t;
+  $("sa-lugar").textContent = `${n.n} de ${nombre} · ${DATOS.salamanca.palos[n.palo]}`;
+  $("sa-txt").textContent = n.txt;
+  const invierno = !n.s && !n.c;
+  $("sa-tirar").disabled = invierno;
+  $("sa-desenlace").innerHTML = invierno ? "<b>Pasa un invierno.</b> Sacá un poroto. Esta noche no se tira la taba: se escribe." : "Escribí la noche y después tirá la taba.";
+}
+$("sa-sacar").onclick = sacarNaipe;
+$("sa-tirar").onclick = () => {
+  if (!sa || sa.tirada) return;
+  sa.tirada = true; $("sa-tirar").disabled = true;
+  const taba = $("taba"); taba.classList.remove("tirando"); void taba.offsetWidth; taba.classList.add("tirando");
+  const suerte = Math.random() < .5;
+  setTimeout(() => {
+    $("sa-desenlace").innerHTML = `<b>${suerte ? "Suerte" : "Culo"}.</b> ${suerte ? sa.n.s : sa.n.c}`;
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900);
+};
+
+sacarNaipe();
+</script>

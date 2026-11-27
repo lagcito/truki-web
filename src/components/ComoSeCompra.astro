@@ -1,0 +1,55 @@
+---
+// Un ticket de almacén de ejemplo y lo que siempre preguntan, como charla con el bichito.
+const charla: [string, string][] = [
+  ["¿Necesito impresora a color?", "No hace falta: cada juego se lee bien en blanco y negro. Si no tenés impresora, cualquier fotocopiadora te lo imprime."],
+  ["¿Qué papel uso?", "Para cartas, cartulina o papel de 180 a 250 gramos. Para manuales y libros, papel común. En cada PDF dice qué conviene."],
+  ["¿Cuándo me llega?", "Apenas se acredita el pago te llega un mail con el link de descarga. Si no lo ves, mirá en el correo no deseado."],
+  ["¿Y si se me mancha el mazo con vino?", "Imprimís otro. El PDF es tuyo. Solo te pedimos que no lo compartas: somos dos haciendo juegos."],
+  ["¿Lo tienen en caja?", "Todavía no. Cuando un juego se venda bien en PDF, hacemos la tirada impresa."],
+];
+---
+<div class="compra">
+  <div class="ticket" aria-label="Ticket de ejemplo">
+    <div class="centro"><b>ALMACÉN TRUKI</b><br />Juegos para imprimir<br />Ticket de ejemplo</div>
+    <hr />
+    <div class="rengl"><span>1 x Sobremesa de fiestas</span><span>12.900,00</span></div>
+    <div class="rengl"><span>Desc. transferencia 10%</span><span>-1.290,00</span></div>
+    <hr />
+    <div class="rengl total"><span>TOTAL</span><span>$ 11.610,00</span></div>
+    <hr />
+    <ol>
+      <li>Pagás con Mercado Pago, tarjeta o transferencia.</li>
+      <li>Te llega el mail con los PDF.</li>
+      <li>Imprimís en A4, mejor en papel grueso.</li>
+      <li>Cortás por la línea punteada.</li>
+    </ol>
+    <hr />
+    <div class="centro">Lo podés imprimir las veces que quieras.<br />¡Gracias, vuelva prontos!</div>
+  </div>
+  <div class="charla">
+    {charla.map(([pregunta, respuesta]) => (
+      <>
+        <p class="dice cliente">{pregunta}</p>
+        <p class="dice bichi">{respuesta}</p>
+      </>
+    ))}
+  </div>
+</div>
+
+<style>
+  .compra { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 48px; margin-top: 34px; align-items: start; }
+  @media (max-width: 820px) { .compra { grid-template-columns: 1fr; } }
+  .ticket { background: #fff; font-family: var(--f-ticket); font-size: 13.5px; line-height: 1.55; padding: 22px 22px 30px; font-variant-numeric: tabular-nums; transform: rotate(1.5deg); filter: drop-shadow(0 8px 8px rgba(0,0,0,.18));
+    -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x;
+            mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x; }
+  .centro { text-align: center; }
+  .rengl { display: flex; justify-content: space-between; gap: 10px; }
+  hr { border: 0; border-top: 1px dashed #999; margin: 10px 0; }
+  .total { font-weight: 700; font-size: 16px; }
+  ol { margin: 6px 0 0; padding-left: 20px; }
+  .charla { display: flex; flex-direction: column; gap: 14px; }
+  .dice { max-width: 34em; padding: 12px 18px; position: relative; line-height: 1.4; }
+  .cliente { align-self: flex-end; background: #fff; border: 2px solid var(--tinta); border-radius: 22px 22px 4px 22px; font-family: var(--f-mano); font-size: 25px; line-height: 1.1; }
+  .bichi { align-self: flex-start; margin-left: 60px; background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 22px 22px 22px 4px; }
+  .bichi::before { content: ""; position: absolute; left: -60px; bottom: -4px; width: 48px; height: 48px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='52' rx='42' ry='39.48' fill='%23FFC72C'/%3E%3Cellipse cx='50' cy='46.54' rx='37.8' ry='32.37' fill='%23FFFFFF'/%3E%3Cellipse cx='50' cy='52' rx='42' ry='39.48' fill='none' stroke='%231C1A1E' stroke-width='4'/%3E%3Ccircle cx='34.46' cy='52.84' r='7.98' fill='%231C1A1E'/%3E%3Ccircle cx='65.54' cy='52.84' r='7.98' fill='%231C1A1E'/%3E%3C/svg%3E"); }
+</style>

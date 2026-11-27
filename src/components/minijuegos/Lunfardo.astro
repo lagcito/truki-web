@@ -1,0 +1,149 @@
+---
+// Minijuego Lunfardo: se te va el bondi. Datos: src/data/juegos/lunfardo.json (npm run importar).
+// Tiene el estilo de su propio juego, no el del almacén.
+import "@fontsource/abril-fatface/400.css";
+import "@fontsource/oswald/700.css";
+---
+<div class="j-lunfardo">
+  <div class="marco">
+    <svg class="rulo a" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="rulo b" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="rulo c" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="rulo d" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40 C6 14 22 6 34 10 C44 14 40 28 30 26 C22 24 24 16 30 17" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="3" fill="#E8649B"/><path d="M12 30 q6 -10 14 -6" fill="none" stroke="#2E8B4E" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="cabeza">
+      <span class="mazo" id="lf-mazo">De la abuela</span>
+      <h3>Se te va el bondi</h3>
+      <p class="sub">Adiviná la palabra antes de que arranque</p>
+    </div>
+    <div class="escena" aria-hidden="true">
+      <svg viewBox="0 0 640 150">
+        <rect x="0" y="140" width="640" height="10" fill="#4A4550"/>
+        <g transform="translate(28 30)">
+          <rect x="8" y="0" width="5" height="110" fill="#8C8794"/>
+          <rect x="-8" y="0" width="38" height="26" rx="3" fill="#F6F0E2"/>
+          <text x="11" y="17" text-anchor="middle" font-family="Oswald, sans-serif" font-size="11" font-weight="700" fill="#17151A">PARADA</text>
+        </g>
+        <g transform="translate(62 96)">
+          <ellipse cx="20" cy="22" rx="20" ry="19" fill="#FFC72C"/><ellipse cx="20" cy="19" rx="18" ry="15.5" fill="#fff"/><ellipse cx="20" cy="22" rx="20" ry="19" fill="none" stroke="#17151A" stroke-width="2"/>
+          <circle cx="13" cy="22" r="3.8" fill="#17151A"/><circle cx="27" cy="22" r="3.8" fill="#17151A"/>
+        </g>
+        <g id="bondi" transform="translate(130 0)">
+          <rect x="0" y="40" width="300" height="88" rx="14" fill="#E8649B"/>
+          <rect x="0" y="92" width="300" height="36" rx="0" fill="#FFC72C"/>
+          <rect x="0" y="40" width="300" height="88" rx="14" fill="none" stroke="#17151A" stroke-width="3"/>
+          <rect x="14" y="52" width="40" height="34" rx="3" fill="#BFD3E6" stroke="#17151A" stroke-width="2"/>
+          <rect x="64" y="52" width="40" height="34" rx="3" fill="#BFD3E6" stroke="#17151A" stroke-width="2"/>
+          <rect x="114" y="52" width="40" height="34" rx="3" fill="#BFD3E6" stroke="#17151A" stroke-width="2"/>
+          <rect x="164" y="52" width="40" height="34" rx="3" fill="#BFD3E6" stroke="#17151A" stroke-width="2"/>
+          <rect x="214" y="52" width="30" height="70" rx="2" fill="#7FA6C8" stroke="#17151A" stroke-width="2"/>
+          <rect x="254" y="52" width="38" height="34" rx="6" fill="#BFD3E6" stroke="#17151A" stroke-width="2"/>
+          <text x="120" y="117" text-anchor="middle" font-family="Abril Fatface, serif" font-size="20" fill="#17151A">60</text>
+          <circle cx="60" cy="130" r="15" fill="#17151A"/><circle cx="60" cy="130" r="6" fill="#8C8794"/>
+          <circle cx="246" cy="130" r="15" fill="#17151A"/><circle cx="246" cy="130" r="6" fill="#8C8794"/>
+        </g>
+      </svg>
+    </div>
+    <div class="palabra" id="lf-palabra" aria-live="polite"></div>
+    <p class="intentos" id="lf-intentos"></p>
+    <div class="teclado" id="lf-teclado"></div>
+    <div class="resultado-lunfardo" id="lf-resultado" hidden>
+      <div class="veredicto" id="lf-veredicto"></div>
+      <p class="def" id="lf-def"></p>
+      <p class="ej" id="lf-ej"></p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+/* Lunfardo: su propio mundo (fileteado, negro, rosa y amarillo) */
+.j-lunfardo { --fl-rosa: #E8649B; --fl-verde: #2E8B4E; --fl-negro: #17151A; background: var(--fl-negro); color: #F6F0E2; }
+.j-lunfardo .marco { margin: 18px; border: 3px solid var(--fl-rosa); outline: 2px solid var(--amarillo); outline-offset: 5px; border-radius: 4px; padding: 24px clamp(14px, 3vw, 32px) 26px; position: relative; }
+.j-lunfardo .rulo { position: absolute; width: 46px; height: 46px; }
+.j-lunfardo .rulo.a { left: 6px; top: 6px; } .j-lunfardo .rulo.b { right: 6px; top: 6px; transform: scaleX(-1); }
+.j-lunfardo .rulo.c { left: 6px; bottom: 6px; transform: scaleY(-1); } .j-lunfardo .rulo.d { right: 6px; bottom: 6px; transform: scale(-1); }
+.j-lunfardo .cabeza { text-align: center; }
+.j-lunfardo .mazo { display: inline-block; background: var(--fl-rosa); color: var(--fl-negro); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 12px; border-radius: 99px; }
+.j-lunfardo h3 { font-family: "Abril Fatface", Georgia, serif; font-weight: 400; font-size: clamp(30px, 5vw, 46px); margin-top: 6px; letter-spacing: .01em; }
+.j-lunfardo .sub { color: var(--amarillo); font-style: italic; font-family: Georgia, serif; margin: 2px 0 0; }
+.escena { margin: 18px auto 6px; max-width: 640px; overflow: hidden; border-bottom: 3px solid #4A4550; }
+.escena svg { display: block; width: 100%; height: auto; }
+#bondi { transition: transform .7s cubic-bezier(.5,0,.3,1); }
+.palabra { display: flex; justify-content: center; gap: clamp(4px, 1vw, 10px); flex-wrap: wrap; margin: 20px 0 6px; }
+.palabra span { width: clamp(28px, 6vw, 46px); border-bottom: 3px solid var(--amarillo); text-align: center; font-family: "Abril Fatface", Georgia, serif; font-size: clamp(24px, 5vw, 38px); line-height: 1.3; min-height: 1.3em; }
+.palabra span.perdida { color: var(--fl-rosa); }
+.intentos { text-align: center; font-size: 14px; color: #B9B2A6; margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+.teclado { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 620px; margin: 0 auto; }
+.teclado button { width: clamp(30px, 8vw, 40px); height: 42px; border-radius: 4px; border: 1.5px solid #5C5664; background: #26232B; font-weight: 800; font-size: 16px; }
+.teclado button:hover:not(:disabled) { border-color: var(--amarillo); }
+.teclado button.bien { background: var(--fl-verde); border-color: var(--fl-verde); }
+.teclado button.mal { background: transparent; color: #6E6876; text-decoration: line-through; }
+.resultado-lunfardo { max-width: 560px; margin: 18px auto 0; background: #F6F0E2; color: var(--fl-negro); border: 3px solid var(--fl-rosa); border-radius: 6px; padding: 16px 18px; }
+.resultado-lunfardo .veredicto { font-family: "Abril Fatface", Georgia, serif; font-size: 24px; }
+.resultado-lunfardo .def { font-weight: 700; margin: 6px 0 4px; }
+.resultado-lunfardo .ej { font-style: italic; font-family: Georgia, serif; color: #4A4550; margin: 0; }
+.teclado { gap: 8px; max-width: 640px; }
+.teclado button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 40%, #FBF6E9 0 58%, #CFC6B4 60%); color: #17151A; box-shadow: 0 0 0 2px #8C8794, 0 4px 0 #0E0C10; font-family: "Abril Fatface", Georgia, serif; font-weight: 400; font-size: 18px; transition: transform .08s, box-shadow .08s; }
+.teclado button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 2px #8C8794, 0 1px 0 #0E0C10; }
+.teclado button:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--amarillo), 0 4px 0 #0E0C10; }
+.teclado button.bien { background: radial-gradient(circle at 50% 40%, #6FCF8E 0 58%, #2E8B4E 60%); }
+.teclado button.mal { background: #2B2830; color: #5D5866; box-shadow: 0 0 0 2px #3A3640; transform: translateY(3px); text-decoration: line-through; }
+@media (max-width: 480px) { .teclado button { width: 34px; height: 34px; font-size: 15px; } }
+</style>
+
+<script>
+import datos from "../../data/juegos/lunfardo.json";
+const DATOS: any = { lunfardo: datos };
+const $ = (id: string): any => document.getElementById(id);
+const azar = (a: any[]) => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- Lunfardo: se te va el bondi ---------- */
+const MAX_ERR = 6;
+const LETRAS = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
+const base = ch => ch === "Ñ" ? "Ñ" : ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+let lf = null;
+function nuevaPalabra() {
+  let w; do { w = azar(DATOS.lunfardo); } while (lf && w.p === lf.w.p);
+  lf = { w, up: w.p.toUpperCase(), usadas: new Set(), err: 0, fin: false };
+  $("lf-mazo").textContent = w.m;
+  $("lf-resultado").hidden = true;
+  $("lf-teclado").innerHTML = LETRAS.map(l => `<button type="button" data-letra="${l}" aria-label="Letra ${l}">${l}</button>`).join("");
+  pintarLunfardo();
+}
+function pintarLunfardo() {
+  const { up, usadas, err, fin } = lf;
+  $("lf-palabra").innerHTML = [...up].map(ch => {
+    const ok = usadas.has(base(ch));
+    return `<span class="${fin && !ok ? "perdida" : ""}">${ok || fin ? ch : ""}</span>`;
+  }).join("");
+  $("lf-intentos").textContent = fin ? "" : err === 0 ? "El bondi está parado. Tenés 6 errores." : `Errores: ${err} de ${MAX_ERR}`;
+  document.getElementById("bondi").setAttribute("transform", `translate(${130 + err * (err >= MAX_ERR ? 90 : 62)} 0)`);
+}
+function letra(l) {
+  if (!lf || lf.fin || lf.usadas.has(l)) return;
+  lf.usadas.add(l);
+  const btn = document.querySelector(`[data-letra="${l}"]`);
+  const esta = [...lf.up].some(ch => base(ch) === l);
+  if (btn) { btn.disabled = true; btn.classList.add(esta ? "bien" : "mal"); }
+  if (!esta) lf.err++;
+  const gano = [...lf.up].every(ch => lf.usadas.has(base(ch)));
+  if (gano || lf.err >= MAX_ERR) {
+    lf.fin = true;
+    $("lf-veredicto").textContent = gano ? `¡Subiste! Era «${lf.w.p}».` : `Se te fue el bondi. Era «${lf.w.p}».`;
+    $("lf-def").textContent = lf.w.d;
+    $("lf-ej").textContent = "«" + lf.w.e + "»";
+    $("lf-resultado").hidden = false;
+    document.querySelectorAll("#lf-teclado button").forEach(b => b.disabled = true);
+  }
+  pintarLunfardo();
+}
+$("lf-teclado").addEventListener("click", e => { const b = e.target.closest("[data-letra]"); if (b) letra(b.dataset.letra); });
+document.addEventListener("keydown", e => {
+  if (!$("j-lunfardo").classList.contains("activo") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.matches("input, textarea")) return;
+  const k = e.key.toUpperCase();
+  if (k.length === 1 && LETRAS.includes(k)) letra(k);
+});
+$("lf-otra").onclick = nuevaPalabra;
+
+nuevaPalabra();
+</script>

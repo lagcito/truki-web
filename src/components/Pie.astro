@@ -1,0 +1,15 @@
+---
+import { INSTAGRAM } from "../config";
+---
+<footer>
+  <div class="envoltura">
+    <span class="nofia">Hoy no se fía, mañana sí.</span>
+    <span>Truki · juegos hechos en Buenos Aires{INSTAGRAM && <> · <a href={`https://instagram.com/${INSTAGRAM}`}>@{INSTAGRAM}</a></>}</span>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--tinta); color: #CFC8BB; font-size: 14px; }
+  .envoltura { display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .nofia { font-family: var(--f-fibron); font-size: 26px; color: var(--tinta); background: var(--papel); padding: 4px 16px; transform: rotate(-2deg); }
+</style>

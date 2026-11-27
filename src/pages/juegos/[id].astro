@@ -1,0 +1,93 @@
+---
+import { r } from "../../config";
+// Página de un juego: es adonde apunta cada anuncio. El juego grande sobre el mostrador,
+// qué es, qué trae, el link para llevarlo, el minijuego si tiene, y en qué combo viene.
+import Base from "../../layouts/Base.astro";
+import Rotulo from "../../components/Rotulo.astro";
+import Estante from "../../components/Estante.astro";
+import Mostrador from "../../components/Mostrador.astro";
+import Combos from "../../components/Combos.astro";
+import Llevar from "../../components/Llevar.astro";
+import { JUEGOS, combosDe, plata, type Juego } from "../../data/productos";
+
+export function getStaticPaths() {
+  return JUEGOS.map((j) => ({ params: { id: j.id }, props: { j } }));
+}
+const { j } = Astro.props as { j: Juego };
+const combos = combosDe(j.id);
+const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).concat(JUEGOS.filter((x) => x.gondola !== j.gondola)).slice(0, 4);
+---
+<Base titulo={`${j.nombre} · Truki`} descripcion={`${j.gancho} PDF para imprimir en casa, ${plata(j.precio)}.`} imagen={`/img/${j.id}@2x.webp`}>
+  <section class="ficha">
+    <div class="envoltura">
+      <div class="foto">
+        <div class:list={["objeto", j.forma]}>
+          <img src={r(`/img/${j.id}@2x.webp`)} alt={`${j.nombre}: una carta o la portada`} width="880" height="1200" />
+        </div>
+        <span class="estrella grande" aria-hidden="true">{plata(j.precio)}</span>
+        <div class="tapa" aria-hidden="true"></div>
+      </div>
+      <div class="texto">
+        <Rotulo titulo={j.nombre} bajada={j.gancho} nivel={1} />
+        <div class="cuerpo">
+          {j.descripcion.map((p) => <p>{p}</p>)}
+        </div>
+        <dl class="datos">
+          <div><dt>Juegan</dt><dd>{j.jugadores === "1" ? "una persona" : j.jugadores}</dd></div>
+          <div><dt>Dura</dt><dd>{j.duracion}</dd></div>
+          {j.edad && <div><dt>Edad</dt><dd>{j.edad}</dd></div>}
+          <div><dt>Trae</dt><dd>{j.trae}</dd></div>
+        </dl>
+        <div class="comprar" id="comprar">
+          <Llevar item={j} texto={`llevá ${j.nombre}`} />
+          <p class="como">PDF para imprimir en casa. Te llega al mail apenas se acredita el pago.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {j.minijuego && (
+    <section class="zona-probar">
+      <div class="envoltura">
+        <Rotulo titulo="Probalo acá" bajada="Una muestra con el contenido de verdad." amarillo />
+      </div>
+      <Mostrador juegos={[j.minijuego]} />
+    </section>
+  )}
+
+  {combos.length > 0 && (
+    <section class="seccion">
+      <div class="envoltura">
+        <Rotulo titulo="También viene en combo" bajada="Más barato que comprarlos sueltos." />
+        <Combos combos={combos} />
+      </div>
+    </section>
+  )}
+
+  <section class="seccion">
+    <div class="envoltura">
+      <Rotulo titulo="Del mismo estante" />
+      <Estante juegos={otros} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ficha .envoltura { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; padding-block: 64px 40px; }
+  @media (max-width: 820px) { .ficha .envoltura { grid-template-columns: 1fr; } .foto { max-width: 340px; } }
+  .foto { position: relative; padding: 0 20px 30px; }
+  .foto .objeto { transform: rotate(-2.5deg); }
+  .foto .estrella { position: absolute; right: -10px; top: -30px; transform: rotate(12deg); }
+  .foto .tapa { position: absolute; left: -10px; right: -10px; bottom: 0; height: 30px; background: linear-gradient(var(--madera-clara) 0 9px, var(--madera) 9px, var(--madera-osc)); border-radius: 2px; z-index: -1; }
+  .texto { display: flex; flex-direction: column; gap: 22px; }
+  .cuerpo { display: flex; flex-direction: column; gap: 12px; font-size: 18px; max-width: 58ch; }
+  .datos { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 16px; max-width: 58ch; }
+  .datos div { display: contents; }
+  .datos dt { font-family: var(--f-mano); font-size: 22px; line-height: 1.1; color: var(--gris); }
+  .datos dd { margin: 0; font-weight: 600; }
+  .comprar { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .comprar :global(.llevar) { font-size: 34px; }
+  .comprar :global(.llevar)::before { width: 30px; height: 30px; }
+  .como { font-size: 14px; color: var(--gris); }
+  .zona-probar { background: var(--noche); color: var(--papel); padding-block: 56px 64px; margin-top: 24px; }
+</style>

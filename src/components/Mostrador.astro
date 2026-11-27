@@ -1,0 +1,90 @@
+---
+import { r } from "../config";
+// El mostrador donde se prueban los juegos. Con varios minijuegos, los juegos están
+// apoyados sobre el mostrador y el que elegís se levanta. Con uno solo, va directo.
+// Debajo de cada minijuego hay una nota de papel con qué trae el juego y el link para llevarlo.
+import type { Minijuego } from "../data/productos";
+import { juego } from "../data/productos";
+import Llevar from "./Llevar.astro";
+import Lunfardo from "./minijuegos/Lunfardo.astro";
+import Pulseada from "./minijuegos/Pulseada.astro";
+import Faro from "./minijuegos/Faro.astro";
+import Salamanca from "./minijuegos/Salamanca.astro";
+
+interface Props { juegos: Minijuego[] }
+const { juegos } = Astro.props;
+
+const INFO: Record<Minijuego, { titulo: string; nota: string; otra?: { id: string; texto: string } }> = {
+  lunfardo: { titulo: "Se te va el bondi", nota: "En el juego de verdad hay 54 palabras: uno lee la palabra, los demás inventan definiciones falsas y se vota cuál es la real.", otra: { id: "lf-otra", texto: "otra palabra ↻" } },
+  pulseada: { titulo: "¿En qué año?", nota: "112 precios reales de 1990 a 2026, cada uno con su fuente. En la mesa se juega de 2 a 8.", otra: { id: "pu-reiniciar", texto: "empezar de nuevo ↻" } },
+  faro: { titulo: "La guardia de hoy", nota: "El libro trae 50 guardias. Mirás por la ventana, mirás el reloj y escribís sobre tu vida.", otra: { id: "fa-reloj", texto: "mirar el reloj de nuevo ↻" } },
+  salamanca: { titulo: "Tirá la taba", nota: "El libro trae 40 noches, una por carta del mazo español. Hace falta un mazo, una taba o una moneda, y siete porotos." },
+};
+const COMPONENTES = { lunfardo: Lunfardo, pulseada: Pulseada, faro: Faro, salamanca: Salamanca };
+const varios = juegos.length > 1;
+---
+<div class="mostrador" data-mostrador>
+  {varios && (
+    <div class="envoltura">
+      <div class="objetos" role="tablist" aria-label="Juegos para probar">
+        {juegos.map((id, i) => (
+          <button class="objeto-juego" role="tab" id={`tab-${id}`} aria-controls={`j-${id}`} aria-selected={i === 0 ? "true" : "false"} data-juego={id} type="button">
+            <img src={r(`/img/${id}.webp`)} alt="" width="440" height="600" loading="lazy" />
+            <span>{INFO[id].titulo}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="tapa" aria-hidden="true"></div>
+  <div class="envoltura">
+    {juegos.map((id, i) => {
+      const Componente = COMPONENTES[id];
+      const j = juego(id);
+      return (
+        <div class:list={["juego", { activo: i === 0 }]} id={`j-${id}`} role={varios ? "tabpanel" : undefined} aria-labelledby={varios ? `tab-${id}` : undefined}>
+          <Componente />
+          <div class="nota">
+            <p>{INFO[id].nota}</p>
+            <div class="acciones">
+              {INFO[id].otra && <button class="lapiz" type="button" id={INFO[id].otra.id}>{INFO[id].otra.texto}</button>}
+              <Llevar item={j} texto={`llevá ${j.nombre}`} />
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .mostrador { position: relative; }
+  .objetos { display: flex; gap: clamp(14px, 3vw, 36px); align-items: flex-end; padding: 30px 10px 0; flex-wrap: wrap; }
+  .objeto-juego { width: 108px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .objeto-juego img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 12px rgba(0,0,0,.4); transform: rotate(var(--g, -4deg)); transition: transform .2s; }
+  .objeto-juego:nth-child(2) { --g: 3deg; } .objeto-juego:nth-child(3) { --g: -2deg; } .objeto-juego:nth-child(4) { --g: 5deg; }
+  .objeto-juego span { font-family: var(--f-mano); font-size: 22px; line-height: 1; color: #CFC7BB; text-align: center; }
+  .objeto-juego:hover img { transform: translateY(-6px) rotate(0); }
+  .objeto-juego[aria-selected="true"] img { transform: translateY(-22px) rotate(0) scale(1.06); box-shadow: 0 20px 22px rgba(0,0,0,.5); }
+  .objeto-juego[aria-selected="true"] span { color: var(--amarillo); text-decoration: underline wavy; text-underline-offset: 5px; }
+  .tapa { height: 22px; background: linear-gradient(var(--madera-clara) 0 7px, var(--madera) 7px, var(--madera-osc)); }
+  .juego { display: none; }
+  .juego.activo { display: block; }
+  /* La nota: un papel rasgado que queda apoyado, torcido, sobre el borde del juego */
+  .nota { position: relative; z-index: 2; margin: -18px 0 0 auto; width: min(560px, 100%); background: #FFFDF6; color: var(--tinta); clip-path: var(--rasgado); padding: 24px 26px 22px; transform: rotate(-1.2deg); filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+  .nota p { font-size: 15px; max-width: 52ch; }
+  .acciones { display: flex; gap: 10px 24px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-mostrador]").forEach((m) => {
+    const objetos = m.querySelectorAll<HTMLElement>(".objeto-juego");
+    objetos.forEach((o) => o.addEventListener("click", () => {
+      objetos.forEach((x) => x.setAttribute("aria-selected", String(x === o)));
+      m.querySelectorAll(".juego").forEach((j) => j.classList.toggle("activo", j.id === "j-" + o.dataset.juego));
+    }));
+  });
+  // Desde el estante: /#probar-lunfardo abre ese juego en el mostrador
+  const pedido = location.hash.match(/^#probar-(\w+)/);
+  if (pedido) document.getElementById("tab-" + pedido[1])?.click();
+</script>

@@ -1,0 +1,37 @@
+# truki-web
+
+La web de Truki Games: el **Almacén Truki**. Es un sitio estático hecho con Astro. Se cobra con
+Tiendanube: cada juego y cada combo tiene un link que lo agrega al carrito de la tienda.
+Decisiones en `../truki-market/docs/VENTA_ARGENTINA.md` y el boceto en `../truki-market/web-boceto/almacen/`.
+
+## Correr
+
+    npm install
+    npm run importar   # trae datos e imágenes de ../truki-forge/games (Python + Pillow + pdftoppm)
+    npm run dev        # http://localhost:4321
+    npm run build      # genera dist/, listo para subir
+
+Requiere Node 22.12 o más nuevo (Astro 6).
+
+## Qué hay
+
+| Ruta | Qué es |
+|---|---|
+| `/` | Portada con pizarrón, estantes, mostrador con 4 minijuegos, combos, cómo se compra, yapa |
+| `/juegos/<id>` | Un juego: descripción, qué trae, link para llevarlo, minijuego si tiene, combos. Es el destino de los anuncios |
+| `/combos/<id>` | Un combo, con todos sus juegos en el estante |
+
+- `src/data/productos.ts`: catálogo, precios y combos. **Acá se cargan los ID de variante de Tiendanube** (`varianteTN`).
+- `src/config.ts`: URL de la tienda, Instagram, píxel de Meta, dominio.
+- `src/components/minijuegos/`: Lunfardo (se te va el bondi), Pulseada (¿en qué año?), Faro (la guardia de hoy) y Salamanca (tirá la taba). Cada uno tiene el estilo de su juego.
+- `src/data/juegos/*.json` y `public/img/`: los genera `npm run importar`. No editarlos a mano.
+
+## Pendiente para salir
+
+1. Crear la tienda en Tiendanube (plan Inicial), cargar los 10 juegos y los 4 combos como productos digitales, y poner la URL en `src/config.ts`.
+2. Copiar el ID de variante de cada producto en `src/data/productos.ts`. Está en Productos → Más opciones → Compartir link del carrito: es el número al final del link. Mientras falte, el link "llevalo" avisa que todavía no está a la venta.
+3. Configurar el 10% de descuento por transferencia en Tiendanube (el ticket de ejemplo lo muestra).
+4. Dominio `truki.com.ar` y hosting en Cloudflare Pages o Netlify: build `npm run build`, carpeta `dist`.
+5. Píxel de Meta: poner el ID en `src/config.ts`. La web ya manda `PageView` y `AddToCart`.
+6. La yapa: conectar el formulario a un servicio de mails. Hoy no manda nada y lo avisa.
+7. Usuario de Instagram en `src/config.ts`.
