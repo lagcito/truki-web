@@ -15,3 +15,20 @@ export const SITIO = "https://lagcito.github.io/truki-web";
 /** La web puede vivir en una subcarpeta (GitHub Pages: /truki-web). Todo link interno pasa por acá. */
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const r = (ruta: string) => BASE + ruta;
+
+/**
+ * Lista de espera para la versión impresa (prueba de demanda del físico).
+ * Las respuestas van a un Formulario de Google y caen en una planilla de los socios.
+ * PENDIENTE: crear el formulario con 4 preguntas de respuesta corta (Mail, Juego, Precio, Página),
+ * abrir "Obtener enlace prellenado", completar con cualquier cosa y copiar acá:
+ *   - accion: la URL del formulario cambiando "/viewform" por "/formResponse"
+ *   - campos: el número "entry.XXXX" de cada pregunta
+ * Mientras `accion` sea null, el formulario muestra el aviso de que todavía no guarda nada.
+ */
+export const LISTA_ESPERA: {
+  accion: string | null;
+  campos: { mail: string; juego: string; precio: string; pagina: string };
+} = {
+  accion: null,
+  campos: { mail: "entry.0", juego: "entry.0", precio: "entry.0", pagina: "entry.0" },
+};

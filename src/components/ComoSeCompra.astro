@@ -9,7 +9,7 @@ const preguntas: [string, string][] = [
   ["¿Necesito impresora a color?", "No hace falta: cada juego se lee bien en blanco y negro. Si no tenés impresora, cualquier fotocopiadora te lo imprime."],
   ["¿Qué papel uso?", "Para cartas, cartulina o papel de 180 a 250 gramos. Para manuales y libros, papel común. En cada PDF dice qué conviene."],
   ["¿Lo puedo imprimir más de una vez?", "Sí. Si se te pierde una carta o se te mancha el mazo, imprimís otro. Te pedimos que no lo compartas: somos dos haciendo juegos."],
-  ["¿Lo tienen en caja?", "Todavía no. Cuando un juego se venda bien en PDF, hacemos la tirada impresa."],
+  ["¿Lo tienen en caja?", "Todavía no. Si se anota suficiente gente en la lista de espera, hacemos la tirada impresa."],
 ];
 ---
 <ol class="pasos">
@@ -19,7 +19,7 @@ const preguntas: [string, string][] = [
 </ol>
 <dl class="preguntas">
   {preguntas.map(([p, rta]) => (
-    <div><dt>{p}</dt><dd>{rta}</dd></div>
+    <div><dt>{p}</dt><dd>{rta}</dd>{p.includes("caja") && <button class="lapiz" type="button" data-lista-espera="sobremesa-de-fiestas" data-origen="preguntas">Anotarme en la lista</button>}</div>
   ))}
 </dl>
 
@@ -35,4 +35,5 @@ const preguntas: [string, string][] = [
   .preguntas div { border-top: 1px solid var(--linea); padding-top: 18px; }
   dt { font-weight: 700; font-size: 17px; }
   dd { margin: 6px 0 0; color: var(--suave); max-width: 52ch; }
+  .preguntas .lapiz { display: inline-block; margin-top: 8px; }
 </style>

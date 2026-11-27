@@ -24,7 +24,10 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
   </div>
   <p class="gancho">{j.gancho}</p>
   <p class="para">{para} · {j.duracion}</p>
-  <Llevar item={j} texto="Comprar" />
+  <div class="acciones">
+    <Llevar item={j} texto="Comprar" />
+    <button class="en-caja" type="button" data-lista-espera={j.id} data-origen="tarjeta">¿En caja?</button>
+  </div>
 </article>
 
 <style>
@@ -37,5 +40,7 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
   .precio { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .gancho { color: var(--suave); font-size: 15px; line-height: 1.4; }
   .para { font-size: 13px; color: var(--suave); }
-  .tarjeta :global(.llevar) { align-self: flex-start; margin-top: 4px; }
+  .acciones { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; margin-top: 4px; }
+  .en-caja { font-size: 14px; font-weight: 600; color: var(--suave); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(23,23,26,.25); }
+  .en-caja:hover { color: var(--tinta); text-decoration-color: currentColor; }
 </style>

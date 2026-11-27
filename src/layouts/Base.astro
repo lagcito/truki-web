@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Fachada from "../components/Fachada.astro";
 import Pie from "../components/Pie.astro";
+import ListaEspera from "../components/ListaEspera.astro";
 import { META_PIXEL_ID, SITIO, r } from "../config";
 
 interface Props {
@@ -45,6 +46,7 @@ const canonica = new URL(Astro.url.pathname, origen).toString();
       <slot />
     </main>
     <Pie />
+    <ListaEspera />
     <p class="aviso-flotante" id="aviso-flotante" role="status" hidden></p>
     <script>
       // Productos que todavía no están cargados en Tiendanube: avisar en vez de llevar a un link roto.

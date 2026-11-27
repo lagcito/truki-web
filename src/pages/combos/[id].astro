@@ -29,6 +29,7 @@ const ahorro = precioSuelto(c) - c.precio;
       </div>
       <Llevar item={c} texto="Comprar combo" grande amarillo />
       <p class="como">Te llegan todos los PDF al mail apenas se acredita el pago.</p>
+      <button class="boton-caja" type="button" data-lista-espera={c.id} data-origen="pagina-combo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z M3 8v8l9 4 9-4V8 M12 12v8"/></svg>Lo quiero impreso, en caja</button>
     </div>
     <Mano ids={c.items.slice(0, 5)} ancho={150} abertura={10} />
   </section>

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Rotulo from "../components/Rotulo.astro";
 import Mano from "../components/Mano.astro";
+import Bichito from "../components/Bichito.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import Mostrador from "../components/Mostrador.astro";
 import Combos from "../components/Combos.astro";
@@ -60,6 +61,21 @@ const FILTROS = [
     <Combos combos={COMBOS} />
   </section>
 
+  <section class="seccion envoltura" id="en-caja">
+    <div class="en-caja">
+      <div class="caja-dibujo" aria-hidden="true">
+        <div class="tapa"></div>
+        <div class="base"><Bichito class="bichi" /></div>
+      </div>
+      <div class="caja-texto">
+        <span class="ceja">Lista de espera</span>
+        <h2>¿Lo querés impreso, en caja?</h2>
+        <p>Por ahora vendemos el PDF. Si se anota suficiente gente, imprimimos los juegos en cartulina, con caja, y los mandamos a todo el país. Anotate y decinos cuál querés y cuánto pagarías: con eso decidimos qué imprimir primero.</p>
+        <button class="llevar grande" type="button" data-lista-espera="sobremesa-de-fiestas" data-origen="portada">Anotarme en la lista</button>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion envoltura" id="compra">
     <Rotulo ceja="Preguntas frecuentes" titulo="Cómo se compra" />
     <ComoSeCompra />
@@ -88,6 +104,18 @@ const FILTROS = [
   .grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(18px, 2.4vw, 32px); }
   @media (max-width: 1000px) { .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 700px) { .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .en-caja { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; background: var(--blanco); border-radius: 28px; padding: clamp(28px, 5vw, 56px); }
+  @media (max-width: 760px) { .en-caja { grid-template-columns: 1fr; } .caja-dibujo { max-width: 220px; } }
+  .caja-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .caja-texto .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .caja-texto h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.02; letter-spacing: -.03em; }
+  .caja-texto p { color: var(--suave); font-size: 17px; max-width: 52ch; }
+  .caja-dibujo { position: relative; aspect-ratio: 1 / .8; perspective: 700px; }
+  .caja-dibujo .base { position: absolute; inset: 22% 6% 0; background: var(--amarillo); border-radius: 10px; display: grid; place-items: center; box-shadow: inset 0 -14px 0 rgba(0,0,0,.06), 0 24px 30px -18px rgba(0,0,0,.4); }
+  .caja-dibujo .base :global(.bichi) { width: 38%; }
+  .caja-dibujo .tapa { position: absolute; left: 3%; right: 3%; top: 8%; height: 22%; background: var(--tinta); border-radius: 10px; transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform .6s cubic-bezier(.3,1.3,.5,1); z-index: 2; }
+  .en-caja:hover .caja-dibujo .tapa { transform: rotateX(62deg) translateY(-18%); }
 
   .oscuro { background: var(--tinta); color: var(--blanco); border-radius: 28px; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) clamp(16px, 4vw, 48px); }
 </style>

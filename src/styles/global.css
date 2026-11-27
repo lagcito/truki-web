@@ -57,6 +57,12 @@ section[id] { scroll-margin-top: 72px; }
 .lapiz { font-weight: 600; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgba(23,23,26,.35); }
 .lapiz:hover { text-decoration-color: currentColor; }
 
+/* Botón secundario: lista de espera de la versión impresa */
+.boton-caja { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--linea); background: var(--blanco); color: var(--tinta); font-weight: 600; font-size: 15px; transition: border-color .15s, transform .15s; }
+.boton-caja:hover { border-color: var(--tinta); }
+.boton-caja:active { transform: scale(.97); }
+.boton-caja svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+
 /* ---------- cartas: inclinación 3D con brillo ---------- */
 .inclina { display: block; position: relative; border-radius: var(--radio); transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.8,.3,1); will-change: transform; }
 .inclina.activa { transition: transform .06s linear; }

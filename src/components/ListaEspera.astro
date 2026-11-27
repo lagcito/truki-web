@@ -1,0 +1,138 @@
+---
+// "¿Lo querés en caja?": lista de espera para la versión impresa. Sirve para medir si la gente
+// quiere el físico antes de imprimir (decisión de socios 2026-11-25: físico solo con demanda probada).
+// Pide mail, juego y cuánto pagaría. Manda a un Formulario de Google (src/config.ts → LISTA_ESPERA)
+// y, si está el píxel de Meta, registra un evento "Lead".
+// Se pone una sola vez por página (en Base.astro). Los botones que lo abren llevan
+// data-lista-espera="<id del juego o combo>".
+import { LISTA_ESPERA } from "../config";
+import { COMBOS, JUEGOS } from "../data/productos";
+const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Más de $35.000"];
+---
+<dialog class="lista" id="lista-espera" aria-labelledby="lista-titulo">
+  <form id="form-lista" novalidate data-accion={LISTA_ESPERA.accion ?? ""} data-campos={JSON.stringify(LISTA_ESPERA.campos)}>
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <div class="caja-cartas" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <h2 id="lista-titulo">Truki en caja</h2>
+    <p class="bajada">Todavía no lo imprimimos. Si se anota suficiente gente, hacemos la tirada: cartas en cartulina, con caja. Te avisamos primero y con precio de lanzamiento.</p>
+
+    <label for="lista-juego">¿Cuál querés en caja?</label>
+    <select id="lista-juego" name="juego">
+      <optgroup label="Juegos">{JUEGOS.map((j) => <option value={j.id}>{j.nombre}</option>)}</optgroup>
+      <optgroup label="Combos">{COMBOS.map((c) => <option value={c.id}>{c.nombre}</option>)}</optgroup>
+    </select>
+
+    <fieldset>
+      <legend>¿Cuánto pagarías por la versión impresa?</legend>
+      <div class="precios">
+        {PRECIOS.map((p, i) => (
+          <label class="opcion"><input type="radio" name="precio" value={p} required={i === 0} /><span>{p}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <label for="lista-mail">Tu mail</label>
+    <input id="lista-mail" name="mail" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required />
+
+    <button class="llevar grande" type="submit">Anotarme</button>
+    <p class="estado" id="lista-estado" aria-live="polite"></p>
+    <p class="chico">Solo te escribimos por esto. Nada de spam.</p>
+  </form>
+</dialog>
+
+<style>
+  .lista { border: 0; padding: 0; border-radius: 24px; width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); background: var(--blanco); color: var(--tinta); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); }
+  .lista::backdrop { background: rgba(23,23,26,.45); backdrop-filter: blur(3px); }
+  .lista[open] { animation: aparecer .3s cubic-bezier(.2,.9,.3,1.15); }
+  @keyframes aparecer { from { transform: translateY(16px) scale(.98); opacity: 0; } }
+  form { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 22px; position: relative; }
+  .cerrar { position: absolute; right: 14px; top: 12px; width: 36px; height: 36px; border-radius: 50%; font-size: 24px; line-height: 1; color: var(--suave); }
+  .cerrar:hover { background: var(--fondo); color: var(--tinta); }
+  .caja-cartas { position: relative; height: 70px; margin-bottom: 6px; }
+  .caja-cartas span { position: absolute; left: 0; bottom: 0; width: 46px; height: 64px; border-radius: 6px; background: var(--amarillo); box-shadow: 0 6px 12px -6px rgba(0,0,0,.4); transform-origin: 50% 140%; }
+  .caja-cartas span:nth-child(1) { transform: rotate(-12deg); background: #1B1A20; }
+  .caja-cartas span:nth-child(2) { transform: rotate(0deg); background: #2F7FD8; left: 8px; }
+  .caja-cartas span:nth-child(3) { transform: rotate(12deg); left: 16px; }
+  .lista[open] .caja-cartas span { animation: abanico .6s cubic-bezier(.3,1.3,.5,1) both; }
+  @keyframes abanico { from { transform: rotate(0); } }
+  h2 { font-size: 28px; letter-spacing: -.02em; }
+  .bajada { color: var(--suave); font-size: 15px; margin-bottom: 8px; }
+  label, legend { font-size: 14px; font-weight: 600; }
+  select, input[type="email"] { min-height: 48px; border: 1px solid var(--linea); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; background: var(--blanco); color: var(--tinta); margin-bottom: 6px; }
+  select:focus, input[type="email"]:focus { outline: 2px solid var(--tinta); border-color: transparent; }
+  fieldset { border: 0; padding: 0; margin: 4px 0 6px; }
+  legend { margin-bottom: 8px; padding: 0; }
+  .precios { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opcion { position: relative; cursor: pointer; }
+  .opcion input { position: absolute; opacity: 0; }
+  .opcion span { display: block; text-align: center; padding: 10px 8px; border: 1px solid var(--linea); border-radius: 12px; font-weight: 500; font-size: 14px; transition: .15s; }
+  .opcion:hover span { border-color: var(--tinta); }
+  .opcion input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
+  .opcion input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  form :global(.llevar) { justify-content: center; margin-top: 6px; }
+  .estado { font-weight: 600; font-size: 15px; min-height: 1.3em; }
+  .estado.ok { color: #1E7A3C; }
+  .estado.error { color: var(--rojo); }
+  .chico { font-size: 12px; color: var(--suave); text-align: center; }
+</style>
+
+<script>
+  const dialogo = document.getElementById("lista-espera") as HTMLDialogElement;
+  const form = document.getElementById("form-lista") as HTMLFormElement;
+  const estado = document.getElementById("lista-estado")!;
+  const select = document.getElementById("lista-juego") as HTMLSelectElement;
+  let origen = "";
+
+  document.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-lista-espera]");
+    if (!b) return;
+    e.preventDefault();
+    const id = b.dataset.listaEspera;
+    if (id && [...select.options].some((o) => o.value === id)) select.value = id;
+    origen = b.dataset.origen || location.pathname;
+    estado.textContent = ""; estado.className = "estado";
+    form.hidden = false;
+    dialogo.showModal();
+    select.focus();
+    if ("fbq" in window) (window as any).fbq("trackCustom", "AbrioListaEspera", { juego: select.value });
+  });
+  dialogo.addEventListener("click", (e) => { if (e.target === dialogo || (e.target as HTMLElement).closest("[data-cerrar]")) dialogo.close(); });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const mail = (form.elements.namedItem("mail") as HTMLInputElement).value.trim();
+    const precio = (form.querySelector('input[name="precio"]:checked') as HTMLInputElement | null)?.value;
+    estado.className = "estado error";
+    if (!precio) { estado.textContent = "Elegí cuánto pagarías: es lo que más nos sirve saber."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { estado.textContent = "A ese mail le falta algo. Revisalo y probá de nuevo."; return; }
+
+    const accion = form.dataset.accion;
+    if (!accion) {
+      estado.className = "estado";
+      estado.textContent = "Gracias. La lista todavía se está armando y no guardamos tu mail: volvé en unos días.";
+      return;
+    }
+    const campos = JSON.parse(form.dataset.campos || "{}");
+    const datos = new URLSearchParams();
+    datos.append(campos.mail, mail);
+    datos.append(campos.juego, select.options[select.selectedIndex].text);
+    datos.append(campos.precio, precio);
+    datos.append(campos.pagina, origen);
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    boton.disabled = true;
+    try {
+      // Google Forms no devuelve respuesta legible desde otro dominio (no-cors): si no falla la red, se guardó.
+      await fetch(accion, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos.toString() });
+      estado.className = "estado ok";
+      estado.textContent = "¡Listo! Estás en la lista. Te avisamos cuando lo imprimamos.";
+      try { localStorage.setItem("truki-lista-" + select.value, "1"); } catch {}
+      if ("fbq" in window) (window as any).fbq("track", "Lead", { content_name: select.value, value: 0, currency: "ARS" });
+    } catch {
+      estado.textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo.";
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>

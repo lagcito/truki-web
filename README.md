@@ -37,3 +37,4 @@ Requiere Node 22.12 o más nuevo (Astro 6).
 5. Píxel de Meta: poner el ID en `src/config.ts`. La web ya manda `PageView` y `AddToCart`.
 6. La yapa: conectar el formulario a un servicio de mails. Hoy no manda nada y lo avisa.
 7. Usuario de Instagram en `src/config.ts`.
+8. **Lista de espera de la versión impresa** («¿Lo querés en caja?»): crear un Formulario de Google con 4 preguntas de respuesta corta (Mail, Juego, Precio, Página) y cargar su dirección y sus `entry.XXXX` en `LISTA_ESPERA` de `src/config.ts`. Las respuestas caen en la planilla del formulario. Mientras no esté, la ventana avisa que todavía no guarda el mail.
