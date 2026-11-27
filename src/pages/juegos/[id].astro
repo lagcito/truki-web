@@ -17,7 +17,7 @@ const { j } = Astro.props as { j: Juego };
 const combos = combosDe(j.id);
 const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).concat(JUEGOS.filter((x) => x.gondola !== j.gondola)).slice(0, 4);
 ---
-<Base titulo={`${j.nombre} · Truki`} descripcion={`${j.gancho} PDF para imprimir en casa, ${plata(j.precio)}.`} imagen={`/img/${j.id}@2x.webp`}>
+<Base titulo={`${j.nombre} · Truki`} descripcion={`${j.gancho} PDF para imprimir en casa, ${plata(j.precio)}.`}>
   <section class="ficha">
     <div class="envoltura">
       <div class="foto">
@@ -28,7 +28,7 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
         <div class="tapa" aria-hidden="true"></div>
       </div>
       <div class="texto">
-        <Rotulo titulo={j.nombre} bajada={j.gancho} nivel={1} />
+        <Rotulo ceja={`PDF para imprimir · ${j.jugadores === "1" ? "para una persona" : j.jugadores + " jugadores"}`} titulo={j.nombre} bajada={j.gancho} nivel={1} />
         <div class="cuerpo">
           {j.descripcion.map((p) => <p>{p}</p>)}
         </div>
@@ -39,7 +39,7 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
           <div><dt>Trae</dt><dd>{j.trae}</dd></div>
         </dl>
         <div class="comprar" id="comprar">
-          <Llevar item={j} texto={`llevá ${j.nombre}`} />
+          <Llevar item={j} texto={`Llevá ${j.nombre}`} grande />
           <p class="como">PDF para imprimir en casa. Te llega al mail apenas se acredita el pago.</p>
         </div>
       </div>
@@ -49,7 +49,7 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
   {j.minijuego && (
     <section class="zona-probar">
       <div class="envoltura">
-        <Rotulo titulo="Probalo acá" bajada="Una muestra con el contenido de verdad." amarillo />
+        <Rotulo ceja="Gratis, sin registrarte" titulo="Probalo acá" bajada="Una muestra con el contenido real del juego." amarillo />
       </div>
       <Mostrador juegos={[j.minijuego]} />
     </section>
@@ -58,7 +58,7 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
   {combos.length > 0 && (
     <section class="seccion">
       <div class="envoltura">
-        <Rotulo titulo="También viene en combo" bajada="Más barato que comprarlos sueltos." />
+        <Rotulo ceja="Más barato" titulo="También viene en combo" />
         <Combos combos={combos} />
       </div>
     </section>
@@ -66,7 +66,7 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
 
   <section class="seccion">
     <div class="envoltura">
-      <Rotulo titulo="Del mismo estante" />
+      <Rotulo ceja="Seguí mirando" titulo="Del mismo estante" />
       <Estante juegos={otros} />
     </div>
   </section>
@@ -83,11 +83,10 @@ const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).con
   .cuerpo { display: flex; flex-direction: column; gap: 12px; font-size: 18px; max-width: 58ch; }
   .datos { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 16px; max-width: 58ch; }
   .datos div { display: contents; }
-  .datos dt { font-family: var(--f-mano); font-size: 22px; line-height: 1.1; color: var(--gris); }
+  .datos dt { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); padding-top: 3px; }
   .datos dd { margin: 0; font-weight: 600; }
   .comprar { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-  .comprar :global(.llevar) { font-size: 34px; }
-  .comprar :global(.llevar)::before { width: 30px; height: 30px; }
   .como { font-size: 14px; color: var(--gris); }
   .zona-probar { background: var(--noche); color: var(--papel); padding-block: 56px 64px; margin-top: 24px; }
+  .zona-probar > .envoltura { padding-bottom: 32px; }
 </style>

@@ -1,10 +1,11 @@
 ---
-// Título de sección pintado directo en la pared, con fibrón.
-interface Props { titulo: string; bajada?: string; amarillo?: boolean; nivel?: 1 | 2 }
-const { titulo, bajada, amarillo = false, nivel = 2 } = Astro.props;
+// Título de sección con letras de cartel de comercio. `ceja` es la línea chica de arriba.
+interface Props { titulo: string; bajada?: string; ceja?: string; amarillo?: boolean; nivel?: 1 | 2 }
+const { titulo, bajada, ceja, amarillo = false, nivel = 2 } = Astro.props;
 const H = nivel === 1 ? "h1" : "h2";
 ---
 <div class:list={["rotulo", { amarillo }]}>
+  {ceja && <span class="ceja">{ceja}</span>}
   <H>{titulo}</H>
   {bajada && <p>{bajada}</p>}
 </div>

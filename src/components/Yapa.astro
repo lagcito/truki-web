@@ -29,17 +29,17 @@ import { r } from "../config";
   .asoma { position: absolute; width: 140px; height: auto; left: 54%; top: -110px; transform: rotate(9deg); border-radius: 6px; box-shadow: 0 6px 10px rgba(0,0,0,.25); }
   .papel { position: relative; background: var(--kraft); padding: 46px clamp(20px, 5vw, 44px) 36px; clip-path: polygon(0% 4%, 3% 0%, 6% 4%, 9% 0%, 12% 4%, 15% 0%, 18% 4%, 21% 0%, 24% 4%, 27% 0%, 30% 4%, 33% 0%, 36% 4%, 39% 0%, 42% 4%, 45% 0%, 48% 4%, 51% 0%, 54% 4%, 57% 0%, 60% 4%, 63% 0%, 66% 4%, 69% 0%, 72% 4%, 75% 0%, 78% 4%, 81% 0%, 84% 4%, 87% 0%, 90% 4%, 93% 0%, 96% 4%, 100% 0%, 97% 100%, 3% 100%);
     background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 2px, transparent 2px 7px); filter: drop-shadow(0 10px 8px rgba(0,0,0,.2)); }
-  h2 { font-family: var(--f-fibron); font-weight: 400; font-size: clamp(36px, 6vw, 54px); line-height: .95; }
+  h2 { font-stretch: 125%; font-weight: 850; text-transform: uppercase; font-size: clamp(30px, 5vw, 44px); line-height: 1; }
   h2 span { display: inline-block; border: 3px solid var(--rojo); color: var(--rojo); padding: 0 10px; transform: rotate(-4deg); border-radius: 4px; }
   p { margin: 12px 0 18px; max-width: 44ch; }
   form { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
-  label { font-family: var(--f-mano); font-size: 26px; }
-  input { flex: 1 1 200px; min-width: 0; border: 0; border-bottom: 2px solid var(--tinta); background: transparent; padding: 4px 2px; font-family: var(--f-mano); font-size: 26px; color: var(--tinta); border-radius: 0; }
+  label { font-weight: 700; font-size: 15px; padding-bottom: 8px; }
+  input { flex: 1 1 200px; min-width: 0; border: 0; border-bottom: 2px solid var(--tinta); background: transparent; padding: 4px 2px; font-size: 18px; color: var(--tinta); border-radius: 0; }
   input::placeholder { color: rgba(28,26,30,.45); }
   input:focus { outline: none; border-bottom-color: var(--rojo); }
   .mandar { width: 92px; height: 92px; flex: none; display: grid; place-items: center; background: var(--rojo); color: #fff; clip-path: var(--estrella); font-family: var(--f-fibron); font-size: 18px; line-height: 1; transform: rotate(-8deg); transition: transform .2s; }
   .mandar:hover { transform: rotate(8deg) scale(1.05); }
-  .aviso { flex-basis: 100%; font-family: var(--f-mano); font-size: 24px; margin: 4px 0 0; min-height: 1.2em; }
+  .aviso { flex-basis: 100%; font-weight: 600; font-size: 15px; margin: 4px 0 0; min-height: 1.2em; }
 </style>
 
 <script>

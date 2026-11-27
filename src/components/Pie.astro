@@ -1,15 +1,48 @@
 ---
-import { INSTAGRAM } from "../config";
+import { INSTAGRAM, r } from "../config";
+import { COMBOS, JUEGOS } from "../data/productos";
+import Logo from "./Logo.astro";
+const anio = new Date().getFullYear();
 ---
 <footer>
-  <div class="envoltura">
-    <span class="nofia">Hoy no se fía, mañana sí.</span>
-    <span>Truki · juegos hechos en Buenos Aires{INSTAGRAM && <> · <a href={`https://instagram.com/${INSTAGRAM}`}>@{INSTAGRAM}</a></>}</span>
+  <div class="envoltura arriba">
+    <div class="marca">
+      <a href={r("/")} aria-label="Truki, ir al inicio"><Logo /></a>
+      <p>Juegos de cartas y de mesa hechos en Buenos Aires, para imprimir en casa.</p>
+      <p class="nofia">Hoy no se fía, mañana sí.</p>
+    </div>
+    <nav aria-label="Juegos">
+      <h2>Juegos</h2>
+      <ul>{JUEGOS.map((j) => <li><a href={r(`/juegos/${j.id}`)}>{j.nombre}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Combos y ayuda">
+      <h2>Combos</h2>
+      <ul>{COMBOS.map((c) => <li><a href={r(`/combos/${c.id}`)}>{c.nombre}</a></li>)}</ul>
+      <h2 class="otro">Ayuda</h2>
+      <ul>
+        <li><a href={r("/#compra")}>Cómo se compra</a></li>
+        <li><a href={r("/#probar")}>Probá un juego gratis</a></li>
+        {INSTAGRAM && <li><a href={`https://instagram.com/${INSTAGRAM}`}>Instagram @{INSTAGRAM}</a></li>}
+      </ul>
+    </nav>
+  </div>
+  <div class="envoltura abajo">
+    <span>© {anio} Truki Games. Precios en pesos argentinos, finales.</span>
+    <span>Los pagos los procesa Tiendanube.</span>
   </div>
 </footer>
 
 <style>
   footer { background: var(--tinta); color: #CFC8BB; font-size: 14px; }
-  .envoltura { display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
-  .nofia { font-family: var(--f-fibron); font-size: 26px; color: var(--amarillo); }
+  .arriba { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; padding-block: 56px 40px; }
+  @media (max-width: 760px) { .arriba { grid-template-columns: 1fr 1fr; } .marca { grid-column: 1 / -1; } }
+  .marca :global(svg) { height: 40px; width: auto; }
+  .marca p { margin-top: 14px; max-width: 34ch; line-height: 1.5; }
+  .nofia { font-family: var(--f-fibron); font-size: 22px; color: var(--amarillo); }
+  h2 { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--papel); margin-bottom: 12px; }
+  h2.otro { margin-top: 24px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a { text-decoration: none; }
+  nav a:hover { color: var(--amarillo); }
+  .abajo { display: flex; gap: 8px 24px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid rgba(246,240,226,.12); padding-block: 18px calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 13px; color: #9C958A; }
 </style>

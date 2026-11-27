@@ -9,6 +9,7 @@ import ComoSeCompra from "../components/ComoSeCompra.astro";
 import Yapa from "../components/Yapa.astro";
 import Bichito from "../components/Bichito.astro";
 import Llevar from "../components/Llevar.astro";
+import Confianza from "../components/Confianza.astro";
 import { COMBOS, GONDOLAS, JUEGOS, plata, precioSuelto, juego } from "../data/productos";
 
 const destacado = COMBOS.find((c) => c.id === "sobremesa-de-fiestas")!;
@@ -26,7 +27,7 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
           <span class="precio">{plata(destacado.precio)}</span>
           <span class="detalle">{destacado.items.map((id) => juego(id).nombre).join(", ")}. <s>{plata(precioSuelto(destacado))}</s> sueltos</span>
         </div>
-        <Llevar item={destacado} texto="llevá el combo" conPrecio={false} />
+        <div class="ctas"><Llevar item={destacado} texto="Llevá el combo" conPrecio={false} grande /><a class="lapiz" href="#probar">o probá un juego gratis</a></div>
       </div>
       <div class="mostrador-portada" aria-hidden="true">
         <img src={r("/img/pulseada.webp")} alt="" width="440" height="600" />
@@ -39,9 +40,11 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
     </div>
   </section>
 
+  <Confianza />
+
   <section class="seccion" id="estante">
     <div class="envoltura">
-      <Rotulo titulo="El estante" bajada="Cada juego es un PDF para imprimir. Los que tienen sello se prueban en el mostrador." />
+      <Rotulo ceja="10 juegos" titulo="El estante" bajada="Cada juego es un PDF listo para imprimir en A4. Los que dicen «se prueba online» los podés jugar acá antes de comprarlos." />
       {GONDOLAS.map((g) => (
         <Estante juegos={JUEGOS.filter((j) => j.gondola === g.id)} titulo={g.nombre} detalle={g.detalle}>
           {g.id === "solo" && (
@@ -49,7 +52,7 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
               <h3>Llevá los dos</h3>
               <p>Faro y Salamanca, para las noches de escribir.</p>
               <span class="ahora tiza-amarilla">{plata(paraVos.precio)}</span>
-              <Llevar item={paraVos} texto="llevalos" conPrecio={false} />
+              <Llevar item={paraVos} texto="Llevá los dos" conPrecio={false} />
             </div>
           )}
         </Estante>
@@ -59,21 +62,21 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
 
   <section class="zona-mostrador" id="probar">
     <div class="envoltura">
-      <Rotulo titulo="Probá acá" bajada="Agarrá uno del mostrador. Es una muestra con el contenido de verdad." amarillo />
+      <Rotulo ceja="Gratis, sin registrarte" titulo="Probá antes de llevar" bajada="Elegí un juego del mostrador. Es una muestra con el contenido real del juego." amarillo />
     </div>
     <Mostrador juegos={["lunfardo", "pulseada", "faro", "salamanca"]} />
   </section>
 
   <section class="seccion" id="combos">
     <div class="envoltura">
-      <Rotulo titulo="Combos" bajada="Juegos juntos por ocasión, más baratos que sueltos." />
+      <Rotulo ceja="Más barato que suelto" titulo="Combos" bajada="Juegos armados por ocasión." />
       <Combos combos={COMBOS} />
     </div>
   </section>
 
   <section class="seccion" id="compra">
     <div class="envoltura">
-      <Rotulo titulo="Cómo se compra" bajada="Un ticket de ejemplo y lo que siempre preguntan en el mostrador." />
+      <Rotulo ceja="Preguntas frecuentes" titulo="Cómo se compra" bajada="Un ticket de ejemplo y lo que siempre preguntan en el mostrador." />
       <ComoSeCompra />
     </div>
   </section>
@@ -82,9 +85,10 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
 </Base>
 
 <style>
-  .portada .envoltura { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-block: 56px 0; }
+  .portada .envoltura { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-block: 64px 0; }
+  .portada { border-bottom: 0; }
   @media (max-width: 860px) { .portada .envoltura { grid-template-columns: 1fr; } }
-  .pizarron { background: var(--pizarron); color: #EEF0E8; border: 14px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 60px rgba(0,0,0,.45), 6px 10px 0 rgba(0,0,0,.1); padding: 22px 26px 24px; font-family: var(--f-mano); margin-bottom: 36px; }
+  .pizarron { background: var(--pizarron); color: #EEF0E8; border: 14px solid var(--madera); border-radius: 3px; box-shadow: inset 0 0 60px rgba(0,0,0,.45), 0 18px 30px -16px rgba(0,0,0,.5); padding: 26px 30px 28px; font-family: var(--f-mano); margin-bottom: 40px; }
   .pizarron h1 { font-weight: 700; font-size: clamp(42px, 6vw, 66px); line-height: .95; }
   .pizarron h1 span { color: var(--amarillo); }
   .bajada { font-size: 26px; margin: 12px 0 18px; opacity: .9; line-height: 1.15; }
@@ -94,7 +98,8 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
   .precio { font-size: 44px; font-weight: 700; color: var(--amarillo); margin-left: auto; }
   .detalle { flex-basis: 100%; font-size: 22px; opacity: .85; }
   .hoy s { opacity: .6; }
-  .pizarron :global(.llevar) { color: #EEF0E8; text-decoration-color: rgba(238,240,232,.5); }
+  .ctas { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; margin-top: 6px; }
+  .ctas .lapiz { color: #EEF0E8; }
 
   .mostrador-portada { position: relative; height: 300px; }
   .mostrador-portada .tapa { position: absolute; left: -20px; right: -20px; bottom: 0; height: 30px; background: linear-gradient(var(--madera-clara), var(--madera-osc)); border-radius: 4px 4px 0 0; }
@@ -105,7 +110,7 @@ const paraVos = COMBOS.find((c) => c.id === "para-vos")!;
   .mostrador-portada :global(.bichito) { position: absolute; right: 2%; bottom: 26px; width: 110px; animation: asoma 4s ease-in-out infinite; }
   .globo { position: absolute; right: 2%; bottom: 150px; background: #fff; border: 2px solid var(--tinta); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; padding: 12px 18px; font-family: var(--f-mano); font-size: 26px; line-height: 1; }
   .globo::after { content: ""; position: absolute; right: 44px; bottom: -14px; width: 18px; height: 16px; background: #fff; border-right: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); transform: skewX(30deg) rotate(20deg); }
-  @media (max-width: 600px) { .mostrador-portada { height: 250px; } .mostrador-portada img { width: 104px; } .globo { bottom: 140px; font-size: 22px; } .mostrador-portada img:nth-of-type(3) { display: none; } }
+  @media (max-width: 600px) { .pizarron { margin-bottom: 8px; } .mostrador-portada { height: 210px; } .mostrador-portada img { width: 104px; } .globo { bottom: 140px; font-size: 22px; } .mostrador-portada img:nth-of-type(3) { display: none; } }
   @keyframes asoma { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
 
   .cartel-estante { align-self: center; width: 210px; flex: none; }

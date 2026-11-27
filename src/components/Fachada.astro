@@ -8,9 +8,10 @@ const enInicio = Astro.url.pathname.replace(/\/$/, "") === r("");
     <a href={r("/")} class="marca" aria-label="Truki, ir al inicio"><Logo /></a>
     <span class="rubro">almacén de juegos</span>
     <nav aria-label="Secciones">
-      <a href={enInicio ? "#estante" : r("/#estante")}>estante</a>
-      <a href={enInicio ? "#probar" : r("/#probar")}>probá</a>
-      <a href={enInicio ? "#combos" : r("/#combos")}>combos</a>
+      <a href={enInicio ? "#estante" : r("/#estante")}>Juegos</a>
+      <a href={enInicio ? "#probar" : r("/#probar")}>Probá gratis</a>
+      <a href={enInicio ? "#combos" : r("/#combos")}>Combos</a>
+      <a href={enInicio ? "#compra" : r("/#compra")}>Cómo comprar</a>
     </nav>
   </div>
   <div class="toldo" aria-hidden="true"></div>
@@ -21,10 +22,11 @@ const enInicio = Astro.url.pathname.replace(/\/$/, "") === r("");
   .fachada .envoltura { display: flex; align-items: center; gap: 18px; padding-block: calc(14px + env(safe-area-inset-top, 0px)) 10px; }
   .marca { display: block; line-height: 0; }
   .marca :global(svg) { height: 44px; width: auto; }
-  .rubro { font-family: var(--f-fibron); font-size: 18px; color: var(--amarillo); }
-  nav { margin-left: auto; display: flex; gap: 20px; font-family: var(--f-mano); font-size: 24px; }
+  .rubro { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--amarillo); padding-left: 16px; border-left: 1px solid rgba(246,240,226,.25); }
+  @media (max-width: 420px) { .rubro { display: none; } }
+  nav { margin-left: auto; display: flex; gap: 26px; font-size: 15px; font-weight: 600; }
   nav a { text-decoration: none; opacity: .85; }
-  nav a:hover { opacity: 1; text-decoration: underline wavy var(--amarillo); text-underline-offset: 5px; }
+  nav a:hover { opacity: 1; color: var(--amarillo); }
   @media (max-width: 640px) { nav { display: none; } }
   .toldo { height: 46px; background: repeating-linear-gradient(90deg, var(--amarillo) 0 48px, #FBF6E9 48px 96px); position: relative; box-shadow: inset 0 10px 14px -8px rgba(0,0,0,.35); }
   .toldo::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 24px; z-index: 1;

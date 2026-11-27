@@ -20,7 +20,7 @@ const { juegos, titulo, detalle } = Astro.props;
             <img src={r(`/img/${j.id}.webp`)} srcset={r(`/img/${j.id}.webp`) + " 440w, " + r(`/img/${j.id}@2x.webp`) + " 880w"} sizes="190px" alt="" width="440" height="600" loading="lazy" decoding="async" />
           </a>
           <span class="estrella" aria-hidden="true">{plata(j.precio)}</span>
-          {j.minijuego && <span class="sello" aria-hidden="true">¡Pro&shy;balo acá!</span>}
+          {j.minijuego && <span class="sello" aria-hidden="true">Se prueba online</span>}
         </div>
       ))}
       <slot />
@@ -40,8 +40,8 @@ const { juegos, titulo, detalle } = Astro.props;
 
 <style>
   .gondola { margin-top: 34px; }
-  .cartelito { font-family: var(--f-mano); font-size: 26px; font-weight: 700; margin: 0 0 -6px 8px; display: inline-block; }
-  .cartelito small { font-weight: 500; color: var(--gris); font-size: inherit; }
+  .cartelito { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 -8px 4px; }
+  .cartelito small { font-weight: 600; color: var(--gris); font-size: inherit; letter-spacing: .04em; text-transform: none; }
   .deslizar { overflow-x: auto; padding: 24px 4px 4px; scrollbar-width: thin; }
   .fila { display: flex; gap: clamp(28px, 3vw, 40px); padding-left: 22px; padding-right: 40px; min-width: max-content; }
   @media (min-width: 900px) { .fila { min-width: 0; } }
@@ -54,13 +54,11 @@ const { juegos, titulo, detalle } = Astro.props;
   .arriba .lugar:nth-child(4n) .objeto { transform: rotate(1deg); }
   .arriba .objeto:hover { transform: translateY(-10px) rotate(0); }
   .lugar .estrella { position: absolute; right: -26px; top: -26px; transform: rotate(6deg); z-index: 3; pointer-events: none; }
-  .lugar .sello { position: absolute; left: -16px; bottom: 18px; z-index: 3; pointer-events: none; }
+  .lugar .sello { position: absolute; left: 10px; bottom: 12px; z-index: 3; pointer-events: none; }
   /* Debajo de la tabla: escrito a mano, cada uno un poco corrido, como etiquetas pegadas a mano */
-  .abajo .lugar:nth-child(odd) { padding-left: 4px; }
-  .abajo .lugar:nth-child(even) { padding-left: 14px; }
-  .abajo h3 { font-size: 18px; font-weight: 800; line-height: 1.15; }
+    .abajo h3 { font-size: 18px; font-weight: 800; line-height: 1.15; }
   .abajo h3 a { text-decoration: none; }
   .abajo h3 a:hover { text-decoration: underline; }
-  .abajo .para { font-family: var(--f-mano); font-size: 20px; line-height: 1.1; color: var(--gris); margin: 2px 0 8px; }
-  .abajo :global(.llevar) { font-size: 22px; }
+  .abajo .para { font-size: 14px; line-height: 1.35; color: var(--gris); margin: 3px 0 12px; }
+  .abajo :global(.llevar) { font-size: 15px; min-height: 40px; padding: 8px 14px 8px 28px; }
 </style>

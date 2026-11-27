@@ -13,7 +13,7 @@ const { c } = Astro.props as { c: Combo };
 const juegos = c.items.map(juego);
 const ahorro = precioSuelto(c) - c.precio;
 ---
-<Base titulo={`${c.nombre} · Truki`} descripcion={`${c.descripcion} ${juegos.length} juegos para imprimir en casa por ${plata(c.precio)}.`} imagen={`/img/${juegos[0].id}@2x.webp`}>
+<Base titulo={`${c.nombre} · Truki`} descripcion={`${c.descripcion} ${juegos.length} juegos para imprimir en casa por ${plata(c.precio)}.`}>
   <section class="cabeza">
     <div class="envoltura">
       <div class="cartel">
@@ -26,7 +26,7 @@ const ahorro = precioSuelto(c) - c.precio;
             <span class="tiza-amarilla ahora">{plata(c.precio)}</span>
             <span class="ahorro">te ahorrás {plata(ahorro)}</span>
           </div>
-          <Llevar item={c} texto="llevá el combo" conPrecio={false} />
+          <Llevar item={c} texto="Llevá el combo" conPrecio={false} grande />
         </div>
       </div>
     </div>
@@ -34,7 +34,7 @@ const ahorro = precioSuelto(c) - c.precio;
 
   <section class="seccion">
     <div class="envoltura">
-      <Rotulo titulo="Qué trae" bajada={`${juegos.length} juegos en PDF. Tocá cada uno para ver de qué se trata.`} />
+      <Rotulo ceja="El combo" titulo="Qué trae" bajada={`${juegos.length} juegos en PDF. Tocá cada uno para ver de qué se trata.`} />
       {[0, 4, 8].filter((i) => i < juegos.length).map((i) => <Estante juegos={juegos.slice(i, i + 4)} />)}
     </div>
   </section>
@@ -51,5 +51,5 @@ const ahorro = precioSuelto(c) - c.precio;
   .precios { font-size: 30px; font-weight: 700; }
   .ahora { font-size: 60px; line-height: 1; }
   .ahorro { font-size: 26px; }
-  .hoja :global(.llevar) { font-size: 34px; }
+  .hoja :global(.llevar) { align-self: flex-start; margin-top: 8px; }
 </style>
