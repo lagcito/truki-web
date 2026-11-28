@@ -24,7 +24,7 @@ import { r } from "../config";
 </section>
 
 <style>
-  .caja { background: var(--mostaza); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; overflow: hidden; }
+  .caja { background: var(--amarillo); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; overflow: hidden; }
   @media (max-width: 760px) { .caja { grid-template-columns: 1fr; } .carta { max-width: 220px; } }
   .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.02; letter-spacing: -.03em; margin: 8px 0 14px; }
@@ -32,8 +32,6 @@ import { r } from "../config";
   form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
   input { flex: 1 1 220px; min-width: 0; min-height: 52px; border: 0; border-radius: 99px; padding: 0 22px; font: inherit; font-size: 16px; background: var(--blanco); color: var(--tinta); }
   input:focus { outline: 2px solid var(--tinta); }
-  form :global(.llevar) { background: var(--tinta); }
-  form :global(.llevar:hover) { background: #4A2D29; }
   form :global(.llevar) { min-height: 52px; padding: 0 24px; }
   .aviso { flex-basis: 100%; font-weight: 600; font-size: 15px; min-height: 1.3em; }
   .carta { perspective: 900px; justify-self: center; width: min(280px, 100%); transform: rotate(6deg); }

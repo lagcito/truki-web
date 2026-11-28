@@ -1,23 +1,21 @@
-/* Sobremesa · estilo «La mesa» con la identidad v2 (2026-11-28).
-   La marca firma y los juegos hablan: la web usa el logo, el rojo mantel en los botones
-   y las letras de marca (Fraunces en títulos, Instrument Sans en texto). Todo lo demás es
-   el arte de cada juego. Cada minijuego conserva el estilo de su propio juego. */
+/* Sobremesa · estilo «La mesa» con la identidad v3 (2026-11-28): el naipe amarillo.
+   La marca firma y los juegos hablan: la web usa el logo, el amarillo y la tinta de la marca
+   y sus letras (Fraunces en títulos, Instrument Sans en texto). Todo lo demás es el arte de
+   cada juego. Cada minijuego conserva el estilo de su propio juego. */
 @import "@fontsource-variable/fraunces/full.css";
 @import "@fontsource-variable/instrument-sans/index.css";
 
 :root {
   /* Paleta de marca (marca-assets/sobremesa/README.md) */
-  --fondo: #FFF6EA;     /* crema */
+  --fondo: #F4F4F1;
   --blanco: #FFFFFF;
-  --tinta: #2A1715;     /* café */
-  --suave: #75625C;
-  --linea: #EADCC9;
-  --rojo: #C8312B;      /* rojo mantel: botones y acentos */
-  --rojo-hover: #A8271F;
-  --mostaza: #E9A23B;
-  --sifon: #3E6B48;
-  /* Lo usan los minijuegos de Lunfardo y Pulseada como color propio. */
-  --amarillo: #FFC72C;
+  --tinta: #17171A;     /* texto y botones */
+  --suave: #6F6C66;
+  --linea: #E3E1DB;
+  --amarillo: #FFC72C;  /* el naipe: acentos, precios, ofertas */
+  --amarillo-suave: #FFF1C7;
+  /* Errores de formularios y del minijuego de Pulseada. */
+  --rojo: #C9302C;
 
   --f-titulo: "Fraunces Variable", Georgia, serif;
   --f-texto: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
@@ -54,15 +52,15 @@ section[id] { scroll-margin-top: 72px; }
 .rotulo.oscuro .ceja, .rotulo.oscuro p { color: #A9A69F; }
 
 /* ---------- botones ---------- */
-.llevar { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 9px 18px; border-radius: 99px; background: var(--rojo); color: var(--fondo); font-weight: 600; font-size: 15px; line-height: 1.1; text-decoration: none; transition: background .15s, transform .15s; }
-.llevar:hover { background: var(--rojo-hover); }
+.llevar { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 9px 18px; border-radius: 99px; background: var(--tinta); color: var(--blanco); font-weight: 600; font-size: 15px; line-height: 1.1; text-decoration: none; transition: background .15s, transform .15s; }
+.llevar:hover { background: #3A3A40; }
 .llevar:active { transform: scale(.97); }
 .llevar .p { opacity: .7; font-variant-numeric: tabular-nums; }
 .llevar.grande { min-height: 52px; padding: 13px 24px; font-size: 17px; }
-/* Variante para fondos rojos u oscuros: crema con letra roja. */
-.llevar.claro { background: var(--fondo); color: var(--rojo); }
-.llevar.claro:hover { background: var(--blanco); }
-.lapiz { font-weight: 600; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgba(200,49,43,.45); }
+/* Variante para fondos oscuros: amarillo con letra en tinta. */
+.llevar.claro { background: var(--amarillo); color: var(--tinta); }
+.llevar.claro:hover { background: #FFD45C; }
+.lapiz { font-weight: 600; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgba(23,23,26,.35); }
 .lapiz:hover { text-decoration-color: currentColor; }
 
 /* Botón secundario: lista de espera de la versión impresa */
@@ -78,7 +76,7 @@ section[id] { scroll-margin-top: 72px; }
 .inclina .brillo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), rgba(255,255,255,.6), rgba(255,255,255,0) 55%); opacity: 0; transition: opacity .2s; mix-blend-mode: soft-light; }
 .inclina.activa .brillo { opacity: 1; }
 .sello { display: inline-flex; align-items: center; gap: 6px; background: var(--blanco); color: var(--tinta); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
-.sello::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 2px rgba(200,49,43,.25); }
+.sello::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amarillo); box-shadow: 0 0 0 2px rgba(255,199,44,.35); }
 
 /* ---------- aviso flotante ---------- */
 .aviso-flotante { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; background: var(--tinta); color: var(--blanco); padding: 12px 20px; border-radius: 99px; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100% - 32px); text-align: center; animation: subir .3s cubic-bezier(.2,.9,.3,1.2); }
