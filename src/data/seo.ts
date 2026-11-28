@@ -9,7 +9,7 @@ export const abs = (ruta: string) => new URL(r(ruta), origen).toString();
 export const organizacion = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Truki Games",
+  name: "Sobremesa",
   url: abs("/"),
   logo: abs("/favicon.svg"),
   description: "Juegos de cartas y de mesa hechos en Buenos Aires, para imprimir en casa.",
@@ -18,7 +18,7 @@ export const organizacion = {
 export const sitio = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Truki",
+  name: "Sobremesa",
   url: abs("/"),
   inLanguage: "es-AR",
 };
@@ -32,7 +32,7 @@ export function producto(p: Juego | Combo, ruta: string, imagen: string, descrip
     description: descripcion,
     image: abs(imagen),
     url: abs(ruta),
-    brand: { "@type": "Brand", name: "Truki" },
+    brand: { "@type": "Brand", name: "Sobremesa" },
     category: "Juegos de mesa para imprimir",
   };
   const compra = linkCompra(p);

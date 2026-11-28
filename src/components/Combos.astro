@@ -12,7 +12,7 @@ const { combos } = Astro.props;
   {combos.map((c) => {
     const cartas = c.items.slice(0, 4);
     const centro = (cartas.length - 1) / 2;
-    const todo = c.id === "todo-truki";
+    const todo = c.id === "todos-los-juegos";
     return (
       <article class:list={["combo", { todo }]}>
         <a class="abanico" href={r(`/combos/${c.id}`)} aria-label={`${c.nombre}: ver el combo`}>
@@ -28,7 +28,7 @@ const { combos } = Astro.props;
             <s><span class="solo-lectores">Sueltos: </span>{plata(precioSuelto(c))}</s>
             <span class="ahorro">Ahorrás {plata(precioSuelto(c) - c.precio)}</span>
           </p>
-          <Llevar item={c} texto="Comprar combo" amarillo={!todo} />
+          <Llevar item={c} texto="Comprar combo" claro={todo} />
         </div>
       </article>
     );
@@ -48,12 +48,11 @@ const { combos } = Astro.props;
   h3 { font-size: 24px; line-height: 1.1; }
   h3 a { text-decoration: none; }
   .para { font-size: 14.5px; color: var(--suave); }
-  .todo .para, .todo s, .todo .ahorro { color: #A9A69F; }
+  .todo .para, .todo s, .todo .ahorro { color: #BFAEA6; }
   .precios { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   .ahora { font-size: 26px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   s { color: var(--suave); font-variant-numeric: tabular-nums; }
-  .ahorro { font-size: 13px; font-weight: 600; color: #7A5D00; background: rgba(255,199,44,.3); padding: 2px 8px; border-radius: 99px; }
+  .ahorro { font-size: 13px; font-weight: 600; color: var(--sifon); background: rgba(62,107,72,.12); padding: 2px 8px; border-radius: 99px; }
   .todo .ahorro { background: rgba(255,255,255,.1); }
   .texto :global(.llevar) { align-self: flex-start; margin-top: 6px; }
-  .todo :global(.llevar) { background: var(--blanco); color: var(--tinta); }
 </style>

@@ -35,7 +35,7 @@ export interface Combo {
 }
 
 export const GONDOLAS: { id: Gondola; nombre: string; detalle: string }[] = [
-  { id: "rapidos", nombre: "Para la sobremesa", detalle: "rápidos, de cartas" },
+  { id: "rapidos", nombre: "Rápidos", detalle: "de cartas, para después de comer" },
   { id: "grupo", nombre: "Para la juntada grande", detalle: "una noche entera" },
   { id: "solo", nombre: "Para vos solo", detalle: "para escribir" },
 ];
@@ -145,7 +145,7 @@ export const JUEGOS: Juego[] = [
 
 export const COMBOS: Combo[] = [
   {
-    id: "sobremesa-de-fiestas", nombre: "Sobremesa de fiestas", para: "Navidad y Año Nuevo, con la familia",
+    id: "fiestas-en-familia", nombre: "Fiestas en familia", para: "Navidad y Año Nuevo, con la familia",
     descripcion: "Cuatro juegos cortos para después de comer, cuando nadie se quiere levantar de la mesa.",
     items: ["pulseada", "herencia", "lunfardo", "mudanza"], precio: 12900, varianteTN: null,
   },
@@ -160,7 +160,7 @@ export const COMBOS: Combo[] = [
     items: ["faro", "salamanca"], precio: 8900, varianteTN: null,
   },
   {
-    id: "todo-truki", nombre: "Todo Truki", para: "los diez juegos del estante",
+    id: "todos-los-juegos", nombre: "Todos los juegos", para: "los diez juegos del estante",
     descripcion: "Todo el estante, de una.",
     items: JUEGOS.map((j) => j.id), precio: 29900, varianteTN: null,
   },
@@ -169,7 +169,7 @@ export const COMBOS: Combo[] = [
 export const juego = (id: string) => JUEGOS.find((j) => j.id === id)!;
 export const plata = (n: number) => "$" + n.toLocaleString("es-AR");
 export const precioSuelto = (c: Combo) => c.items.reduce((s, id) => s + juego(id).precio, 0);
-export const combosDe = (id: string) => COMBOS.filter((c) => c.id !== "todo-truki" && c.items.includes(id));
+export const combosDe = (id: string) => COMBOS.filter((c) => c.id !== "todos-los-juegos" && c.items.includes(id));
 
 /** Link al carrito de Tiendanube, o null si el producto todavía no está cargado. */
 export const linkCompra = (item: { varianteTN: number | null }) =>

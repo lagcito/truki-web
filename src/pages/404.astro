@@ -1,17 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
 import Rotulo from "../components/Rotulo.astro";
-import Bichito from "../components/Bichito.astro";
+import Logo from "../components/Logo.astro";
 import { r } from "../config";
 ---
-<Base titulo="No está · Truki" descripcion="Esa página no existe.">
+<Base titulo="No está · Sobremesa" descripcion="Esa página no existe.">
   <section class="seccion envoltura vacio">
-    <Bichito class="bichi" />
+    <Logo simbolo class="bichi" />
     <Rotulo titulo="Esa página no existe" bajada="Puede que el link esté mal escrito o que la hayamos movido." nivel={1} />
     <a class="llevar" href={r("/")}>Volver al inicio</a>
   </section>
 </Base>
 <style>
   .vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .vacio :global(.bichi) { width: 96px; margin-bottom: 12px; }
+  .vacio :global(.bichi) { width: 64px; margin-bottom: 12px; }
 </style>

@@ -16,7 +16,7 @@ const { c } = Astro.props as { c: Combo };
 const juegos = c.items.map(juego);
 const ahorro = precioSuelto(c) - c.precio;
 ---
-<Base titulo={`${c.nombre}: ${juegos.length} juegos para imprimir | Truki`} descripcion={`${c.descripcion} ${juegos.map((j) => j.nombre).join(", ")}. ${juegos.length} juegos en PDF por ${plata(c.precio)}.`} jsonld={producto(c, `/combos/${c.id}`, `/img/${juegos[0].id}@2x.webp`, c.descripcion)}>
+<Base titulo={`${c.nombre}: ${juegos.length} juegos para imprimir | Sobremesa`} descripcion={`${c.descripcion} ${juegos.map((j) => j.nombre).join(", ")}. ${juegos.length} juegos en PDF por ${plata(c.precio)}.`} jsonld={producto(c, `/combos/${c.id}`, `/img/${juegos[0].id}@2x.webp`, c.descripcion)}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="lapiz volver" href={r("/#combos")}>← Todos los combos</a>
@@ -28,7 +28,7 @@ const ahorro = precioSuelto(c) - c.precio;
         <s>{plata(precioSuelto(c))}</s>
         <span class="ahorro">Ahorrás {plata(ahorro)}</span>
       </div>
-      <Llevar item={c} texto="Comprar combo" grande amarillo />
+      <Llevar item={c} texto="Comprar combo" grande />
       <p class="como">Te llegan todos los PDF al mail apenas se acredita el pago.</p>
       <button class="boton-caja" type="button" data-lista-espera={c.id} data-origen="pagina-combo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z M3 8v8l9 4 9-4V8 M12 12v8"/></svg>Lo quiero impreso, en caja</button>
     </div>
@@ -47,12 +47,12 @@ const ahorro = precioSuelto(c) - c.precio;
   .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .volver { color: var(--suave); margin-bottom: 8px; }
   .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
-  h1 { font-size: clamp(40px, 5.6vw, 68px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "opsz" 96; }
+  h1 { font-size: clamp(40px, 5.6vw, 68px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "SOFT" 100, "opsz" 144; }
   .desc { font-size: 19px; color: var(--suave); max-width: 40ch; }
   .compra { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .precio { font-size: 34px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   s { color: var(--suave); font-size: 18px; }
-  .ahorro { font-size: 13px; font-weight: 600; color: #7A5D00; background: rgba(255,199,44,.3); padding: 3px 10px; border-radius: 99px; }
+  .ahorro { font-size: 13px; font-weight: 600; color: var(--sifon); background: rgba(62,107,72,.12); padding: 3px 10px; border-radius: 99px; }
   .como { font-size: 14px; color: var(--suave); }
   .grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
   @media (max-width: 900px) { .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

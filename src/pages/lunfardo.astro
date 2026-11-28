@@ -39,7 +39,7 @@ const jsonld = {
   hasDefinedTerm: palabras.map((p) => ({ "@type": "DefinedTerm", name: p.p, description: p.d, url: abs(`/lunfardo#${slug(p.p)}`) })),
 };
 ---
-<Base titulo="Palabras en lunfardo y su significado, con ejemplos | Truki" descripcion={`${palabras.length} palabras del lunfardo argentino con su significado y un ejemplo de uso: bulín, metejón, chirimbolo, morlaco, cafúa y más. Con un juego diario para aprenderlas.`} jsonld={jsonld}>
+<Base titulo="Palabras en lunfardo y su significado, con ejemplos | Sobremesa" descripcion={`${palabras.length} palabras del lunfardo argentino con su significado y un ejemplo de uso: bulín, metejón, chirimbolo, morlaco, cafúa y más. Con un juego diario para aprenderlas.`} jsonld={jsonld}>
   <article class="envoltura">
     <header class="cabeza">
       <span class="ceja">Diccionario · {palabras.length} palabras</span>
@@ -97,7 +97,7 @@ const jsonld = {
 <style>
   .cabeza { padding-block: 40px 8px; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
   .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
-  h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "opsz" 96; }
+  h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "SOFT" 100, "opsz" 144; }
   .intro { font-size: 19px; color: var(--suave); }
   .ctas { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
   .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -110,7 +110,7 @@ const jsonld = {
   @media (max-width: 900px) { .palabras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .palabras { grid-template-columns: 1fr; } }
   .palabra { background: var(--blanco); border-radius: 16px; padding: 18px 20px; scroll-margin-top: 80px; transition: box-shadow .3s; }
-  .palabra:target { box-shadow: 0 0 0 3px var(--amarillo); }
+  .palabra:target { box-shadow: 0 0 0 3px var(--rojo); }
   dt { font-size: 22px; font-weight: 700; letter-spacing: -.01em; font-variation-settings: "opsz" 48; }
   dd { margin: 6px 0 0; display: grid; gap: 6px; }
   .ej { color: var(--suave); font-style: italic; font-size: 15px; }

@@ -8,7 +8,7 @@ const pasos: [string, string][] = [
 const preguntas: [string, string][] = [
   ["¿Necesito impresora a color?", "No hace falta: cada juego se lee bien en blanco y negro. Si no tenés impresora, cualquier fotocopiadora te lo imprime."],
   ["¿Qué papel uso?", "Para cartas, cartulina o papel de 180 a 250 gramos. Para manuales y libros, papel común. En cada PDF dice qué conviene."],
-  ["¿Lo puedo imprimir más de una vez?", "Sí. Si se te pierde una carta o se te mancha el mazo, imprimís otro. Te pedimos que no lo compartas: somos dos haciendo juegos."],
+  ["¿Lo puedo imprimir más de una vez?", "Sí. Si se te pierde una carta o se te mancha el mazo, imprimís otro. Te pedimos que no lo compartas: somos un estudio chico."],
   ["¿Lo tienen en caja?", "Todavía no. Si se anota suficiente gente en la lista de espera, hacemos la tirada impresa."],
 ];
 ---
@@ -19,7 +19,7 @@ const preguntas: [string, string][] = [
 </ol>
 <dl class="preguntas">
   {preguntas.map(([p, rta]) => (
-    <div><dt>{p}</dt><dd>{rta}</dd>{p.includes("caja") && <button class="lapiz" type="button" data-lista-espera="sobremesa-de-fiestas" data-origen="preguntas">Anotarme en la lista</button>}</div>
+    <div><dt>{p}</dt><dd>{rta}</dd>{p.includes("caja") && <button class="lapiz" type="button" data-lista-espera="fiestas-en-familia" data-origen="preguntas">Anotarme en la lista</button>}</div>
   ))}
 </dl>
 
@@ -27,7 +27,7 @@ const preguntas: [string, string][] = [
   .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   @media (max-width: 760px) { .pasos { grid-template-columns: 1fr; } }
   .pasos li { background: var(--blanco); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
-  .n { width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); display: grid; place-items: center; font-weight: 700; margin-bottom: 8px; }
+  .n { width: 34px; height: 34px; border-radius: 50%; background: var(--rojo); color: var(--fondo); display: grid; place-items: center; font-weight: 700; margin-bottom: 8px; }
   h3 { font-size: 20px; }
   .pasos p { color: var(--suave); font-size: 15px; }
   .preguntas { margin: 48px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }

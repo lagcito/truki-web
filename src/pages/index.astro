@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Rotulo from "../components/Rotulo.astro";
 import Mano from "../components/Mano.astro";
-import Bichito from "../components/Bichito.astro";
+import Logo from "../components/Logo.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import Mostrador from "../components/Mostrador.astro";
 import Combos from "../components/Combos.astro";
@@ -13,16 +13,16 @@ import { COMBOS, JUEGOS, plata } from "../data/productos";
 import { r } from "../config";
 import { organizacion, sitio } from "../data/seo";
 
-const destacado = COMBOS.find((c) => c.id === "sobremesa-de-fiestas")!;
+const destacado = COMBOS.find((c) => c.id === "fiestas-en-familia")!;
 const FILTROS = [
   { id: "todos", t: "Todos" },
-  { id: "rapidos", t: "Para la sobremesa" },
+  { id: "rapidos", t: "Rápidos" },
   { id: "grupo", t: "Para grupos grandes" },
   { id: "solo", t: "Para una persona" },
   { id: "probar", t: "Se prueban online" },
 ];
 ---
-<Base titulo="Juegos de mesa argentinos para imprimir en casa | Truki" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Lunfardo, inflación, el tío Tito y más. Probalos gratis antes de comprar." jsonld={[organizacion, sitio]}>
+<Base titulo="Juegos de mesa argentinos para imprimir en casa | Sobremesa" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Lunfardo, inflación, el tío Tito y más. Probalos gratis antes de comprar." jsonld={[organizacion, sitio]}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>
@@ -66,13 +66,13 @@ const FILTROS = [
     <div class="en-caja">
       <div class="caja-dibujo" aria-hidden="true">
         <div class="tapa"></div>
-        <div class="base"><Bichito class="bichi" /></div>
+        <div class="base"><Logo simbolo class="sello-caja" /></div>
       </div>
       <div class="caja-texto">
         <span class="ceja">Lista de espera</span>
         <h2>¿Lo querés impreso, en caja?</h2>
         <p>Por ahora vendemos el PDF. Si se anota suficiente gente, imprimimos los juegos en cartulina, con caja, y los mandamos a todo el país. Anotate y decinos cuál querés y cuánto pagarías: con eso decidimos qué imprimir primero.</p>
-        <button class="llevar grande" type="button" data-lista-espera="sobremesa-de-fiestas" data-origen="portada">Anotarme en la lista</button>
+        <button class="llevar grande" type="button" data-lista-espera="fiestas-en-familia" data-origen="portada">Anotarme en la lista</button>
       </div>
     </div>
   </section>
@@ -90,9 +90,9 @@ const FILTROS = [
   @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .hero :global(.mano) { --ancho: 128px !important; } }
   .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
   .aviso-combo { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; text-decoration: none; background: var(--blanco); padding: 6px 14px 6px 6px; border-radius: 99px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-  .aviso-combo span { background: var(--amarillo); border-radius: 99px; padding: 2px 10px; font-weight: 600; font-size: 13px; }
+  .aviso-combo span { background: var(--rojo); color: var(--fondo); border-radius: 99px; padding: 2px 10px; font-weight: 600; font-size: 13px; }
   .aviso-combo:hover { box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-  h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: .98; letter-spacing: -.035em; font-variation-settings: "opsz" 96; }
+  h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: .98; letter-spacing: -.035em; font-variation-settings: "SOFT" 100, "opsz" 144; }
   .texto > p { font-size: 19px; color: var(--suave); max-width: 42ch; }
   .ctas { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 4px; }
 
@@ -113,8 +113,8 @@ const FILTROS = [
   .caja-texto h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.02; letter-spacing: -.03em; }
   .caja-texto p { color: var(--suave); font-size: 17px; max-width: 52ch; }
   .caja-dibujo { position: relative; aspect-ratio: 1 / .8; perspective: 700px; }
-  .caja-dibujo .base { position: absolute; inset: 22% 6% 0; background: var(--amarillo); border-radius: 10px; display: grid; place-items: center; box-shadow: inset 0 -14px 0 rgba(0,0,0,.06), 0 24px 30px -18px rgba(0,0,0,.4); }
-  .caja-dibujo .base :global(.bichi) { width: 38%; }
+  .caja-dibujo .base { position: absolute; inset: 22% 6% 0; background: var(--mostaza); border-radius: 10px; display: grid; place-items: end; padding: 0 14px 14px 0; box-shadow: inset 0 -14px 0 rgba(0,0,0,.06), 0 24px 30px -18px rgba(0,0,0,.4); }
+  .caja-dibujo .base :global(.sello-caja) { width: 18%; }
   .caja-dibujo .tapa { position: absolute; left: 3%; right: 3%; top: 8%; height: 22%; background: var(--tinta); border-radius: 10px; transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform .6s cubic-bezier(.3,1.3,.5,1); z-index: 2; }
   .en-caja:hover .caja-dibujo .tapa { transform: rotateX(62deg) translateY(-18%); }
 

@@ -10,7 +10,7 @@ import { abs } from "../data/seo";
 const lunfardo = juego("lunfardo");
 const jsonld = { "@context": "https://schema.org", "@type": "Game", name: "El bondi del día", description: "Adiviná una palabra en lunfardo por día antes de que se te vaya el bondi.", url: abs("/bondi"), inLanguage: "es-AR", publisher: { "@type": "Organization", name: "Truki Games" } };
 ---
-<Base titulo="El bondi del día: adiviná la palabra en lunfardo | Truki" descripcion="Una palabra en lunfardo por día, la misma para todos. Seis errores y se te va el bondi. Compartí tu resultado." jsonld={jsonld}>
+<Base titulo="El bondi del día: adiviná la palabra en lunfardo | Sobremesa" descripcion="Una palabra en lunfardo por día, la misma para todos. Seis errores y se te va el bondi. Compartí tu resultado." jsonld={jsonld}>
   <section class="envoltura">
     <header class="cabeza">
       <span class="ceja">Juego diario · gratis</span>
@@ -34,7 +34,7 @@ const jsonld = { "@context": "https://schema.org", "@type": "Game", name: "El bo
 <style>
   .cabeza { padding-block: 36px 24px; display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
   .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
-  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "opsz" 96; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: -.035em; font-variation-settings: "SOFT" 100, "opsz" 144; }
   .cabeza p { font-size: 18px; color: var(--suave); }
   .tablero { border-radius: 24px; overflow: hidden; }
   .debajo { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; flex-wrap: wrap; background: var(--blanco); border-radius: 24px; padding: 26px 30px; }
