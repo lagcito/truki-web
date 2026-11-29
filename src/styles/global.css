@@ -1,4 +1,4 @@
-/* Sobremesa · estilo «La mesa» con la identidad v3 (2026-11-28): el naipe amarillo.
+/* Truki · estilo «La mesa» con el logo v3 «Asomado» (2026-11-29) y la paleta amarilla y tinta.
    La marca firma y los juegos hablan: la web usa el logo, el amarillo y la tinta de la marca
    y sus letras (Fraunces en títulos, Instrument Sans en texto). Todo lo demás es el arte de
    cada juego. Cada minijuego conserva el estilo de su propio juego. */
@@ -6,7 +6,7 @@
 @import "@fontsource-variable/instrument-sans/index.css";
 
 :root {
-  /* Paleta de marca (marca-assets/sobremesa/README.md) */
+  /* Paleta de marca (amarillo y tinta de Truki) */
   --fondo: #F4F4F1;
   --blanco: #FFFFFF;
   --tinta: #17171A;     /* texto y botones */

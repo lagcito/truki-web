@@ -22,7 +22,7 @@ const FILTROS = [
   { id: "probar", t: "Se prueban online" },
 ];
 ---
-<Base titulo="Juegos de mesa argentinos para imprimir en casa | Sobremesa" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Lunfardo, inflación, el tío Tito y más. Probalos gratis antes de comprar." jsonld={[organizacion, sitio]}>
+<Base titulo="Juegos de mesa argentinos para imprimir en casa | Truki" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Lunfardo, inflación, el tío Tito y más. Probalos gratis antes de comprar." jsonld={[organizacion, sitio]}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>
@@ -33,7 +33,7 @@ const FILTROS = [
         <a class="lapiz" href="#probar">Probá uno gratis</a>
       </div>
     </div>
-    <Mano ids={["lunfardo", "pulseada", "herencia", "sabotaje", "faro"]} />
+    <Mano ids={["lunfardo", "pulseada", "herencia", "sabotaje", "faro"]} bichito />
   </section>
 
   <Confianza />

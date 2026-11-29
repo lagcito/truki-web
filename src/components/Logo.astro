@@ -1,13 +1,14 @@
 ---
-// Logo de Sobremesa (horizontal). Sale de marca-assets/sobremesa/svg (generar_logo.py).
-// `claro` para fondos oscuros. `simbolo` muestra solo el mantel.
-import color from "../assets/marca/sobremesa_horizontal_color.svg?raw";
-import claro from "../assets/marca/sobremesa_horizontal_claro.svg?raw";
-import simboloSvg from "../assets/marca/sobremesa_simbolo.svg?raw";
+// Logo de Truki, versión 3 «Asomado»: el bichito espía detrás de la palabra.
+// Sale de marca-assets/logo-minimo (generar_logos.py, sistema 3).
+// `claro` para fondos oscuros. `simbolo` muestra solo el bichito asomando.
+import color from "../assets/marca/truki_palabra.svg?raw";
+import claro from "../assets/marca/truki_palabra_clara.svg?raw";
+import simboloSvg from "../assets/marca/truki_simbolo.svg?raw";
 interface Props { claro?: boolean; simbolo?: boolean; class?: string }
 const { claro: esClaro = false, simbolo = false, class: clase } = Astro.props;
 const svg = (simbolo ? simboloSvg : esClaro ? claro : color)
   .replace(/ width="\d+" height="\d+"/, "")
-  .replace("<svg ", `<svg role="img" aria-label="Sobremesa"${clase ? ` class="${clase}"` : ""} `);
+  .replace("<svg ", `<svg role="img" aria-label="Truki"${clase ? ` class="${clase}"` : ""} `);
 ---
 <Fragment set:html={svg} />

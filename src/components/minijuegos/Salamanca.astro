@@ -43,13 +43,13 @@ import "@fontsource/im-fell-english/400-italic.css";
 .j-salamanca .sub { font-style: italic; font-size: 19px; margin: 0; }
 .j-salamanca .mesa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; margin-top: 22px; align-items: start; }
 @media (max-width: 640px) { .j-salamanca .mesa { grid-template-columns: 1fr; justify-items: center; } }
-.naipe { width: 150px; height: 230px; background: #FBF6EA; border: 2px solid var(--sa-tinta); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px; position: relative; }
-.naipe .num { font-size: 34px; line-height: 1; align-self: flex-start; color: var(--sa-rojo); }
-.naipe .num.abajo { align-self: flex-end; transform: rotate(180deg); }
-.naipe svg { width: 70px; height: 90px; }
-.naipe .palo { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-.naipe.dorso { background: repeating-linear-gradient(45deg, var(--sa-rojo) 0 6px, #B8452F 6px 12px); }
-.naipe.dorso * { visibility: hidden; }
+.j-salamanca .naipe { width: 150px; height: 230px; background: #FBF6EA; border: 2px solid var(--sa-tinta); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px; position: relative; }
+.j-salamanca .naipe .num { font-size: 34px; line-height: 1; align-self: flex-start; color: var(--sa-rojo); }
+.j-salamanca .naipe .num.abajo { align-self: flex-end; transform: rotate(180deg); }
+.j-salamanca .naipe svg { width: 70px; height: 90px; }
+.j-salamanca .naipe .palo { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.j-salamanca .naipe.dorso { background: repeating-linear-gradient(45deg, var(--sa-rojo) 0 6px, #B8452F 6px 12px); }
+.j-salamanca .naipe.dorso * { visibility: hidden; }
 .controles-sal { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .btn-sal { font-family: "IM Fell English", Georgia, serif; font-size: 18px; border: 2px solid var(--sa-tinta); background: transparent; color: var(--sa-tinta); padding: 6px 14px; border-radius: 2px; }
 .btn-sal:hover:not(:disabled) { background: var(--sa-tinta); color: var(--sa-papel); }

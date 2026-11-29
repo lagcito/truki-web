@@ -39,7 +39,7 @@ const jsonld = {
   hasDefinedTerm: palabras.map((p) => ({ "@type": "DefinedTerm", name: p.p, description: p.d, url: abs(`/lunfardo#${slug(p.p)}`) })),
 };
 ---
-<Base titulo="Palabras en lunfardo y su significado, con ejemplos | Sobremesa" descripcion={`${palabras.length} palabras del lunfardo argentino con su significado y un ejemplo de uso: bulín, metejón, chirimbolo, morlaco, cafúa y más. Con un juego diario para aprenderlas.`} jsonld={jsonld}>
+<Base titulo="Palabras en lunfardo y su significado, con ejemplos | Truki" descripcion={`${palabras.length} palabras del lunfardo argentino con su significado y un ejemplo de uso: bulín, metejón, chirimbolo, morlaco, cafúa y más. Con un juego diario para aprenderlas.`} jsonld={jsonld}>
   <article class="envoltura">
     <header class="cabeza">
       <span class="ceja">Diccionario · {palabras.length} palabras</span>

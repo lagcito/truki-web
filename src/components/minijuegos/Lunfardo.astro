@@ -176,7 +176,7 @@ if ($("lf-otra")) $("lf-otra").onclick = nuevaPalabra;
 
 function mostrarCompartir(gano) {
   const err = lf.err;
-  const texto = `Sobremesa · El bondi del día #${dia.numero}\n${gano ? `🚌 Subí con ${err} ${err === 1 ? "error" : "errores"}` : "🚏 Se me fue el bondi"}\n${"🟥".repeat(err)}${"⬜".repeat(MAX_ERR - err)}\n${location.origin}${BASE}/bondi`;
+  const texto = `Truki · El bondi del día #${dia.numero}\n${gano ? `🚌 Subí con ${err} ${err === 1 ? "error" : "errores"}` : "🚏 Se me fue el bondi"}\n${"🟥".repeat(err)}${"⬜".repeat(MAX_ERR - err)}\n${location.origin}${BASE}/bondi`;
   $("lf-texto").textContent = texto;
   $("lf-compartir").hidden = false;
   const reloj = () => {

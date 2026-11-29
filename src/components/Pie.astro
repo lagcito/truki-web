@@ -7,7 +7,7 @@ const anio = new Date().getFullYear();
 <footer>
   <div class="envoltura arriba">
     <div class="marca">
-      <a href={r("/")} aria-label="Sobremesa, ir al inicio"><Logo /></a>
+      <a href={r("/")} aria-label="Truki, ir al inicio"><Logo /></a>
       <p>Juegos de cartas y de mesa hechos en Buenos Aires, para imprimir en casa.</p>
     </div>
     <nav aria-label="Juegos">
@@ -31,7 +31,7 @@ const anio = new Date().getFullYear();
     </nav>
   </div>
   <div class="envoltura abajo">
-    <span>© {anio} Sobremesa. Precios finales en pesos argentinos.</span>
+    <span>© {anio} Truki. Precios finales en pesos argentinos.</span>
     <span>Los pagos los procesa Tiendanube.</span>
   </div>
 </footer>
@@ -40,7 +40,7 @@ const anio = new Date().getFullYear();
   footer { margin-top: clamp(64px, 9vw, 112px); border-top: 1px solid var(--linea); font-size: 14px; color: var(--suave); }
   .arriba { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; padding-block: 48px 36px; }
   @media (max-width: 760px) { .arriba { grid-template-columns: 1fr 1fr; } .marca { grid-column: 1 / -1; } }
-  .marca :global(svg) { height: 28px; width: auto; }
+  .marca :global(svg) { height: 38px; width: auto; }
   .marca p { margin-top: 14px; max-width: 32ch; }
   h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta); margin-bottom: 12px; font-variation-settings: "opsz" 14; letter-spacing: .08em; }
   h2.otro { margin-top: 24px; }
