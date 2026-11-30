@@ -40,7 +40,7 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
           <span class="precio">{plata(j.precio)}</span>
           <Llevar item={j} texto="Comprar" grande />
         </div>
-        <p class="como">Te llega al mail apenas se acredita el pago. Lo imprimís las veces que quieras.</p>
+        <p class="como">Comprás, descargás y truki, a jugar: te llega al mail apenas se acredita el pago y lo imprimís las veces que quieras.</p>
         <div class="cuerpo">{j.descripcion.map((p) => <p>{p}</p>)}</div>
         <p class="caja-nota">Los que ya lo juegan van primero con la edición en caja, y con precio especial. <button class="lapiz" type="button" data-lista-espera={j.id} data-origen="pagina-juego">Avisame</button></p>
         <dl class="datos">
