@@ -1,7 +1,7 @@
 ---
 // Combos: tarjeta con las cartas del combo abiertas en abanico, que se abren más al pasar.
 import type { Combo } from "../data/productos";
-import { juego, plata, precioSuelto } from "../data/productos";
+import { juego, plata, precioSuelto, comboPronto } from "../data/productos";
 import { r } from "../config";
 import Llevar from "./Llevar.astro";
 
@@ -22,7 +22,7 @@ const { combos } = Astro.props;
         </a>
         <div class="texto">
           <h3><a href={r(`/combos/${c.id}`)}>{c.nombre}</a></h3>
-          <p class="para">{todo ? "Los diez juegos del estante." : c.items.map((id) => juego(id).nombre).join(" · ")}</p>
+          <p class="para">{todo ? `Los ${c.items.length} juegos del estante.` : c.items.map((id) => juego(id).nombre).join(" · ")}{comboPronto(c) && " · sale muy pronto"}</p>
           <p class="precios">
             <span class="ahora">{plata(c.precio)}</span>
             <s><span class="solo-lectores">Sueltos: </span>{plata(precioSuelto(c))}</s>

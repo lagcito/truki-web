@@ -14,6 +14,8 @@ export const INCLUYE: Record<string, string[]> = {
   consorcio: [COLOR, AHORRO, CASA, REGLAS, IMPRENTA],
   sabotaje: [COLOR, REGLAS, IMPRENTA],
   fogon: [COLOR + ", con las reglas", AHORRO, CASA],
+  "fogon-expansion": ["100 cartas nuevas a color, para mezclar con Fogón", AHORRO, CASA],
+  chusma: ["El expediente completo para imprimir en A4: chats, audios, tickets y mapa", "Sobres de pistas y la solución aparte", AHORRO],
   escape: ["El juego completo, listo para imprimir en A4"],
   faro: ["El libro para imprimir en A4"],
   salamanca: ["El libro para imprimir en A4"],

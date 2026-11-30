@@ -17,11 +17,13 @@ import { COMBOS, JUEGOS } from "../data/productos";
     <h2 id="lista-titulo">La versión en caja</h2>
     <p class="bajada">Cartas en cartulina, con caja y envío a todo el país, hechas con la comunidad. Te avisamos cuando salga. Si ya tenés el juego, vas primero y con precio especial.</p>
 
+    <div class="fila" id="fila-juego">
     <label for="lista-juego">¿Cuál querés en caja?</label>
     <select id="lista-juego" name="juego">
       <optgroup label="Juegos">{JUEGOS.map((j) => <option value={j.id}>{j.nombre}</option>)}</optgroup>
       <optgroup label="Combos">{COMBOS.map((c) => <option value={c.id}>{c.nombre}</option>)}</optgroup>
     </select>
+    </div>
 
 
     <label for="lista-mail">Tu mail</label>
@@ -51,6 +53,8 @@ import { COMBOS, JUEGOS } from "../data/productos";
   h2 { font-size: 28px; letter-spacing: -.02em; }
   .bajada { color: var(--suave); font-size: 15px; margin-bottom: 8px; }
   label { font-size: 14px; font-weight: 600; }
+  .fila { display: flex; flex-direction: column; gap: 10px; }
+  .fila[hidden] { display: none; }
   select, input[type="email"] { min-height: 48px; border: 1px solid var(--linea); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; background: var(--blanco); color: var(--tinta); margin-bottom: 6px; }
   select:focus, input[type="email"]:focus { outline: 2px solid var(--tinta); border-color: transparent; }
   form :global(.llevar) { justify-content: center; margin-top: 6px; }
@@ -66,14 +70,23 @@ import { COMBOS, JUEGOS } from "../data/productos";
   const estado = document.getElementById("lista-estado")!;
   const select = document.getElementById("lista-juego") as HTMLSelectElement;
   let origen = "";
+  const titulo = document.getElementById("lista-titulo")!;
+  const bajada = dialogo.querySelector(".bajada")!;
+  const tituloCaja = titulo.textContent, bajadaCaja = bajada.textContent;
+  const filaJuego = document.getElementById("fila-juego")!;
 
   document.addEventListener("click", (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-lista-espera]");
     if (!b) return;
     e.preventDefault();
     const id = b.dataset.listaEspera;
+    // «lanzamiento»: avisar cuando sale un juego nuevo (no la versión en caja).
+    const lanzamiento = b.dataset.modo === "lanzamiento";
+    titulo.textContent = lanzamiento ? "Te avisamos cuando salga" : tituloCaja;
+    bajada.textContent = lanzamiento ? "Lo estamos terminando. Dejanos tu mail y te escribimos el día que sale, una sola vez." : bajadaCaja;
+    filaJuego.hidden = lanzamiento;
     if (id && [...select.options].some((o) => o.value === id)) select.value = id;
-    origen = b.dataset.origen || location.pathname;
+    origen = (lanzamiento ? "lanzamiento:" : "") + (b.dataset.origen || location.pathname);
     estado.textContent = ""; estado.className = "estado";
     form.hidden = false;
     dialogo.showModal();

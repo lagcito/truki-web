@@ -22,6 +22,10 @@ export interface Juego {
   forma: Forma;
   minijuego?: Minijuego;
   varianteTN: number | null;
+  /** «pronto»: se muestra con «Avisame» y no se vende. «regalo»: gratis a cambio del mail. */
+  estado?: "pronto" | "regalo";
+  /** Para las expansiones: el juego que hace falta tener. */
+  requiere?: string;
 }
 
 export interface Combo {
@@ -129,7 +133,7 @@ export const JUEGOS: Juego[] = [
       "50 guardias. No hace falta nada más que el libro y algo para escribir.",
     ],
     trae: "Libro A5 de 18 páginas.",
-    jugadores: "1", duracion: "un rato por noche", precio: 5900, varianteTN: null,
+    jugadores: "1", duracion: "un rato por noche", precio: 5900, varianteTN: null, estado: "regalo",
   },
   {
     id: "salamanca", nombre: "Salamanca", gondola: "solo", forma: "libro", minijuego: "salamanca",
@@ -141,6 +145,26 @@ export const JUEGOS: Juego[] = [
     trae: "Libro A5 de 26 páginas.",
     jugadores: "1", duracion: "40 noches", precio: 5900, varianteTN: null,
   },
+  {
+    id: "fogon-expansion", nombre: "Fogón: sobre de expansión", gondola: "grupo", forma: "sobres", requiere: "fogon",
+    gancho: "100 preguntas nuevas para Fogón: el mazo pasa de 100 a 200 cartas.",
+    descripcion: [
+      "Para cuando la ronda ya se sabe todas las preguntas. Cien cartas nuevas en las mismas categorías, de las livianas a las que cuestan, que se mezclan con el mazo de Fogón.",
+      "Hace falta tener Fogón. Si todavía no lo tenés, llevate «Fogón completo»: el mazo y la expansión juntos.",
+    ],
+    trae: "100 cartas nuevas para mezclar con Fogón.",
+    jugadores: "3 o más", duracion: "lo que dure la charla", precio: 4900, varianteTN: null,
+  },
+  {
+    id: "chusma", nombre: "Chusma · Caso 1", gondola: "grupo", forma: "sobres", estado: "pronto",
+    gancho: "Crímenes tontos, investigados en serio. Caso 1: el tupper que nunca volvió.",
+    descripcion: [
+      "En el barrio no hay asesinatos: hay tuppers que no vuelven, tortas mordidas y enanitos de jardín que desaparecen. Chusma es un expediente para resolver en la mesa, con evidencia de verdad: el grupo de WhatsApp de la familia, audios, tickets y un mapa.",
+      "La deducción es seria aunque el crimen sea ridículo. Y la que más sabe es Pocha, la chusma del barrio, que exagera todo: su testimonio ayuda y confunde a la vez.",
+    ],
+    trae: "Expediente para imprimir: chats, audios transcriptos, tickets, mapa, sobres de pistas y la solución aparte.",
+    jugadores: "1 a 5", duracion: "60 a 90 min", edad: "+12", precio: 9900, varianteTN: null,
+  },
 ];
 
 export const COMBOS: Combo[] = [
@@ -150,23 +174,30 @@ export const COMBOS: Combo[] = [
     items: ["pulseada", "herencia", "lunfardo", "mudanza"], precio: 12900, varianteTN: null,
   },
   {
+    id: "fogon-completo", nombre: "Fogón completo", para: "rondas largas y grupos que repiten",
+    descripcion: "El mazo de Fogón y el sobre de expansión: 200 preguntas para la ronda.",
+    items: ["fogon", "fogon-expansion"], precio: 9900, varianteTN: null,
+  },
+  {
     id: "noche-de-grupo-grande", nombre: "Noche de grupo grande", para: "cumpleaños y juntadas de 6 a 12",
     descripcion: "Para cuando son muchos y la noche es larga.",
     items: ["sabotaje", "consorcio", "escape"], precio: 17900, varianteTN: null,
   },
   {
-    id: "para-vos", nombre: "Para vos", para: "para regalar o regalarse",
-    descripcion: "Los dos libros para escribir de noche.",
-    items: ["faro", "salamanca"], precio: 8900, varianteTN: null,
+    id: "noche-de-misterio", nombre: "Noche de misterio", para: "para resolver en la mesa",
+    descripcion: "Un crimen tonto y una caja fuerte: Chusma y Escape del Departamento.",
+    items: ["chusma", "escape"], precio: 15900, varianteTN: null,
   },
   {
-    id: "todos-los-juegos", nombre: "Todos los juegos", para: "los diez juegos del estante",
-    descripcion: "Todo el estante, de una.",
-    items: JUEGOS.map((j) => j.id), precio: 29900, varianteTN: null,
+    id: "todos-los-juegos", nombre: "Todos los juegos", para: "todo el estante",
+    descripcion: "Todo el estante, de una (Faro te lo regalamos igual).",
+    items: JUEGOS.filter((j) => !j.estado).map((j) => j.id), precio: 32900, varianteTN: null,
   },
 ];
 
 export const juego = (id: string) => JUEGOS.find((j) => j.id === id)!;
+/** Un combo se vende recién cuando todo lo que trae está a la venta. */
+export const comboPronto = (c: Combo) => c.items.some((id) => juego(id).estado === "pronto");
 export const plata = (n: number) => "$" + n.toLocaleString("es-AR");
 export const precioSuelto = (c: Combo) => c.items.reduce((s, id) => s + juego(id).precio, 0);
 export const combosDe = (id: string) => COMBOS.filter((c) => c.id !== "todos-los-juegos" && c.items.includes(id));

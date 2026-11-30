@@ -18,31 +18,37 @@ export function getStaticPaths() {
 }
 const { j } = Astro.props as { j: Juego };
 const combos = combosDe(j.id);
+// Carta de muestra: la del juego, o la del juego base si es una expansión; si no hay, no se muestra.
+import { existsSync } from "node:fs";
+const cartaMuestra = [j.id, j.requiere].find((id) => id && existsSync(`public/img/${id}.webp`));
 const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).concat(JUEGOS.filter((x) => x.gondola !== j.gondola)).slice(0, 4);
 const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`;
 ---
-<Base titulo={`${j.nombre}: juego para imprimir en casa | Truki`} descripcion={`${j.gancho} ${j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`}, ${j.duracion}. Edición para imprimir en casa, ${plata(j.precio)}.`} jsonld={producto(j, `/juegos/${j.id}`, `/img/cajas/${j.id}@2x.webp`, j.descripcion.join(" "))}>
+<Base titulo={`${j.nombre}: juego para imprimir en casa | Truki`} descripcion={`${j.gancho} ${j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`}, ${j.duracion}. Edición para imprimir en casa${j.estado ? "" : `, ${plata(j.precio)}`}.`} jsonld={producto(j, `/juegos/${j.id}`, `/img/cajas/${j.id}@2x.webp`, j.descripcion.join(" "))}>
   <section class="ficha envoltura">
     <a class="volver lapiz" href={r("/#juegos")}>← Todos los juegos</a>
     <div class="grilla">
       <div class="foto">
         <CajaJuego id={j.id} carga="eager" alt={`${j.nombre}: la caja del juego`} />
-        <figure class="adentro">
-          <img src={r(`/img/${j.id}.webp`)} alt={`${j.nombre}: ${j.forma === "libro" ? "la primera página" : "una carta del juego"}`} width="440" height="600" />
+        {cartaMuestra && <figure class="adentro">
+          <img src={r(`/img/${cartaMuestra}.webp`)} alt={`${j.nombre}: ${j.forma === "libro" ? "la primera página" : "una carta del juego"}`} width="440" height="600" />
           <figcaption>{j.forma === "libro" ? "Así es por dentro" : "Una de las cartas"}</figcaption>
-        </figure>
+        </figure>}
       </div>
       <div class="texto">
         <span class="ceja">Edición para imprimir · {para}</span>
         <h1>{j.nombre}</h1>
         <p class="gancho">{j.gancho}</p>
         <div class="compra">
-          <span class="precio">{plata(j.precio)}</span>
+          <span class="precio">{j.estado === "pronto" ? "Muy pronto" : j.estado === "regalo" ? "Gratis" : plata(j.precio)}</span>
           <Llevar item={j} texto="Comprar" grande />
         </div>
-        <p class="como">Comprás, descargás y truki, a jugar: te llega al mail apenas se acredita el pago y lo imprimís las veces que quieras.</p>
+        <p class="como">{j.estado === "pronto" ? "Lo estamos terminando: dejanos tu mail y te avisamos el día que sale."
+          : j.estado === "regalo" ? "Es nuestro regalo: dejanos tu mail y te lo mandamos completo."
+          : "Comprás, descargás y truki, a jugar: te llega al mail apenas se acredita el pago y lo imprimís las veces que quieras."}</p>
+        {j.requiere && <p class="como"><b>Hace falta tener {JUEGOS.find((x) => x.id === j.requiere)?.nombre}.</b> ¿No lo tenés? Mirá el combo con los dos juntos.</p>}
         <div class="cuerpo">{j.descripcion.map((p) => <p>{p}</p>)}</div>
-        <p class="caja-nota">Los que ya lo juegan van primero con la edición en caja, y con precio especial. <button class="lapiz" type="button" data-lista-espera={j.id} data-origen="pagina-juego">Avisame</button></p>
+        {!j.estado && <p class="caja-nota">Los que ya lo juegan van primero con la edición en caja, y con precio especial. <button class="lapiz" type="button" data-lista-espera={j.id} data-origen="pagina-juego">Avisame</button></p>}
         <dl class="datos">
           <div><dt>Juegan</dt><dd>{j.jugadores === "1" ? "Una persona" : j.jugadores}</dd></div>
           <div><dt>Dura</dt><dd>{j.duracion}</dd></div>
