@@ -22,12 +22,12 @@ const FILTROS = [
   { id: "probar", t: "Se prueban online" },
 ];
 ---
-<Base titulo="Truki · Juegos de mesa y de cartas para imprimir en casa" descripcion="Juegos de mesa y de cartas argentinos en PDF para imprimir en casa: Lunfardo, Pulseada de Precios, Sabotaje y más. Comprás, te llega al mail y esta noche se juega. Probá uno gratis." jsonld={[organizacion, sitio]}>
+<Base titulo="Truki · Juegos de mesa y de cartas para imprimir en casa" descripcion="Juegos de mesa y de cartas argentinos para imprimir en casa: Lunfardo, Pulseada de Precios, Sabotaje y más. Comprás, te llega al mail y esta noche se juega. Probá uno gratis." jsonld={[organizacion, sitio]}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>
       <h1>Juegos de mesa para imprimir en casa.</h1>
-      <p><strong>Imprimilo hoy, jugalo esta noche.</strong> Diez juegos de cartas y de mesa en PDF: comprás, te llega al mail y lo imprimís en cualquier impresora.</p>
+      <p><strong>Imprimilo hoy, jugalo esta noche.</strong> Diez juegos de cartas y de mesa en edición para imprimir: comprás, te llega al mail y lo imprimís en cualquier impresora o fotocopiadora.</p>
       <div class="ctas">
         <a class="llevar grande" href="#juegos">Ver los juegos</a>
         <a class="lapiz" href="#probar">Probá uno gratis</a>
@@ -40,7 +40,7 @@ const FILTROS = [
 
   <section class="seccion envoltura" id="juegos">
     <div class="cabeza-seccion">
-      <Rotulo ceja="10 juegos" titulo="Juegos de cartas y de mesa en PDF" bajada="Cada uno es un PDF listo para imprimir en A4. Pasá el mouse por las cajas." />
+      <Rotulo ceja="10 juegos" titulo="Juegos de cartas y de mesa para imprimir" bajada="Cada juego viene en edición para imprimir en A4: a color, con versión ahorro de tinta y el reglamento. Pasá el mouse por las cajas." />
       <div class="filtros" role="group" aria-label="Filtrar juegos">
         {FILTROS.map((f, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-filtro={f.id}>{f.t}</button>)}
       </div>
