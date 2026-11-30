@@ -103,10 +103,10 @@ def imagenes():
                 copia.save(IMG / f"{k}{sufijo}.webp", "WEBP", quality=82)
 
 
-# Tapas de caja (2026-11-30): el frente de cada juego como producto en caja o libro.
-# Sale de la portada del manual (primera página), recortada arriba para quedarse con el
-# título y el arte: así no entra el pie de página con la marca vieja.
-TAPA_PROPORCION = 1.16  # alto / ancho del frente (deja afuera «Manual del jugador» y el pie)
+# Tapas (2026-11-30): el frente de cada juego como caja de naipes o libro.
+# Sale de la portada del manual (A5, la misma proporción que una caja de cartas). Se tapa
+# la franja de abajo («Manual del jugador» y la marca vieja) y se pone el sello de Truki.
+TAPA_PROPORCION = 210 / 148  # alto / ancho (A5)
 TAPAS = {
     "lunfardo": "lunfardo/lunfardo_manual.pdf",
     "pulseada": "pulseada/pulseada_manual.pdf",
@@ -114,11 +114,13 @@ TAPAS = {
     "mudanza": "mudanza/mudanza_manual.pdf",
     "consorcio": "consorcio/consorcio_manual.pdf",
     "sabotaje": "sabotaje/sabotaje_manual.pdf",
-    "faro": "faro/faro.pdf",
+    "faro": "faro/faro.pdf",              # libros: la tapa entera, tal cual
     "salamanca": "salamanca/salamanca.pdf",
     "escape": "escape/escape_imprimible.pdf",
     "fogon": "fogon/beta/assets/caja_frente.png",
 }
+LIBROS = {"faro", "salamanca"}
+SELLOS = WEB.parent / "marca-assets" / "logo-truki" / "png"
 
 
 def tapas():
@@ -131,26 +133,60 @@ def tapas():
             src = GAMES / src
             if src.suffix == ".pdf":
                 base = Path(tmp) / k
-                subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "150", "-png",
+                subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "200", "-png",
                                 "-singlefile", str(src), str(base)], check=True)
                 src = base.with_suffix(".png")
             im = Image.open(src).convert("RGB")
-            w, h = im.size
-            if k == "fogon":  # la caja real es apaisada: se centra el fuego y el título
-                ancho = int(h / TAPA_PROPORCION)
-                im = im.crop(((w - ancho) // 2, 0, (w + ancho) // 2, h))
-            elif k == "escape":  # la portada es solo un encabezado: se arma el frente
+            if k == "fogon":
+                im = tapa_fogon(im)
+            elif k == "escape":
                 im = tapa_escape(im)
-            else:
-                im = im.crop((0, 0, w, int(w * TAPA_PROPORCION)))
-            # Color del lomo: el del borde izquierdo de la tapa.
+            elif k not in LIBROS:
+                im = tapa_manual(im)
             borde = im.crop((0, 0, max(4, im.width // 40), im.height)).resize((1, 1), Image.LANCZOS)
             colores[k] = "#%02X%02X%02X" % borde.getpixel((0, 0))
             for ancho, sufijo in ((440, ""), (880, "@2x")):
-                copia = im.resize((ancho, int(ancho * TAPA_PROPORCION)), Image.LANCZOS)
-                copia.save(dest / f"{k}{sufijo}.webp", "WEBP", quality=84)
+                copia = im.resize((ancho, round(ancho * TAPA_PROPORCION)), Image.LANCZOS)
+                copia.save(dest / f"{k}{sufijo}.webp", "WEBP", quality=86)
     (WEB / "src" / "data" / "tapas.json").write_text(json.dumps(colores, indent=1), encoding="utf-8")
     print("tapas:", ", ".join(sorted(colores)))
+
+
+def sello(tapa, alto_mm=6.0, desde_abajo_mm=15.0):
+    """Pega el logo de Truki chico, centrado abajo, claro u oscuro según el fondo."""
+    w, h = tapa.size
+    mm = h / 210
+    fondo = tapa.getpixel((w // 2, int(h - 22 * mm)))
+    claro = sum(fondo[:3]) / 3 < 128
+    logo = Image.open(SELLOS / ("truki_horizontal_claro.png" if claro else "truki_horizontal.png"))
+    alto = int(alto_mm * mm)
+    logo = logo.resize((int(logo.width * alto / logo.height), alto), Image.LANCZOS)
+    tapa.paste(logo, ((w - logo.width) // 2, int(h - desde_abajo_mm * mm - alto)), logo)
+    return tapa
+
+
+def tapa_manual(im):
+    """Portada A5 del manual: se borra la franja de «Manual del jugador» y la marca, y va el sello."""
+    from PIL import ImageDraw
+    w, h = im.size
+    mm = h / 210
+    fondo = im.getpixel((w // 2, int(h - 22.5 * mm)))
+    ImageDraw.Draw(im).rectangle((int(14 * mm), int(h - 34.8 * mm), int(w - 14 * mm), int(h - 9 * mm)), fill=fondo)
+    return sello(im)
+
+
+def tapa_fogon(im):
+    """La caja real de Fogón es apaisada: el fuego y el título, centrados sobre su fondo."""
+    w, h = im.size
+    alto = round(w * 0.78 * TAPA_PROPORCION)
+    ancho = round(alto / TAPA_PROPORCION)
+    fondo = im.getpixel((5, h // 2))
+    tapa = Image.new("RGB", (ancho, alto), fondo)
+    # Se escala la caja para que el arte (que ocupa el centro) llene el ancho de la tapa.
+    esc = ancho / (w * 0.62)
+    grande = im.resize((round(w * esc), round(h * esc)), Image.LANCZOS)
+    tapa.paste(grande, ((ancho - grande.width) // 2, (alto - grande.height) // 2 - round(alto * 0.04)))
+    return sello(tapa)
 
 
 def tapa_escape(im):
@@ -168,9 +204,9 @@ def tapa_escape(im):
     tapa.paste(cabeza, (0, int(alto * 0.04)))
     d = ImageDraw.Draw(tapa)
     crema = (242, 233, 214)
-    lado = int(w * 0.42)
-    x0, y0 = (w - lado) // 2, int(alto * 0.04) + y + int(w * 0.02)
-    y0 = min(y0, alto - lado - int(w * 0.08))
+    lado = int(w * 0.5)
+    x0 = (w - lado) // 2
+    y0 = int(alto * 0.04) + y + (alto - int(alto * 0.04) - y - lado) // 2 - int(alto * 0.05)
     g = max(4, w // 120)
     d.rounded_rectangle((x0, y0, x0 + lado, y0 + lado), radius=lado // 12, outline=crema, width=g)
     d.rounded_rectangle((x0 + lado // 10, y0 + lado // 10, x0 + lado * 9 // 10, y0 + lado * 9 // 10), radius=lado // 18, outline=crema, width=g // 2 + 1)
@@ -182,7 +218,7 @@ def tapa_escape(im):
         d.line((cx + math.cos(a) * r * .7, cy + math.sin(a) * r * .7, cx + math.cos(a) * r * .9, cy + math.sin(a) * r * .9), fill=crema, width=max(2, g // 2))
     d.line((cx, cy, cx, cy - r * .55), fill=crema, width=g)
     d.rectangle((x0 + lado * 8 // 10 - g, cy - lado // 8, x0 + lado * 8 // 10 + g, cy + lado // 8), fill=crema)
-    return tapa
+    return sello(tapa)
 
 
 def main():
