@@ -1,6 +1,7 @@
 ---
 // Página de un juego: es adonde apunta cada anuncio. La caja del juego en 3D (y una carta),
 // qué es, qué trae, el botón de compra, el minijuego si tiene, combos y otros juegos.
+import { INCLUYE } from "../../data/incluye";
 import CajaJuego from "../../components/CajaJuego.astro";
 import Base from "../../layouts/Base.astro";
 import Rotulo from "../../components/Rotulo.astro";
@@ -20,7 +21,7 @@ const combos = combosDe(j.id);
 const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).concat(JUEGOS.filter((x) => x.gondola !== j.gondola)).slice(0, 4);
 const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`;
 ---
-<Base titulo={`${j.nombre}: juego para imprimir en casa (PDF) | Truki`} descripcion={`${j.gancho} ${j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`}, ${j.duracion}. PDF para imprimir en casa, ${plata(j.precio)}.`} jsonld={producto(j, `/juegos/${j.id}`, `/img/cajas/${j.id}@2x.webp`, j.descripcion.join(" "))}>
+<Base titulo={`${j.nombre}: juego para imprimir en casa | Truki`} descripcion={`${j.gancho} ${j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`}, ${j.duracion}. Edición para imprimir en casa, ${plata(j.precio)}.`} jsonld={producto(j, `/juegos/${j.id}`, `/img/cajas/${j.id}@2x.webp`, j.descripcion.join(" "))}>
   <section class="ficha envoltura">
     <a class="volver lapiz" href={r("/#juegos")}>← Todos los juegos</a>
     <div class="grilla">
@@ -32,7 +33,7 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
         </figure>
       </div>
       <div class="texto">
-        <span class="ceja">PDF para imprimir · {para}</span>
+        <span class="ceja">Edición para imprimir · {para}</span>
         <h1>{j.nombre}</h1>
         <p class="gancho">{j.gancho}</p>
         <div class="compra">
@@ -48,6 +49,11 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
           {j.edad && <div><dt>Edad</dt><dd>{j.edad}</dd></div>}
           <div><dt>Trae</dt><dd>{j.trae}</dd></div>
         </dl>
+        <div class="recibis">
+          <h2>Qué recibís</h2>
+          <ul>{(INCLUYE[j.id] ?? []).map((x) => <li>{x}</li>)}</ul>
+          <p>Archivos PDF en A4. Los descargás las veces que quieras.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -94,6 +100,11 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
   .caja-nota { font-size: 14px; color: var(--suave); }
   .caja-nota .lapiz { font-size: 14px; }
   .cuerpo { display: flex; flex-direction: column; gap: 12px; font-size: 17px; max-width: 58ch; border-top: 1px solid var(--linea); padding-top: 22px; margin-top: 8px; }
+  .recibis { background: var(--blanco); border-radius: 16px; padding: 18px 20px; max-width: 58ch; }
+  .recibis h2 { font-size: 18px; margin-bottom: 8px; }
+  .recibis ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .recibis li::before { content: "✓"; font-weight: 700; margin-right: 8px; color: var(--tinta); }
+  .recibis p { font-size: 13px; color: var(--suave); margin-top: 10px; }
   .datos { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 15px; max-width: 58ch; }
   .datos div { display: contents; }
   .datos dt { color: var(--suave); }
