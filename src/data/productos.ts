@@ -1,4 +1,4 @@
-// Catálogo: juegos sueltos y combos. Precios de truki-market/docs/VENTA_ARGENTINA.md (2026-11-27).
+// Catálogo: juegos sueltos y combos. Precios revisados el 2026-11-30: el combo estrella es «Fiestas en familia» a $19.900.
 // `varianteTN` es el ID de variante del producto en Tiendanube, para el cart-link
 // (Productos → Más opciones → Compartir link del carrito). Mientras sea null, el link
 // de compra se muestra como "todavía no está a la venta".
@@ -53,7 +53,7 @@ export const JUEGOS: Juego[] = [
       "Son 54 palabras en seis mazos: tango y arrabal, plata y laburo, calle y cana, cuerpo y pilcha, del interior y de la abuela. Con fileteado porteño.",
     ],
     trae: "17 hojas A4: cartas, dorsos y reglamento.",
-    jugadores: "4 a 10", duracion: "30 a 45 min", edad: "+12", precio: 4900, varianteTN: null,
+    jugadores: "4 a 10", duracion: "30 a 45 min", edad: "+12", precio: 5900, varianteTN: null,
   },
   {
     id: "pulseada", nombre: "Pulseada de Precios", gondola: "rapidos", forma: "mazo", minijuego: "pulseada",
@@ -63,7 +63,7 @@ export const JUEGOS: Juego[] = [
       "Son 112 precios reales de 1990 a 2026, cada uno con su fuente. La inflación argentina hecha juego de mesa.",
     ],
     trae: "26 hojas A4: cartas doble faz y reglamento.",
-    jugadores: "2 a 8", duracion: "20 min", edad: "+12", precio: 4900, varianteTN: null,
+    jugadores: "2 a 8", duracion: "20 min", edad: "+12", precio: 5900, varianteTN: null,
   },
   {
     id: "herencia", nombre: "Herencia", gondola: "rapidos", forma: "mazo",
@@ -73,7 +73,7 @@ export const JUEGOS: Juego[] = [
       "33 objetos numerados. Si juntás números seguidos, solo cuenta el más bajo.",
     ],
     trae: "11 hojas A4: cartas, 70 fichas y reglamento.",
-    jugadores: "3 a 7", duracion: "15 min", edad: "+10", precio: 4900, varianteTN: null,
+    jugadores: "3 a 7", duracion: "15 min", edad: "+10", precio: 5900, varianteTN: null,
   },
   {
     id: "mudanza", nombre: "Mudanza", gondola: "rapidos", forma: "mazo",
@@ -83,7 +83,7 @@ export const JUEGOS: Juego[] = [
       "36 departamentos, todos con solución verificada. Los muebles se recortan.",
     ],
     trae: "13 hojas A4: cartas, muebles para recortar, soluciones y reglamento.",
-    jugadores: "1 a 4", duracion: "20 min", edad: "+8", precio: 4900, varianteTN: null,
+    jugadores: "1 a 4", duracion: "20 min", edad: "+8", precio: 5900, varianteTN: null,
   },
   {
     id: "fogon", nombre: "Fogón", gondola: "grupo", forma: "mazo",
@@ -93,7 +93,7 @@ export const JUEGOS: Juego[] = [
       "102 cartas. Arranca liviano y se pone profundo cuando el grupo quiere.",
     ],
     trae: "24 hojas A4: cartas con dorsos y reglas.",
-    jugadores: "3 o más", duracion: "lo que dure la charla", precio: 6900, varianteTN: null,
+    jugadores: "3 o más", duracion: "lo que dure la charla", precio: 7900, varianteTN: null,
   },
   {
     id: "consorcio", nombre: "Reunión de Consorcio", gondola: "grupo", forma: "mazo",
@@ -103,7 +103,7 @@ export const JUEGOS: Juego[] = [
       "Se vota en secreto y se discute a los gritos. Probado en un simulador antes de imprimirlo.",
     ],
     trae: "17 hojas A4: cartas, planilla y manual.",
-    jugadores: "4 a 8", duracion: "30 a 40 min", edad: "+12", precio: 6900, varianteTN: null,
+    jugadores: "4 a 8", duracion: "30 a 40 min", edad: "+12", precio: 7900, varianteTN: null,
   },
   {
     id: "sabotaje", nombre: "Sabotaje", gondola: "grupo", forma: "mazo",
@@ -113,7 +113,7 @@ export const JUEGOS: Juego[] = [
       "72 cartas y un manual con el guion del Capitán.",
     ],
     trae: "17 hojas A4: cartas, bitácora y manual.",
-    jugadores: "5 a 13", duracion: "20 a 45 min", edad: "+12", precio: 9900, varianteTN: null,
+    jugadores: "5 a 13", duracion: "20 a 45 min", edad: "+12", precio: 11900, varianteTN: null,
   },
   {
     id: "escape", nombre: "Escape del Departamento", gondola: "grupo", forma: "sobres",
@@ -123,7 +123,7 @@ export const JUEGOS: Juego[] = [
       "La cadena de acertijos está verificada de punta a punta.",
     ],
     trae: "11 hojas A4 para armar los sobres, y la solución aparte.",
-    jugadores: "1 a 6", duracion: "60 min", edad: "+12", precio: 9900, varianteTN: null,
+    jugadores: "1 a 6", duracion: "60 min", edad: "+12", precio: 11900, varianteTN: null,
   },
   {
     id: "faro", nombre: "Faro", gondola: "solo", forma: "libro", minijuego: "faro",
@@ -133,7 +133,7 @@ export const JUEGOS: Juego[] = [
       "50 guardias. No hace falta nada más que el libro y algo para escribir.",
     ],
     trae: "Libro A5 de 18 páginas.",
-    jugadores: "1", duracion: "un rato por noche", precio: 5900, varianteTN: null, estado: "regalo",
+    jugadores: "1", duracion: "un rato por noche", precio: 6900, varianteTN: null, estado: "regalo",
   },
   {
     id: "salamanca", nombre: "Salamanca", gondola: "solo", forma: "libro", minijuego: "salamanca",
@@ -143,7 +143,7 @@ export const JUEGOS: Juego[] = [
       "40 noches, una por carta del mazo español. Hace falta un mazo, una taba o una moneda, y siete porotos.",
     ],
     trae: "Libro A5 de 26 páginas.",
-    jugadores: "1", duracion: "40 noches", precio: 5900, varianteTN: null,
+    jugadores: "1", duracion: "40 noches", precio: 6900, varianteTN: null,
   },
   {
     id: "fogon-expansion", nombre: "Fogón: sobre de expansión", gondola: "grupo", forma: "sobres", requiere: "fogon",
@@ -153,7 +153,7 @@ export const JUEGOS: Juego[] = [
       "Hace falta tener Fogón. Si todavía no lo tenés, llevate «Fogón completo»: el mazo y la expansión juntos.",
     ],
     trae: "100 cartas nuevas para mezclar con Fogón.",
-    jugadores: "3 o más", duracion: "lo que dure la charla", precio: 4900, varianteTN: null,
+    jugadores: "3 o más", duracion: "lo que dure la charla", precio: 5900, varianteTN: null,
   },
   {
     id: "chusma", nombre: "Chusma · Caso 1", gondola: "grupo", forma: "sobres", estado: "pronto",
@@ -163,35 +163,35 @@ export const JUEGOS: Juego[] = [
       "La deducción es seria aunque el crimen sea ridículo. Y la que más sabe es Pocha, la chusma del barrio, que exagera todo: su testimonio ayuda y confunde a la vez.",
     ],
     trae: "Expediente para imprimir: chats, audios transcriptos, tickets, mapa, sobres de pistas y la solución aparte.",
-    jugadores: "1 a 5", duracion: "60 a 90 min", edad: "+12", precio: 9900, varianteTN: null,
+    jugadores: "1 a 5", duracion: "60 a 90 min", edad: "+12", precio: 12900, varianteTN: null,
   },
 ];
 
 export const COMBOS: Combo[] = [
   {
     id: "fiestas-en-familia", nombre: "Fiestas en familia", para: "Navidad y Año Nuevo, con la familia",
-    descripcion: "Cuatro juegos cortos para después de comer, cuando nadie se quiere levantar de la mesa.",
-    items: ["pulseada", "herencia", "lunfardo", "mudanza"], precio: 12900, varianteTN: null,
+    descripcion: "Cuatro juegos cortos para después de comer y Fogón para la ronda de la madrugada, cuando nadie se quiere levantar de la mesa.",
+    items: ["pulseada", "herencia", "lunfardo", "mudanza", "fogon"], precio: 19900, varianteTN: null,
   },
   {
     id: "fogon-completo", nombre: "Fogón completo", para: "rondas largas y grupos que repiten",
     descripcion: "El mazo de Fogón y el sobre de expansión: 200 preguntas para la ronda.",
-    items: ["fogon", "fogon-expansion"], precio: 9900, varianteTN: null,
+    items: ["fogon", "fogon-expansion"], precio: 11900, varianteTN: null,
   },
   {
     id: "noche-de-grupo-grande", nombre: "Noche de grupo grande", para: "cumpleaños y juntadas de 6 a 12",
     descripcion: "Para cuando son muchos y la noche es larga.",
-    items: ["sabotaje", "consorcio", "escape"], precio: 17900, varianteTN: null,
+    items: ["sabotaje", "consorcio", "escape"], precio: 21900, varianteTN: null,
   },
   {
     id: "noche-de-misterio", nombre: "Noche de misterio", para: "para resolver en la mesa",
     descripcion: "Un crimen tonto y una caja fuerte: Chusma y Escape del Departamento.",
-    items: ["chusma", "escape"], precio: 15900, varianteTN: null,
+    items: ["chusma", "escape"], precio: 19900, varianteTN: null,
   },
   {
     id: "todos-los-juegos", nombre: "Todos los juegos", para: "todo el estante",
     descripcion: "Todo el estante, de una (Faro te lo regalamos igual).",
-    items: JUEGOS.filter((j) => !j.estado).map((j) => j.id), precio: 32900, varianteTN: null,
+    items: JUEGOS.filter((j) => !j.estado).map((j) => j.id), precio: 39900, varianteTN: null,
   },
 ];
 

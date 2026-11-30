@@ -25,7 +25,7 @@ const FILTROS = [
 <Base titulo="Truki · Juegos de mesa y de cartas para imprimir en casa" descripcion="Juegos de mesa y de cartas argentinos para imprimir en casa: Lunfardo, Pulseada de Precios, Sabotaje y más. Comprás, te llega al mail y esta noche se juega. Probá uno gratis." jsonld={[organizacion, sitio]}>
   <section class="hero envoltura">
     <div class="texto">
-      <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>
+      <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: {destacado.items.length} juegos por {plata(destacado.precio)} →</a>
       <h1>Juegos de mesa para imprimir en casa.</h1>
       <p><strong>Imprimilo hoy, jugalo esta noche.</strong> Diez juegos de cartas y de mesa en edición para imprimir: comprás, te llega al mail y lo imprimís en cualquier impresora o fotocopiadora.</p>
       <div class="ctas">
