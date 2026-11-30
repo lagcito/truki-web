@@ -1,6 +1,6 @@
 ---
 // Varios juegos parados uno al lado del otro, como en un estante. Cada uno es una CajaJuego,
-// todos girados igual para que se vea el lomo; los libros son un poco más chicos.
+// fotos de producto un poco superpuestas; los libros son un poco más chicos.
 import CajaJuego from "./CajaJuego.astro";
 import { juego } from "../data/productos";
 interface Props { ids: string[]; ancho?: number }
@@ -9,15 +9,15 @@ const { ids, ancho = 150 } = Astro.props;
 <div class="pila" style={`--ancho:${ancho}px`} aria-hidden="true">
   {ids.map((id, i) => (
     <div class="lugar" style={`--i:${i}; --escala:${juego(id)?.forma === "libro" ? 0.86 : 1}`}>
-      <CajaJuego id={id} giro={-32} carga="eager" />
+      <CajaJuego id={id} carga="eager" />
     </div>
   ))}
 </div>
 
 <style>
   .pila { display: flex; justify-content: center; align-items: flex-end; padding-top: 24px; }
-  .lugar { width: calc(var(--ancho) * var(--escala)); flex: none; margin-inline: calc(var(--ancho) * .03); animation: entrar .7s cubic-bezier(.2,1.1,.3,1) both; animation-delay: calc(var(--i) * 80ms); }
+  .lugar { width: calc(var(--ancho) * var(--escala)); flex: none; margin-inline: calc(var(--ancho) * -.1); animation: entrar .7s cubic-bezier(.2,1.1,.3,1) both; animation-delay: calc(var(--i) * 80ms); }
   @keyframes entrar { from { opacity: 0; transform: translateY(30px); } }
-  @media (max-width: 860px) { .pila { --ancho: 104px !important; } }
-  @media (max-width: 420px) { .pila { --ancho: 86px !important; } }
+  @media (max-width: 860px) { .pila { --ancho: 130px !important; } }
+  @media (max-width: 420px) { .pila { --ancho: 108px !important; } }
 </style>

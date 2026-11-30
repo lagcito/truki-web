@@ -20,12 +20,12 @@ const combos = combosDe(j.id);
 const otros = JUEGOS.filter((x) => x.id !== j.id && x.gondola === j.gondola).concat(JUEGOS.filter((x) => x.gondola !== j.gondola)).slice(0, 4);
 const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`;
 ---
-<Base titulo={`${j.nombre}: juego para imprimir en casa (PDF) | Truki`} descripcion={`${j.gancho} ${j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`}, ${j.duracion}. PDF para imprimir en casa, ${plata(j.precio)}.`} jsonld={producto(j, `/juegos/${j.id}`, `/img/tapas/${j.id}@2x.webp`, j.descripcion.join(" "))}>
+<Base titulo={`${j.nombre}: juego para imprimir en casa (PDF) | Truki`} descripcion={`${j.gancho} ${j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugadores`}, ${j.duracion}. PDF para imprimir en casa, ${plata(j.precio)}.`} jsonld={producto(j, `/juegos/${j.id}`, `/img/cajas/${j.id}@2x.webp`, j.descripcion.join(" "))}>
   <section class="ficha envoltura">
     <a class="volver lapiz" href={r("/#juegos")}>← Todos los juegos</a>
     <div class="grilla">
       <div class="foto">
-        <CajaJuego id={j.id} carga="eager" />
+        <CajaJuego id={j.id} carga="eager" alt={`${j.nombre}: la caja del juego`} />
         <figure class="adentro">
           <img src={r(`/img/${j.id}.webp`)} alt={`${j.nombre}: ${j.forma === "libro" ? "la primera página" : "una carta del juego"}`} width="440" height="600" />
           <figcaption>{j.forma === "libro" ? "Así es por dentro" : "Una de las cartas"}</figcaption>

@@ -117,7 +117,7 @@ TAPAS = {
     "faro": "faro/faro.pdf",              # libros: la tapa entera, tal cual
     "salamanca": "salamanca/salamanca.pdf",
     "escape": "escape/escape_imprimible.pdf",
-    "fogon": "fogon/beta/assets/caja_frente.png",
+    "fogon": "fogon/assets-fuente/Archivos finales/Caja/Caja V3 normal.pdf",  # la versión clara
 }
 LIBROS = {"faro", "salamanca"}
 SELLOS = WEB.parent / "marca-assets" / "logo-truki" / "png"
@@ -176,17 +176,31 @@ def tapa_manual(im):
 
 
 def tapa_fogon(im):
-    """La caja real de Fogón es apaisada: el fuego y el título, centrados sobre su fondo."""
-    w, h = im.size
-    alto = round(w * 0.78 * TAPA_PROPORCION)
-    ancho = round(alto / TAPA_PROPORCION)
-    fondo = im.getpixel((5, h // 2))
-    tapa = Image.new("RGB", (ancho, alto), fondo)
-    # Se escala la caja para que el arte (que ocupa el centro) llene el ancho de la tapa.
-    esc = ancho / (w * 0.62)
-    grande = im.resize((round(w * esc), round(h * esc)), Image.LANCZOS)
-    tapa.paste(grande, ((ancho - grande.width) // 2, (alto - grande.height) // 2 - round(alto * 0.04)))
-    return sello(tapa)
+    """Fogón tiene caja real (versión clara, «Caja V3 normal.pdf», A3 a 200 dpi). Se recorta el
+    frente del troquel, se endereza y se lleva a la proporción de caja de naipes: el marco
+    dibujado se estira por los costados y el fuego con el título se agranda al centro."""
+    from PIL import ImageChops
+    p = im.crop((975, 500, 1490, 1215)).rotate(-90, expand=True)
+    p = p.crop((1, 0, p.width - 3, p.height))  # afuera la línea roja del troquel
+    w, h = p.size
+    crema = p.getpixel((w // 2, 8))
+    alto = round(w * TAPA_PROPORCION)
+    esq, arriba, abajo = 90, 28, 40
+    t = Image.new("RGB", (w, alto), crema)
+    adentro = p.crop((95, 36, w - 95, h - abajo))
+    caja = ImageChops.difference(adentro, Image.new("RGB", adentro.size, crema)).convert("L").point(lambda v: 255 if v > 40 else 0).getbbox()
+    arte = adentro.crop(caja)
+    esc = w * 0.66 / arte.width
+    arte = arte.resize((round(arte.width * esc), round(arte.height * esc)), Image.LANCZOS)
+    t.paste(arte, ((w - arte.width) // 2, (alto - arte.height) // 2))
+    for x0, x1 in ((0, 45), (w - 45, w)):  # costados del marco, estirados
+        t.paste(p.crop((x0, 84, x1, 85)).resize((x1 - x0, alto)), (x0, 0))
+    t.paste(p.crop((esq, 0, w - esq, arriba)), (esq, 0))
+    t.paste(p.crop((esq, h - abajo, w - esq, h)), (esq, alto - abajo))
+    for x in (0, w - esq):
+        t.paste(p.crop((x, 0, x + esq, esq)), (x, 0))
+        t.paste(p.crop((x, h - esq, x + esq, h)), (x, alto - esq))
+    return t
 
 
 def tapa_escape(im):
