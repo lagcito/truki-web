@@ -3,7 +3,8 @@ import "../styles/global.css";
 import Fachada from "../components/Fachada.astro";
 import Pie from "../components/Pie.astro";
 import ListaEspera from "../components/ListaEspera.astro";
-import { META_PIXEL_ID, SITIO, r } from "../config";
+import Comprar from "../components/Comprar.astro";
+import { META_PIXEL_ID, SITIO, CUENTAS, r } from "../config";
 
 interface Props {
   titulo: string;
@@ -11,8 +12,10 @@ interface Props {
   imagen?: string;
   /** Datos estructurados (schema.org) para Google. */
   jsonld?: object | object[];
+  /** Páginas privadas (cuenta, panel): que Google no las indexe. */
+  privada?: boolean;
 }
-const { titulo, descripcion, imagen = "/og.png", jsonld } = Astro.props;
+const { titulo, descripcion, imagen = "/og.png", jsonld, privada = false } = Astro.props;
 const origen = new URL(SITIO).origin;
 const canonica = new URL(Astro.url.pathname, origen).toString();
 ---
@@ -24,6 +27,7 @@ const canonica = new URL(Astro.url.pathname, origen).toString();
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
+    {privada && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={r("/favicon.svg")} type="image/svg+xml" />
     <meta name="theme-color" content="#F4F4F1" />
     <meta property="og:type" content="website" />
@@ -37,7 +41,7 @@ const canonica = new URL(Astro.url.pathname, origen).toString();
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
-    {META_PIXEL_ID && (
+    {META_PIXEL_ID && !privada && (
       <script is:inline define:vars={{ META_PIXEL_ID }}>
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
@@ -51,6 +55,7 @@ const canonica = new URL(Astro.url.pathname, origen).toString();
     </main>
     <Pie />
     <ListaEspera />
+    {CUENTAS && <Comprar />}
     <p class="aviso-flotante" id="aviso-flotante" role="status" hidden></p>
     <script>
       // Productos que todavía no están cargados en Tiendanube: avisar en vez de llevar a un link roto.
@@ -59,7 +64,7 @@ const canonica = new URL(Astro.url.pathname, origen).toString();
       let timer: number | undefined;
       document.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLElement>(".llevar");
-        if (!a) return;
+        if (!a || a.dataset.comprar !== undefined) return;
         if (a.dataset.pendiente !== undefined) {
           e.preventDefault();
           aviso.textContent = "Todavía no está a la venta: estamos cargando la tienda. Volvé en unos días.";

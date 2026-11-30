@@ -1,0 +1,225 @@
+---
+// Panel de socios: ventas, de dónde vienen, costo por venta, usuarios, descargas y lista de
+// espera. Solo entra quien tiene rol «socio» en la API (los mails de SOCIOS en Railway).
+import Base from "../layouts/Base.astro";
+import { API } from "../config";
+---
+<Base titulo="Panel de socios · Truki" descripcion="Panel interno." privada>
+  <section class="seccion envoltura panel" aria-busy="true" id="panel">
+    <p class="cargando" id="cargando">Cargando el panel…</p>
+    <div id="contenido" hidden>
+      <div class="cabeza">
+        <div><span class="ceja">Panel de socios</span><h1>Cómo va Truki</h1></div>
+        <div class="periodo" role="group" aria-label="Período">
+          <button type="button" data-dias="7">7 días</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 días</button>
+          <button type="button" data-dias="90">90 días</button>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span>Ventas</span><b id="k-total">—</b><small id="k-pedidos"></small></div>
+        <div class="tile"><span>Ticket promedio</span><b id="k-ticket">—</b><small>por compra</small></div>
+        <div class="tile"><span>Costo por venta</span><b id="k-cpv">—</b><small id="k-gasto"></small></div>
+        <div class="tile"><span>Usuarios</span><b id="k-usuarios">—</b><small id="k-nuevos"></small></div>
+        <div class="tile"><span>Compradores</span><b id="k-compradores">—</b><small id="k-recompran"></small></div>
+        <div class="tile"><span>Descargas</span><b id="k-descargas">—</b><small id="k-personas"></small></div>
+      </div>
+
+      <h2>Ventas por día</h2>
+      <figure class="grafico" id="grafico" aria-label="Ventas por día, en pesos"></figure>
+
+      <div class="dos">
+        <div><h2>Por juego</h2><table id="t-producto"><thead><tr><th>Juego</th><th>Ventas</th><th>Total</th></tr></thead><tbody></tbody></table></div>
+        <div><h2>Por campaña</h2><table id="t-origen"><thead><tr><th>Origen</th><th>Ventas</th><th>Total</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="dos">
+        <div>
+          <h2>Gasto en pauta</h2>
+          <form id="f-gasto" class="mini">
+            <label>Día <input type="date" name="dia" required /></label>
+            <label>Monto ($) <input type="number" name="monto" min="0" step="1" required /></label>
+            <button class="llevar" type="submit">Guardar</button>
+            <p class="estado" aria-live="polite"></p>
+          </form>
+          <p class="nota">Cargá lo que se gastó en Meta cada día: con eso sale el costo por venta (la meta es $4.000 o menos).</p>
+        </div>
+        <div>
+          <h2>Regalar un juego</h2>
+          <form id="f-regalo" class="mini">
+            <label>Mail <input type="email" name="email" required /></label>
+            <label>Juego <input type="text" name="producto" placeholder="herencia" required /></label>
+            <button class="llevar" type="submit">Regalar</button>
+            <p class="estado" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="dos">
+        <div><h2>Lista de espera (caja)</h2><table id="t-espera"><thead><tr><th>Juego</th><th>Personas</th></tr></thead><tbody></tbody></table></div>
+        <div><h2>Pendientes de pago</h2><p class="grande" id="k-pendientes">—</p><p class="nota">Pedidos que se abrieron y no se pagaron en el período: si son muchos, algo frena en el pago.</p></div>
+      </div>
+
+      <div class="titulo-fila"><h2>Últimos pedidos</h2><a class="lapiz" href={`${API}/api/panel/pedidos?formato=csv`}>Bajar CSV (para el contador)</a></div>
+      <div class="scroll"><table id="t-pedidos"><thead><tr><th>#</th><th>Fecha</th><th>Mail</th><th>Productos</th><th>Total</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+
+      <h2>Usuarios</h2>
+      <div class="scroll"><table id="t-usuarios"><thead><tr><th>Mail</th><th>Nombre</th><th>Desde</th><th>Compras</th><th>Juegos</th><th>Fichas</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+</Base>
+
+<style>
+  .cargando { color: var(--suave); }
+  .cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  h1 { font-size: clamp(32px, 4.6vw, 48px); letter-spacing: -.025em; }
+  h2 { font-size: 22px; margin: 40px 0 14px; letter-spacing: -.01em; }
+  .periodo { display: flex; gap: 6px; }
+  .periodo button { padding: 8px 14px; border-radius: 999px; background: var(--blanco); font-weight: 600; font-size: 14px; color: var(--suave); }
+  .periodo button[aria-pressed="true"] { background: var(--tinta); color: var(--blanco); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 28px; }
+  .tile { background: var(--blanco); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .tile span { font-size: 13px; color: var(--suave); font-weight: 600; }
+  .tile b { font-size: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .tile small { font-size: 13px; color: var(--suave); }
+  .grafico { margin: 0; background: var(--blanco); border-radius: 18px; padding: 18px; }
+  .grafico :global(svg) { display: block; width: 100%; height: 220px; }
+  .grafico :global(.barra) { fill: var(--tinta); }
+  .grafico :global(.barra:hover), .grafico :global(.hit:hover + .barra) { fill: #5A5753; }
+  .grafico :global(.hit) { fill: transparent; cursor: default; }
+  .grafico :global(text) { font-size: 11px; fill: var(--suave); font-family: var(--f-texto); }
+  .grafico :global(.base) { stroke: var(--linea); }
+  .grafico :global(.vacio) { color: var(--suave); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 760px) { .dos { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; background: var(--blanco); border-radius: 14px; overflow: hidden; font-size: 14px; }
+  th, table :global(td) { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--linea); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+  table :global(td) { font-variant-numeric: tabular-nums; }
+  table :global(tr:last-child td) { border-bottom: 0; }
+  .scroll { overflow-x: auto; }
+  .mini { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .mini label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+  .mini input { min-height: 42px; border: 1px solid var(--linea); border-radius: 10px; padding: 0 10px; font: inherit; }
+  .estado { width: 100%; font-size: 14px; font-weight: 600; min-height: 1.2em; }
+  .nota { font-size: 13px; color: var(--suave); margin-top: 8px; }
+  .grande { font-size: 40px; font-weight: 700; }
+  .titulo-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .tooltip { position: fixed; z-index: 50; pointer-events: none; background: var(--tinta); color: var(--blanco); font-size: 13px; padding: 6px 10px; border-radius: 8px; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; }
+</style>
+
+<script>
+  import { api, ErrorApi, plata } from "../lib/api";
+  import { r } from "../config";
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const fila = (tbody: HTMLElement, celdas: (string | number)[]) => {
+    const tr = document.createElement("tr");
+    for (const c of celdas) { const td = document.createElement("td"); td.textContent = String(c); tr.append(td); }
+    tbody.append(tr);
+  };
+  const cuerpo = (id: string) => { const t = $(id).querySelector("tbody")!; t.replaceChildren(); return t; };
+  const fecha = (s: string | null) => (s ? new Date(s).toLocaleDateString("es-AR") : "—");
+  const tooltip = $("tooltip");
+
+  function grafico(datos: { dia: string; pedidos: number; total: number }[], dias: number) {
+    const fig = $("grafico");
+    // Todos los días del período, aunque no haya ventas.
+    const mapa = new Map(datos.map((d) => [d.dia, d]));
+    const serie: { dia: string; pedidos: number; total: number }[] = [];
+    for (let i = dias - 1; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000).toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
+      serie.push(mapa.get(d) ?? { dia: d, pedidos: 0, total: 0 });
+    }
+    const max = Math.max(...serie.map((d) => d.total), 1);
+    const W = 1000, H = 220, abajo = 24, ancho = W / serie.length, barra = Math.max(2, ancho - 2);
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Ventas por día de los últimos ${dias} días; el máximo fue ${plata(max)}`);
+    serie.forEach((d, i) => {
+      const h = d.total ? Math.max(3, ((H - abajo - 10) * d.total) / max) : 0;
+      const x = i * ancho + (ancho - barra) / 2;
+      const hit = document.createElementNS(ns, "rect");
+      Object.entries({ x: i * ancho, y: 0, width: ancho, height: H - abajo, class: "hit" }).forEach(([k, v]) => hit.setAttribute(k, String(v)));
+      const b = document.createElementNS(ns, "rect");
+      Object.entries({ x, y: H - abajo - h, width: barra, height: h, rx: Math.min(4, barra / 2), class: "barra" }).forEach(([k, v]) => b.setAttribute(k, String(v)));
+      const mostrar = (e: PointerEvent) => {
+        tooltip.textContent = `${new Date(d.dia + "T12:00").toLocaleDateString("es-AR", { day: "numeric", month: "short" })} · ${plata(d.total)} · ${d.pedidos} ${d.pedidos === 1 ? "venta" : "ventas"}`;
+        tooltip.style.left = e.clientX + "px"; tooltip.style.top = e.clientY + "px"; tooltip.hidden = false;
+      };
+      hit.addEventListener("pointermove", mostrar); hit.addEventListener("pointerleave", () => (tooltip.hidden = true));
+      svg.append(hit, b);
+    });
+    const base = document.createElementNS(ns, "line");
+    Object.entries({ x1: 0, x2: W, y1: H - abajo, y2: H - abajo, class: "base" }).forEach(([k, v]) => base.setAttribute(k, String(v)));
+    svg.append(base);
+    for (const i of [0, Math.floor(serie.length / 2), serie.length - 1]) {
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", String(i * ancho + ancho / 2)); t.setAttribute("y", String(H - 6));
+      t.setAttribute("text-anchor", i === 0 ? "start" : i === serie.length - 1 ? "end" : "middle");
+      t.textContent = new Date(serie[i].dia + "T12:00").toLocaleDateString("es-AR", { day: "numeric", month: "short" });
+      svg.append(t);
+    }
+    fig.replaceChildren(svg);
+  }
+
+  async function cargar(dias = 30) {
+    let res: any;
+    try { res = await api(`/api/panel/resumen?dias=${dias}`); }
+    catch (e) {
+      const s = (e as ErrorApi).status;
+      if (s === 401 || s === 0) { location.href = r("/entrar"); return; }
+      $("cargando").textContent = s === 403 ? "Esta página es solo para los socios." : (e as Error).message; return;
+    }
+    $("k-total").textContent = plata(res.ventas.total);
+    $("k-pedidos").textContent = `${res.ventas.pedidos} ${res.ventas.pedidos === 1 ? "venta" : "ventas"}`;
+    $("k-ticket").textContent = plata(res.ventas.ticket);
+    $("k-cpv").textContent = res.pauta.costoPorVenta === null ? "—" : plata(res.pauta.costoPorVenta);
+    $("k-gasto").textContent = `gasto: ${plata(res.pauta.gasto)}`;
+    $("k-usuarios").textContent = String(res.usuarios.total);
+    $("k-nuevos").textContent = `${res.usuarios.nuevos} nuevos`;
+    $("k-compradores").textContent = String(res.usuarios.compradores);
+    $("k-recompran").textContent = `${res.usuarios.recompran} volvieron a comprar`;
+    $("k-descargas").textContent = String(res.descargas.descargas);
+    $("k-personas").textContent = `de ${res.descargas.personas} personas`;
+    $("k-pendientes").textContent = String(res.pendientes);
+    grafico(res.porDia, dias);
+    const tp = cuerpo("t-producto"); res.porProducto.forEach((p: any) => fila(tp, [p.nombre, p.ventas, plata(p.total)]));
+    if (!res.porProducto.length) fila(tp, ["Sin ventas en el período", "", ""]);
+    const to = cuerpo("t-origen"); res.porOrigen.forEach((o: any) => fila(to, [o.origen, o.pedidos, plata(o.total)]));
+    if (!res.porOrigen.length) fila(to, ["Sin ventas en el período", "", ""]);
+    const te = cuerpo("t-espera"); res.espera.forEach((e: any) => fila(te, [e.producto, e.personas]));
+    if (!res.espera.length) fila(te, ["Nadie todavía", ""]);
+    $("contenido").hidden = false; $("cargando").hidden = true; $("panel").setAttribute("aria-busy", "false");
+  }
+
+  async function listas() {
+    const [pedidos, usuarios] = await Promise.all([api<any[]>("/api/panel/pedidos"), api<any[]>("/api/panel/usuarios")]).catch(() => [[], []]);
+    const tp = cuerpo("t-pedidos");
+    pedidos.slice(0, 100).forEach((p) => fila(tp, [p.id, fecha(p.pagado ?? p.creado), p.email, p.productos, plata(p.total), p.estado]));
+    const tu = cuerpo("t-usuarios");
+    usuarios.slice(0, 200).forEach((u) => fila(tu, [u.email, u.nombre ?? "", fecha(u.creado), u.compras, u.juegos, u.fichas]));
+  }
+
+  cargar().then(listas);
+  document.querySelectorAll<HTMLButtonElement>("[data-dias]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-dias]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    cargar(Number(b.dataset.dias));
+  }));
+
+  const enviar = (id: string, ruta: string, armar: (f: FormData) => object) => {
+    const form = $(id) as HTMLFormElement;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const est = form.querySelector(".estado")!;
+      try { await api(ruta, { datos: armar(new FormData(form)) }); est.textContent = "Guardado."; form.reset(); cargar(); listas(); }
+      catch (err) { est.textContent = (err as Error).message; }
+    });
+  };
+  enviar("f-gasto", "/api/panel/gasto", (f) => ({ dia: f.get("dia"), monto: Number(f.get("monto")) }));
+  enviar("f-regalo", "/api/panel/regalar", (f) => ({ email: f.get("email"), producto: String(f.get("producto")).trim().toLowerCase() }));
+</script>

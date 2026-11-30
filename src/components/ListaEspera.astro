@@ -5,11 +5,11 @@
 // y, si está el píxel de Meta, registra un evento "Lead".
 // Se pone una sola vez por página (en Base.astro). Los botones que lo abren llevan
 // data-lista-espera="<id del juego o combo>".
-import { LISTA_ESPERA } from "../config";
+import { LISTA_ESPERA, CUENTAS } from "../config";
 import { COMBOS, JUEGOS } from "../data/productos";
 ---
 <dialog class="lista" id="lista-espera" aria-labelledby="lista-titulo">
-  <form id="form-lista" novalidate data-accion={LISTA_ESPERA.accion ?? ""} data-campos={JSON.stringify(LISTA_ESPERA.campos)}>
+  <form id="form-lista" novalidate data-api={CUENTAS ? "1" : ""} data-accion={LISTA_ESPERA.accion ?? ""} data-campos={JSON.stringify(LISTA_ESPERA.campos)}>
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
     <div class="caja-cartas" aria-hidden="true">
       <span></span><span></span><span></span>
@@ -102,6 +102,16 @@ import { COMBOS, JUEGOS } from "../data/productos";
     estado.className = "estado error";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { estado.textContent = "A ese mail le falta algo. Revisalo y probá de nuevo."; return; }
 
+    if (form.dataset.api) {
+      try {
+        const { api } = await import("../lib/api");
+        await api("/api/lista-espera", { datos: { email: mail, producto: select.value, precio, origen } });
+        estado.className = "estado ok";
+        estado.textContent = "¡Listo! Estás en la lista. Te avisamos primero cuando salga.";
+        if ("fbq" in window) (window as any).fbq("track", "Lead", { content_name: select.value, value: 0, currency: "ARS" });
+      } catch (err) { estado.textContent = (err as Error).message; }
+      return;
+    }
     const accion = form.dataset.accion;
     if (!accion) {
       estado.className = "estado";

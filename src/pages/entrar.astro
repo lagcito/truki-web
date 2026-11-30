@@ -1,0 +1,144 @@
+---
+// Entrar a la cuenta. Crear cuenta y entrar sin clave son lo mismo: un link al mail (así nadie
+// puede crear una cuenta con un mail ajeno). Quien ya puso una clave en «Mi cuenta» puede
+// entrar con mail y clave. El link del mail trae el token en el fragmento (#t=…): se canjea
+// acá con un POST y se borra de la barra de direcciones.
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import { CUENTAS } from "../config";
+// Solo en local (PUBLIC_DEMO=true y la API con DEMO=true): entrar sin registrarse.
+const DEMO = import.meta.env.PUBLIC_DEMO === "true";
+---
+<Base titulo="Entrar · Truki" descripcion="Entrá a tu cuenta de Truki para descargar tus juegos." privada>
+  <section class="seccion envoltura entrar">
+    <div class="hoja">
+      <Logo simbolo class="sello" />
+      <h1 id="titulo">Entrá a tu cuenta</h1>
+      {!CUENTAS && <p class="aviso">Las cuentas se activan en unos días. Mientras tanto, si compraste, el PDF te llega por mail.</p>}
+      <p class="aviso" id="aviso-link" hidden></p>
+      {DEMO && (
+        <div class="demo">
+          <p><b>Modo demo (solo en tu compu).</b> Entrá sin registrarte:</p>
+          <div class="demo-botones">
+            <button class="llevar" type="button" data-demo="cliente">Ver como cliente</button>
+            <button class="llevar" type="button" data-demo="socio">Ver como socio (panel)</button>
+          </div>
+        </div>
+      )}
+
+      <form id="f-link" class="bloque" novalidate>
+        <label for="l-mail">Tu mail</label>
+        <input id="l-mail" type="email" autocomplete="email" inputmode="email" required placeholder="vos@mail.com" />
+        <div class="crear" id="crear" hidden>
+          <label for="l-nombre">¿Cómo te llamás? <span class="opcional">(opcional)</span></label>
+          <input id="l-nombre" type="text" autocomplete="given-name" maxlength="80" />
+        </div>
+        <button class="llevar grande" type="submit" id="l-boton">Mandame un link para entrar</button>
+        <p class="nota" id="l-nota">Te llega un mail con un botón. Sin clave; vale 20 minutos.</p>
+        <p class="estado" aria-live="polite"></p>
+        <p class="nota"><button type="button" class="lapiz" id="modo">¿Primera vez? Creá tu cuenta</button></p>
+      </form>
+
+      <p class="separador" id="sep"><span>o con tu clave</span></p>
+
+      <form id="f-clave" class="bloque" novalidate>
+        <label for="c-mail">Mail</label>
+        <input id="c-mail" type="email" autocomplete="email" inputmode="email" required />
+        <label for="c-clave">Clave</label>
+        <input id="c-clave" type="password" autocomplete="current-password" required minlength="8" maxlength="200" />
+        <button class="llevar" type="submit">Entrar</button>
+        <p class="estado" aria-live="polite"></p>
+        <p class="nota">La clave se pone desde «Mi cuenta», después de entrar la primera vez con el link.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entrar { display: grid; place-items: center; }
+  .hoja { width: min(440px, 100%); background: var(--blanco); border-radius: 24px; padding: 36px 30px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .hoja :global(.sello) { width: 64px; height: auto; }
+  h1 { font-size: 34px; letter-spacing: -.025em; }
+  .bloque { display: flex; flex-direction: column; gap: 8px; }
+  label { font-size: 14px; font-weight: 600; }
+  .opcional { font-weight: 400; color: var(--suave); }
+  input { min-height: 48px; border: 1px solid var(--linea); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; margin-bottom: 4px; }
+  input:focus { outline: 2px solid var(--tinta); border-color: transparent; }
+  .bloque :global(.llevar) { justify-content: center; }
+  .nota { font-size: 13px; color: var(--suave); }
+  .aviso { background: var(--amarillo-suave); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .estado { font-weight: 600; font-size: 15px; min-height: 1.2em; }
+  .estado.ok { color: #1E7A3C; } .estado.error { color: var(--rojo); }
+  .separador { display: flex; align-items: center; gap: 12px; color: var(--suave); font-size: 13px; margin: 6px 0; }
+  .separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
+  .crear { display: flex; flex-direction: column; gap: 8px; }
+  .demo { border: 2px dashed var(--amarillo); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .demo-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .crear[hidden] { display: none; }
+</style>
+
+<script>
+  import { api } from "../lib/api";
+  import { r } from "../config";
+
+  const aviso = document.getElementById("aviso-link")!;
+  const marcar = (form: HTMLElement, texto: string, ok = false) => {
+    const e = form.querySelector(".estado")!;
+    e.textContent = texto; e.className = "estado " + (ok ? "ok" : "error");
+  };
+
+  // Llegó desde el mail: canjear el token y sacarlo de la dirección.
+  function canjear() {
+  const token = new URLSearchParams(location.hash.slice(1)).get("t");
+  if (!token) return;
+  {
+    history.replaceState(null, "", location.pathname);
+    document.getElementById("titulo")!.textContent = "Entrando…";
+    let nombre: string | undefined;
+    try { nombre = sessionStorage.getItem("truki_nombre") ?? undefined; } catch {}
+    api("/api/cuenta/link", { datos: { token, nombre } })
+      .then(() => { try { sessionStorage.removeItem("truki_nombre"); } catch {} location.replace(r("/cuenta")); })
+      .catch((e) => {
+        document.getElementById("titulo")!.textContent = "Entrá a tu cuenta";
+        aviso.textContent = (e as Error).message; aviso.hidden = false;
+      });
+  }
+  }
+  canjear();
+  document.querySelectorAll<HTMLButtonElement>("[data-demo]").forEach((b) => b.addEventListener("click", async () => {
+    try { await api("/api/demo/entrar", { datos: { como: b.dataset.demo } }); location.href = r(b.dataset.demo === "socio" ? "/panel" : "/cuenta"); }
+    catch (e) { aviso.textContent = (e as Error).message + " (¿la API tiene DEMO=true?)"; aviso.hidden = false; }
+  }));
+  addEventListener("hashchange", canjear); // si la página ya estaba abierta
+
+  const fLink = document.getElementById("f-link") as HTMLFormElement;
+  const crear = document.getElementById("crear")!;
+  const modo = document.getElementById("modo")!;
+  modo.addEventListener("click", () => {
+    crear.hidden = !crear.hidden;
+    document.getElementById("l-boton")!.textContent = crear.hidden ? "Mandame un link para entrar" : "Crear mi cuenta";
+    document.getElementById("l-nota")!.textContent = crear.hidden
+      ? "Te llega un mail con un botón. Sin clave; vale 20 minutos."
+      : "Te mandamos un mail para confirmar que es tuyo. Después, si querés, ponés una clave.";
+    modo.textContent = crear.hidden ? "¿Primera vez? Creá tu cuenta" : "Ya tengo cuenta";
+  });
+  fLink.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = (document.getElementById("l-mail") as HTMLInputElement).value.trim();
+    const nombre = (document.getElementById("l-nombre") as HTMLInputElement).value.trim();
+    try { if (nombre) sessionStorage.setItem("truki_nombre", nombre); } catch {}
+    try {
+      await api("/api/cuenta/pedir-link", { datos: { email } });
+      marcar(fLink, "Listo: revisá tu mail (y el correo no deseado, por las dudas).", true);
+    } catch (err) { marcar(fLink, (err as Error).message); }
+  });
+
+  const fClave = document.getElementById("f-clave") as HTMLFormElement;
+  fClave.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = (document.getElementById("c-mail") as HTMLInputElement).value.trim();
+    const clave = (document.getElementById("c-clave") as HTMLInputElement).value;
+    try { await api("/api/cuenta/entrar", { datos: { email, clave } }); location.href = r("/cuenta"); }
+    catch (err) { marcar(fClave, (err as Error).message); }
+  });
+</script>

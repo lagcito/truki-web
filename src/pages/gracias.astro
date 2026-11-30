@@ -1,0 +1,49 @@
+---
+// Adonde vuelve Mercado Pago después de pagar. Consulta el estado del pedido hasta que el
+// aviso de pago lo marque como pagado (suele tardar unos segundos).
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import { r } from "../config";
+---
+<Base titulo="¡Gracias! · Truki" descripcion="Tu compra en Truki." privada>
+  <section class="seccion envoltura gracias">
+    <div class="hoja">
+      <Logo simbolo class="sello" />
+      <h1 id="titulo">Estamos confirmando tu pago…</h1>
+      <p id="texto">Mercado Pago nos avisa en unos segundos. No cierres esta página.</p>
+      <a class="llevar grande" id="ir" href={r("/cuenta")} hidden>Ir a Mis juegos</a>
+      <p class="nota">También te mandamos un mail con un link para entrar y descargar. Si no llega, revisá el correo no deseado.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gracias { display: grid; place-items: center; }
+  .hoja { width: min(480px, 100%); background: var(--blanco); border-radius: 24px; padding: 36px 30px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .hoja :global(.sello) { width: 64px; height: auto; }
+  h1 { font-size: 32px; letter-spacing: -.025em; }
+  .hoja :global(.llevar) { justify-content: center; }
+  .nota { font-size: 13px; color: var(--suave); }
+</style>
+
+<script>
+  import { api } from "../lib/api";
+  const q = new URLSearchParams(location.search);
+  const pedido = q.get("pedido");
+  const titulo = document.getElementById("titulo")!, texto = document.getElementById("texto")!, ir = document.getElementById("ir")!;
+  const fin = (t: string, x: string, boton = true) => { titulo.textContent = t; texto.textContent = x; ir.hidden = !boton; };
+  if (q.get("estado") === "rechazado") fin("El pago no se completó", "No se te cobró nada. Podés volver a intentarlo desde el estante.", false);
+  else if (pedido) {
+    let vueltas = 0;
+    const mirar = async () => {
+      const { estado } = await api<{ estado: string }>(`/api/pedido/${encodeURIComponent(pedido)}`).catch(() => ({ estado: "?" }));
+      if (estado === "pagado") {
+        fin("¡Listo! Ya tenés tus juegos", "Comprás, descargás y truki, a jugar: entrá a Mis juegos y bajá tu edición para imprimir.");
+        if ("fbq" in window) (window as any).fbq("track", "Purchase", { currency: "ARS" });
+      } else if (estado === "rechazado") fin("El pago no se completó", "No se te cobró nada. Podés volver a intentarlo.", false);
+      else if (++vueltas < 20) setTimeout(mirar, 3000);
+      else fin("Tu pago está en proceso", "Cuando Mercado Pago lo confirme te llega un mail con tus juegos.", false);
+    };
+    mirar();
+  }
+</script>

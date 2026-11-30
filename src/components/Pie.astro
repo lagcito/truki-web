@@ -1,5 +1,5 @@
 ---
-import { INSTAGRAM, r } from "../config";
+import { INSTAGRAM, CUENTAS, r } from "../config";
 import { COMBOS, JUEGOS } from "../data/productos";
 import Logo from "./Logo.astro";
 const anio = new Date().getFullYear();
@@ -33,7 +33,7 @@ const anio = new Date().getFullYear();
   </div>
   <div class="envoltura abajo">
     <span>© {anio} Truki. Precios finales en pesos argentinos.</span>
-    <span>Los pagos los procesa Tiendanube.</span>
+    <span>Los pagos los procesa {CUENTAS ? "Mercado Pago" : "Tiendanube"}.</span>
   </div>
 </footer>
 

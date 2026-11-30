@@ -32,3 +32,12 @@ export const LISTA_ESPERA: {
   accion: null,
   campos: { mail: "entry.0", juego: "entry.0", precio: "entry.0", pagina: "entry.0" },
 };
+
+/**
+ * API de Truki (cuentas, compra con Mercado Pago, «Mis juegos» y panel): ver ../truki-api.
+ * - En Vercel, con la reescritura /api → Railway: PUBLIC_API="" (mismo origen).
+ * - Si la API está en otro dominio: PUBLIC_API="https://api.truki.com.ar".
+ * Sin PUBLIC_API, la web funciona como antes (sin cuentas y comprando por Tiendanube).
+ */
+export const API: string | null = import.meta.env.PUBLIC_API ?? null;
+export const CUENTAS = API !== null;
