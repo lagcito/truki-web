@@ -31,10 +31,10 @@ import { r } from "../config";
       <div class="ajustes">
         <a class="lapiz" id="ir-panel" href={r("/panel")} hidden>Panel de socios →</a>
         <details>
-          <summary class="lapiz">Poner o cambiar mi clave</summary>
+          <summary class="lapiz" id="sum-clave">Poner o cambiar mi clave</summary>
           <form id="f-clave">
             <label for="nueva">Clave nueva (8 caracteres o más)</label>
-            <input id="nueva" type="password" autocomplete="new-password" minlength="8" required />
+            <input id="nueva" type="password" autocomplete="new-password" minlength="8" maxlength="200" required />
             <button class="llevar" type="submit">Guardar</button>
             <p class="estado" aria-live="polite"></p>
           </form>
@@ -79,10 +79,10 @@ import { r } from "../config";
   import { API, r } from "../config";
 
   interface Yo {
-    usuario: { email: string; nombre: string | null; rol: string };
+    usuario: { email: string; nombre: string | null; rol: string; tieneClave: boolean };
     juegos: { id: string; nombre: string; como: string; archivos: { id: number; nombre: string }[] }[];
     fichas: number;
-    pedidos: { id: number; total: number; estado: string; creado: string }[];
+    pedidos: { total: number; estado: string; creado: string }[];
   }
   const ESTADOS: Record<string, string> = { pagado: "pagado", pendiente: "esperando el pago", rechazado: "no se pagó", reintegrado: "reintegrado" };
   const el = (tag: string, props: Record<string, string> = {}, ...hijos: (Node | string)[]) => {
@@ -102,6 +102,7 @@ import { r } from "../config";
     document.getElementById("saludo")!.textContent = `Hola${yo.usuario.nombre ? ", " + yo.usuario.nombre : ""}`;
     document.getElementById("fichas")!.textContent = String(yo.fichas);
     document.getElementById("ir-panel")!.hidden = yo.usuario.rol !== "socio";
+    if (!yo.usuario.tieneClave) document.getElementById("sum-clave")!.textContent = "Poné una clave para entrar sin esperar el mail";
     const lista = document.getElementById("juegos")!;
     document.getElementById("sin-juegos")!.hidden = yo.juegos.length > 0;
     for (const j of yo.juegos) {
@@ -130,7 +131,7 @@ import { r } from "../config";
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const est = f.querySelector(".estado")!;
-    try { await api("/api/cuenta/clave", { datos: { clave: (document.getElementById("nueva") as HTMLInputElement).value } }); est.textContent = "Listo, clave guardada."; }
+    try { await api("/api/cuenta/clave", { datos: { clave: (document.getElementById("nueva") as HTMLInputElement).value } }); est.textContent = "Listo, clave guardada. Cerramos tus otras sesiones por seguridad."; }
     catch (err) { est.textContent = (err as Error).message; }
   });
 </script>
