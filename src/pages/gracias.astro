@@ -38,7 +38,7 @@ import { r } from "../config";
     const mirar = async () => {
       const { estado } = await api<{ estado: string }>(`/api/pedido/${encodeURIComponent(pedido)}`).catch(() => ({ estado: "?" }));
       if (estado === "pagado") {
-        fin("¡Listo! Ya tenés tus juegos", "Entrá a Mis juegos para descargar los PDF. ¿Sale una partidita?");
+        fin("¡Listo! Ya tenés tus juegos", "Comprás, descargás y truki, a jugar: entrá a Mis juegos y bajá tu edición para imprimir.");
         if ("fbq" in window) (window as any).fbq("track", "Purchase", { currency: "ARS" });
       } else if (estado === "rechazado") fin("El pago no se completó", "No se te cobró nada. Podés volver a intentarlo.", false);
       else if (++vueltas < 20) setTimeout(mirar, 3000);
