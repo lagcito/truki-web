@@ -14,7 +14,7 @@ pedido, crear la cuenta y alimentar el panel. Son una sola pieza, no dos.
 
 ## Arquitectura elegida (2026-11-30)
 
-La misma que Gateasy: la web en **Vercel**, la API en **Railway** (`../truki-api`) con su Postgres y un volumen para los PDF, y los mails con **Resend**. Gonzalo pidió usar esa infraestructura en lugar de Supabase. Se hizo en `truki-api` y en las páginas `/entrar`, `/cuenta`, `/panel` y `/gracias`. Entran con clave o con link por mail.
+Actualizada el 2026-11-30: la web en **Cloudflare Pages** (con Cloudflare delante del dominio), la API en **Railway** (`../truki-api`) con su Postgres y un volumen para los PDF, y los mails con **Resend**. Gonzalo pidió usar esa infraestructura en lugar de Supabase. Se hizo en `truki-api` y en las páginas `/entrar`, `/cuenta`, `/panel` y `/gracias`. Entran con clave o con link por mail.
 
 ## Arquitectura propuesta al principio (descartada: Supabase)
 
