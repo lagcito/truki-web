@@ -27,6 +27,8 @@ PRODUCTOS = (WEB / "src" / "data" / "productos.ts").read_text()
 JUEGOS = {m[0]: {"nombre": m[1], "forma": m[2]} for m in
           re.findall(r'id: "([^"]+)", nombre: "([^"]+)",[^\n]*?forma: "([^"]+)"', PRODUCTOS)}
 
+# Productos con foto propia (no son una caja): se usa esa imagen tal cual.
+PROPIAS = {"fogon-expansion": WEB.parent / "truki-forge/games/fogon/beta/sobre/sobre_producto.png"}  # el sobre, estilo booster
 ANCHO = 520          # ancho del frente en la escena (px CSS); se captura a 3x
 PROPORCION = 210 / 148
 
@@ -91,6 +93,13 @@ def main():
         nav = pw.chromium.launch(args=["--allow-file-access-from-files"])
         pagina = nav.new_page(device_scale_factor=3, viewport={"width": 1100, "height": 1200})
         for id_, j in JUEGOS.items():
+            if id_ in PROPIAS:
+                im = Image.open(PROPIAS[id_])
+                im = im.crop(im.getbbox())
+                for ancho, sufijo in ((600, ""), (1200, "@2x")):
+                    im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS).save(SALIDA / f"{id_}{sufijo}.webp", "WEBP", quality=90)
+                print(id_, "(foto propia)", im.size)
+                continue
             html = Path(tmp) / f"{id_}.html"
             html.write_text(escena(id_, j), encoding="utf-8")
             pagina.goto(html.as_uri())
