@@ -36,8 +36,8 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
         </div>
         <p class="como">Te llega al mail apenas se acredita el pago. Lo imprimís las veces que quieras.</p>
         <div class="caja-aviso">
-          <p><strong>¿Lo preferís impreso, en caja?</strong> Todavía no lo hacemos. Anotate y, si somos suficientes, lo imprimimos.</p>
-          <button class="boton-caja" type="button" data-lista-espera={j.id} data-origen="pagina-juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z M3 8v8l9 4 9-4V8 M12 12v8"/></svg>Quiero la caja</button>
+          <p><strong>Edición en caja:</strong> estamos preparando la versión impresa. Anotate y te avisamos primero.</p>
+          <button class="boton-caja" type="button" data-lista-espera={j.id} data-origen="pagina-juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z M3 8v8l9 4 9-4V8 M12 12v8"/></svg>Avisame cuando salga</button>
         </div>
         <div class="cuerpo">{j.descripcion.map((p) => <p>{p}</p>)}</div>
         <dl class="datos">

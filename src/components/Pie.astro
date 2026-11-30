@@ -8,7 +8,8 @@ const anio = new Date().getFullYear();
   <div class="envoltura arriba">
     <div class="marca">
       <a href={r("/")} aria-label="Truki, ir al inicio"><Logo /></a>
-      <p>Juegos de cartas y de mesa hechos en Buenos Aires, para imprimir en casa.</p>
+      <p class="eslogan">¿Sale una partidita?</p>
+      <p>Juegos de mesa y de cartas para imprimir en casa.</p>
     </div>
     <nav aria-label="Juegos">
       <h2>Juegos</h2>
@@ -42,6 +43,8 @@ const anio = new Date().getFullYear();
   @media (max-width: 760px) { .arriba { grid-template-columns: 1fr 1fr; } .marca { grid-column: 1 / -1; } }
   .marca :global(svg) { height: 40px; width: auto; }
   .marca p { margin-top: 14px; max-width: 32ch; }
+  .marca .eslogan { margin-top: 16px; font-family: var(--f-titulo); font-weight: 700; font-size: 22px; color: var(--tinta); font-variation-settings: "SOFT" 100, "opsz" 72; }
+  .marca .eslogan + p { margin-top: 4px; }
   h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta); margin-bottom: 12px; font-variation-settings: "opsz" 14; letter-spacing: .08em; }
   h2.otro { margin-top: 24px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

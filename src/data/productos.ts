@@ -49,7 +49,7 @@ export const JUEGOS: Juego[] = [
       "Son 54 palabras en seis mazos: tango y arrabal, plata y laburo, calle y cana, cuerpo y pilcha, del interior y de la abuela. Con fileteado porteño.",
     ],
     trae: "17 hojas A4: cartas, dorsos y reglamento.",
-    jugadores: "4 a 10", duracion: "30 min", edad: "+12", precio: 4900, varianteTN: null,
+    jugadores: "4 a 10", duracion: "30 a 45 min", edad: "+12", precio: 4900, varianteTN: null,
   },
   {
     id: "pulseada", nombre: "Pulseada de Precios", gondola: "rapidos", forma: "mazo", minijuego: "pulseada",

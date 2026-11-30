@@ -22,12 +22,12 @@ const FILTROS = [
   { id: "probar", t: "Se prueban online" },
 ];
 ---
-<Base titulo="Juegos de mesa argentinos para imprimir en casa | Truki" descripcion="Juegos de cartas y de mesa argentinos en PDF: comprás, imprimís y esta noche se juega. Lunfardo, inflación, el tío Tito y más. Probalos gratis antes de comprar." jsonld={[organizacion, sitio]}>
+<Base titulo="Truki · Juegos de mesa y de cartas para imprimir en casa" descripcion="Juegos de mesa y de cartas argentinos en PDF para imprimir en casa: Lunfardo, Pulseada de Precios, Sabotaje y más. Comprás, te llega al mail y esta noche se juega. Probá uno gratis." jsonld={[organizacion, sitio]}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="aviso-combo" href={r(`/combos/${destacado.id}`)}><span>Combo</span>{destacado.nombre}: 4 juegos por {plata(destacado.precio)} →</a>
-      <h1>Juegos de acá para imprimir en casa.</h1>
-      <p>Diez juegos de cartas y de mesa en PDF, hechos en Buenos Aires. Comprás, te llega al mail, lo imprimís y esta noche se juega.</p>
+      <h1>Juegos de mesa para imprimir en casa.</h1>
+      <p><strong>Imprimilo hoy, jugalo esta noche.</strong> Diez juegos de cartas y de mesa en PDF: comprás, te llega al mail y lo imprimís en cualquier impresora.</p>
       <div class="ctas">
         <a class="llevar grande" href="#juegos">Ver los juegos</a>
         <a class="lapiz" href="#probar">Probá uno gratis</a>
@@ -40,7 +40,7 @@ const FILTROS = [
 
   <section class="seccion envoltura" id="juegos">
     <div class="cabeza-seccion">
-      <Rotulo ceja="10 juegos" titulo="Los juegos" bajada="Cada uno es un PDF listo para imprimir en A4. Pasá el mouse por las cartas." />
+      <Rotulo ceja="10 juegos" titulo="Juegos de cartas y de mesa en PDF" bajada="Cada uno es un PDF listo para imprimir en A4. Pasá el mouse por las cartas." />
       <div class="filtros" role="group" aria-label="Filtrar juegos">
         {FILTROS.map((f, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-filtro={f.id}>{f.t}</button>)}
       </div>
@@ -58,7 +58,7 @@ const FILTROS = [
   </section>
 
   <section class="seccion envoltura" id="combos">
-    <Rotulo ceja="Más barato que suelto" titulo="Combos" bajada="Juegos armados por ocasión." />
+    <Rotulo ceja="Más barato que suelto" titulo="Combos de juegos para regalar" bajada="Juegos armados por ocasión: las fiestas, el grupo grande o para jugar solo." />
     <Combos combos={COMBOS} />
   </section>
 
@@ -69,10 +69,10 @@ const FILTROS = [
         <div class="base"><Logo simbolo class="sello-caja" /></div>
       </div>
       <div class="caja-texto">
-        <span class="ceja">Lista de espera</span>
-        <h2>¿Lo querés impreso, en caja?</h2>
-        <p>Por ahora vendemos el PDF. Si se anota suficiente gente, imprimimos los juegos en cartulina, con caja, y los mandamos a todo el país. Anotate y decinos cuál querés y cuánto pagarías: con eso decidimos qué imprimir primero.</p>
-        <button class="llevar grande" type="button" data-lista-espera="fiestas-en-familia" data-origen="portada">Anotarme en la lista</button>
+        <span class="ceja">Próximamente</span>
+        <h2>La edición en caja</h2>
+        <p>Estamos preparando la edición impresa de los juegos: cartas en cartulina, con caja, y envío a todo el país. Dejanos tu mail y te avisamos primero, con precio de lanzamiento.</p>
+        <button class="llevar grande" type="button" data-lista-espera="fiestas-en-familia" data-origen="portada">Avisame cuando salga</button>
       </div>
     </div>
   </section>

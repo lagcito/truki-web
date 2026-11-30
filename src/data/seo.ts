@@ -10,9 +10,12 @@ export const organizacion = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Truki",
+  alternateName: ["Truki Juegos", "Truqui"],
+  slogan: "¿Sale una partidita?",
   url: abs("/"),
-  logo: abs("/favicon.svg"),
-  description: "Juegos de cartas y de mesa hechos en Buenos Aires, para imprimir en casa.",
+  logo: abs("/logo.png"),
+  description: "Juegos de mesa y de cartas para imprimir en casa.",
+  // Cuando existan las cuentas: sameAs: ["https://instagram.com/trukijuegos", …]
 };
 
 export const sitio = {
