@@ -17,7 +17,7 @@ const { combos } = Astro.props;
       <article class:list={["combo", { todo }]}>
         <a class="abanico" href={r(`/combos/${c.id}`)} aria-label={`${c.nombre}: ver el combo`}>
           {cartas.map((id, i) => (
-            <img src={r(`/img/${id}.webp`)} alt="" width="440" height="600" loading="lazy" style={`--g:${(i - centro) * 7}deg; --x:${(i - centro) * 16}px; z-index:${i}`} />
+            <img src={r(`/img/tapas/${id}.webp`)} alt="" width="440" height="510" loading="lazy" style={`--g:${(i - centro) * 7}deg; --x:${(i - centro) * 16}px; z-index:${i}`} />
           ))}
         </a>
         <div class="texto">

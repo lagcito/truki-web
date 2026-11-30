@@ -1,0 +1,41 @@
+---
+// Un juego como objeto: caja (mazos), sobre grueso (Escape) o libro (Faro, Salamanca), en 3D.
+// El frente es la tapa del juego (scripts/importar_juegos.py → public/img/tapas) y el lomo
+// toma el color del borde de la tapa (src/data/tapas.json). Ocupa el ancho de su contenedor.
+import { r } from "../config";
+import colores from "../data/tapas.json";
+import { juego } from "../data/productos";
+
+interface Props { id: string; giro?: number; class?: string; carga?: "lazy" | "eager" }
+const { id, giro = -24, class: clase, carga = "lazy" } = Astro.props;
+const j = juego(id);
+const forma = j?.forma ?? "mazo";
+// Profundidad en proporción al ancho del frente.
+const prof = forma === "libro" ? 0.1 : forma === "sobres" ? 0.2 : 0.3;
+const color = (colores as Record<string, string>)[id] ?? "#17171A";
+---
+<span class={`caja forma-${forma}${clase ? ` ${clase}` : ""}`} style={`--prof:${prof}; --lomo:${color}; --giro:${giro}deg`}>
+  <span class="cuerpo">
+    <img class="cara frente" src={r(`/img/tapas/${id}@2x.webp`)} alt="" width="880" height="1020" loading={carga} decoding="async" />
+    <span class="cara lado"></span>
+    <span class="cara arriba"></span>
+  </span>
+</span>
+
+<style>
+  /* El contenedor fija el ancho; todo se mide en unidades del contenedor (cqw). */
+  .caja { --w: 100cqw; --h: calc(var(--w) * 1.16); --p: calc(var(--w) * var(--prof)); container-type: inline-size; display: block; width: 100%; perspective: 700px; }
+  .cuerpo { position: relative; display: block; width: var(--w); height: var(--h); margin: calc(var(--w) * .06) auto calc(var(--w) * .1); transform-style: preserve-3d; transform: translateX(calc(var(--p) * -.35)) rotateX(4deg) rotateY(var(--giro)); transition: transform .5s cubic-bezier(.3,1.25,.5,1); }
+  .cuerpo::after { content: ""; position: absolute; left: 4%; right: -10%; bottom: -6%; height: 10%; background: radial-gradient(closest-side, rgba(0,0,0,.28), transparent); transform: translateZ(calc(var(--p) * -.5)) rotateX(90deg); transform-origin: bottom; pointer-events: none; }
+  .cara { position: absolute; left: 0; top: 0; display: block; backface-visibility: hidden; }
+  .frente { width: var(--w); height: var(--h); object-fit: cover; transform: translateZ(calc(var(--p) / 2)); border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .lado { width: var(--p); height: var(--h); left: calc((var(--w) - var(--p)) / 2); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.18)), var(--lomo); }
+  .arriba { width: var(--w); height: var(--p); top: calc((var(--h) - var(--p)) / 2); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); background: linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.05)), var(--lomo); }
+  /* Caja con tapa: la línea donde cierra la tapa, en el frente y en el lado. */
+  .forma-mazo .lado { background: linear-gradient(transparent 0 17%, rgba(0,0,0,.35) 17% calc(17% + 1px), transparent calc(17% + 1px)), linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.18)), var(--lomo); }
+  /* Libro: el canto muestra las hojas. */
+  .forma-libro .lado { background: repeating-linear-gradient(90deg, #EFE9DC 0 2px, #DCD4C3 2px 3px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .forma-libro .arriba { background: repeating-linear-gradient(0deg, #EFE9DC 0 2px, #DCD4C3 2px 3px); }
+  :global(a:hover) > .caja .cuerpo, .caja:hover .cuerpo { transform: translateX(calc(var(--p) * -.35)) rotateX(2deg) rotateY(calc(var(--giro) * .4)) translateY(calc(var(--w) * -.03)); }
+  @media (prefers-reduced-motion: reduce) { .cuerpo { transition: none; } }
+</style>

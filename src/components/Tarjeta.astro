@@ -1,10 +1,11 @@
 ---
-// Tarjeta de producto: la carta real que se inclina en 3D con brillo, nombre, precio,
-// para quién es y el botón de compra. La carta y el nombre llevan a la página del juego.
+// Tarjeta de producto: el juego en su caja (o libro) en 3D, nombre, precio, para quién es y
+// el botón de compra. La caja y el nombre llevan a la página del juego.
 import type { Juego } from "../data/productos";
 import { plata } from "../data/productos";
 import { r } from "../config";
 import Llevar from "./Llevar.astro";
+import CajaJuego from "./CajaJuego.astro";
 
 interface Props { j: Juego }
 const { j } = Astro.props;
@@ -12,10 +13,7 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
 ---
 <article class="tarjeta" data-filtros={[j.gondola, j.minijuego ? "probar" : ""].join(" ")}>
   <a class="carta" href={r(`/juegos/${j.id}`)} aria-label={`${j.nombre}: ver el juego`}>
-    <span class="inclina" data-inclina>
-      <img src={r(`/img/${j.id}@2x.webp`)} alt="" width="880" height="1200" loading="lazy" decoding="async" />
-      <span class="brillo"></span>
-    </span>
+    <CajaJuego id={j.id} />
     {j.minijuego && <span class="sello">Se prueba online</span>}
   </a>
   <div class="fila">
@@ -32,7 +30,7 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
 
 <style>
   .tarjeta { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .carta { display: block; position: relative; perspective: 900px; margin-bottom: 8px; }
+  .carta { display: block; position: relative; margin-bottom: 4px; padding: 0 12% 0 6%; }
   .carta .sello { position: absolute; left: 12px; bottom: 12px; z-index: 2; pointer-events: none; }
   .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   h3 { font-size: 20px; line-height: 1.15; }
