@@ -7,7 +7,6 @@
 // data-lista-espera="<id del juego o combo>".
 import { LISTA_ESPERA } from "../config";
 import { COMBOS, JUEGOS } from "../data/productos";
-const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Más de $35.000"];
 ---
 <dialog class="lista" id="lista-espera" aria-labelledby="lista-titulo">
   <form id="form-lista" novalidate data-accion={LISTA_ESPERA.accion ?? ""} data-campos={JSON.stringify(LISTA_ESPERA.campos)}>
@@ -16,7 +15,7 @@ const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Má
       <span></span><span></span><span></span>
     </div>
     <h2 id="lista-titulo">La versión en caja</h2>
-    <p class="bajada">Cartas en cartulina, con caja y envío a todo el país. Te avisamos cuando salga. Tip: si ya tenés el juego, vas primero y con precio especial.</p>
+    <p class="bajada">Cartas en cartulina, con caja y envío a todo el país, hechas con la comunidad. Te avisamos cuando salga. Si ya tenés el juego, vas primero y con precio especial.</p>
 
     <label for="lista-juego">¿Cuál querés en caja?</label>
     <select id="lista-juego" name="juego">
@@ -24,14 +23,6 @@ const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Má
       <optgroup label="Combos">{COMBOS.map((c) => <option value={c.id}>{c.nombre}</option>)}</optgroup>
     </select>
 
-    <fieldset>
-      <legend>¿Cuánto pagarías por la versión impresa?</legend>
-      <div class="precios">
-        {PRECIOS.map((p, i) => (
-          <label class="opcion"><input type="radio" name="precio" value={p} required={i === 0} /><span>{p}</span></label>
-        ))}
-      </div>
-    </fieldset>
 
     <label for="lista-mail">Tu mail</label>
     <input id="lista-mail" name="mail" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required />
@@ -59,18 +50,9 @@ const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Má
   @keyframes abanico { from { transform: rotate(0); } }
   h2 { font-size: 28px; letter-spacing: -.02em; }
   .bajada { color: var(--suave); font-size: 15px; margin-bottom: 8px; }
-  label, legend { font-size: 14px; font-weight: 600; }
+  label { font-size: 14px; font-weight: 600; }
   select, input[type="email"] { min-height: 48px; border: 1px solid var(--linea); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; background: var(--blanco); color: var(--tinta); margin-bottom: 6px; }
   select:focus, input[type="email"]:focus { outline: 2px solid var(--tinta); border-color: transparent; }
-  fieldset { border: 0; padding: 0; margin: 4px 0 6px; }
-  legend { margin-bottom: 8px; padding: 0; }
-  .precios { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .opcion { position: relative; cursor: pointer; }
-  .opcion input { position: absolute; opacity: 0; }
-  .opcion span { display: block; text-align: center; padding: 10px 8px; border: 1px solid var(--linea); border-radius: 12px; font-weight: 500; font-size: 14px; transition: .15s; }
-  .opcion:hover span { border-color: var(--tinta); }
-  .opcion input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
-  .opcion input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; }
   form :global(.llevar) { justify-content: center; margin-top: 6px; }
   .estado { font-weight: 600; font-size: 15px; min-height: 1.3em; }
   .estado.ok { color: #1E7A3C; }
@@ -103,9 +85,8 @@ const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Má
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const mail = (form.elements.namedItem("mail") as HTMLInputElement).value.trim();
-    const precio = (form.querySelector('input[name="precio"]:checked') as HTMLInputElement | null)?.value;
+    const precio = "";
     estado.className = "estado error";
-    if (!precio) { estado.textContent = "Elegí cuánto pagarías: es lo que más nos sirve saber."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { estado.textContent = "A ese mail le falta algo. Revisalo y probá de nuevo."; return; }
 
     const accion = form.dataset.accion;
@@ -118,7 +99,6 @@ const PRECIOS = ["Hasta $15.000", "$15.000 a $25.000", "$25.000 a $35.000", "Má
     const datos = new URLSearchParams();
     datos.append(campos.mail, mail);
     datos.append(campos.juego, select.options[select.selectedIndex].text);
-    datos.append(campos.precio, precio);
     datos.append(campos.pagina, origen);
     const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     boton.disabled = true;
