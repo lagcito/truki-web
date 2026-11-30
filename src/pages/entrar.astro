@@ -6,6 +6,8 @@
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import { CUENTAS } from "../config";
+// Solo en local (PUBLIC_DEMO=true y la API con DEMO=true): entrar sin registrarse.
+const DEMO = import.meta.env.PUBLIC_DEMO === "true";
 ---
 <Base titulo="Entrar · Truki" descripcion="Entrá a tu cuenta de Truki para descargar tus juegos." privada>
   <section class="seccion envoltura entrar">
@@ -14,6 +16,15 @@ import { CUENTAS } from "../config";
       <h1 id="titulo">Entrá a tu cuenta</h1>
       {!CUENTAS && <p class="aviso">Las cuentas se activan en unos días. Mientras tanto, si compraste, el PDF te llega por mail.</p>}
       <p class="aviso" id="aviso-link" hidden></p>
+      {DEMO && (
+        <div class="demo">
+          <p><b>Modo demo (solo en tu compu).</b> Entrá sin registrarte:</p>
+          <div class="demo-botones">
+            <button class="llevar" type="button" data-demo="cliente">Ver como cliente</button>
+            <button class="llevar" type="button" data-demo="socio">Ver como socio (panel)</button>
+          </div>
+        </div>
+      )}
 
       <form id="f-link" class="bloque" novalidate>
         <label for="l-mail">Tu mail</label>
@@ -61,6 +72,8 @@ import { CUENTAS } from "../config";
   .separador { display: flex; align-items: center; gap: 12px; color: var(--suave); font-size: 13px; margin: 6px 0; }
   .separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
   .crear { display: flex; flex-direction: column; gap: 8px; }
+  .demo { border: 2px dashed var(--amarillo); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .demo-botones { display: flex; flex-wrap: wrap; gap: 8px; }
   .crear[hidden] { display: none; }
 </style>
 
@@ -92,6 +105,10 @@ import { CUENTAS } from "../config";
   }
   }
   canjear();
+  document.querySelectorAll<HTMLButtonElement>("[data-demo]").forEach((b) => b.addEventListener("click", async () => {
+    try { await api("/api/demo/entrar", { datos: { como: b.dataset.demo } }); location.href = r(b.dataset.demo === "socio" ? "/panel" : "/cuenta"); }
+    catch (e) { aviso.textContent = (e as Error).message + " (¿la API tiene DEMO=true?)"; aviso.hidden = false; }
+  }));
   addEventListener("hashchange", canjear); // si la página ya estaba abierta
 
   const fLink = document.getElementById("f-link") as HTMLFormElement;

@@ -13,6 +13,7 @@ const nombres = Object.fromEntries([...JUEGOS, ...COMBOS].map((p) => [p.id, { no
     <p class="bajada">Pagás con Mercado Pago (tarjeta, débito o dinero en cuenta). Te llega un mail con el link y queda guardado en tu cuenta para descargarlo cuando quieras.</p>
     <label for="compra-mail">Tu mail</label>
     <input id="compra-mail" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="vos@mail.com" />
+    <p class="chico izq" id="compra-otro" hidden>Estás comprando con esta cuenta. <button type="button" class="lapiz" id="compra-salir">¿No sos vos? Salir</button></p>
     <button class="llevar grande" type="submit" id="compra-ir">Ir a pagar</button>
     <p class="estado" id="compra-estado" aria-live="polite"></p>
     <p class="chico">El pago lo procesa Mercado Pago. No guardamos datos de tarjetas.</p>
@@ -35,6 +36,7 @@ const nombres = Object.fromEntries([...JUEGOS, ...COMBOS].map((p) => [p.id, { no
   form :global(.llevar) { justify-content: center; margin-top: 6px; }
   .estado { font-weight: 600; font-size: 15px; min-height: 1.3em; color: var(--rojo); }
   .chico { font-size: 12px; color: var(--suave); text-align: center; }
+  .chico.izq { text-align: left; font-size: 13px; margin-top: -4px; }
 </style>
 
 <script>
@@ -73,9 +75,15 @@ const nombres = Object.fromEntries([...JUEGOS, ...COMBOS].map((p) => [p.id, { no
       const yo = await api<{ usuario: { email: string } }>("/api/yo");
       mail.value = yo.usuario.email;
       mail.readOnly = true;
-    } catch { mail.readOnly = false; }
+      document.getElementById("compra-otro")!.hidden = false;
+    } catch { mail.readOnly = false; document.getElementById("compra-otro")!.hidden = true; }
     dialogo.showModal();
     if (!mail.value) mail.focus();
+  });
+  // A-4: si alguien te hizo entrar a SU cuenta con un link, acá lo ves y salís antes de pagar.
+  document.getElementById("compra-salir")!.addEventListener("click", async () => {
+    await api("/api/cuenta/salir", { datos: {} }).catch(() => {});
+    mail.value = ""; mail.readOnly = false; document.getElementById("compra-otro")!.hidden = true; mail.focus();
   });
   dialogo.addEventListener("click", (e) => { if (e.target === dialogo || (e.target as HTMLElement).closest("[data-cerrar]")) dialogo.close(); });
   form.addEventListener("submit", (e) => {
