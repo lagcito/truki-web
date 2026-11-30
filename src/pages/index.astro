@@ -69,10 +69,13 @@ const FILTROS = [
         <div class="base"><Logo simbolo class="sello-caja" /></div>
       </div>
       <div class="caja-texto">
-        <span class="ceja">Próximamente</span>
-        <h2>La edición en caja</h2>
-        <p>Estamos preparando la edición impresa de los juegos: cartas en cartulina, con caja, y envío a todo el país. Dejanos tu mail y te avisamos primero, con precio de lanzamiento.</p>
-        <button class="llevar grande" type="button" data-lista-espera="fiestas-en-familia" data-origen="portada">Avisame cuando salga</button>
+        <span class="ceja">La edición en caja</span>
+        <h2>La caja la armamos con ustedes</h2>
+        <p>Fogón trae cartas en blanco para que escribas las tuyas. Muy pronto vas a poder mandarlas, y las mejores van a la edición impresa, con tu nombre. Y los que ya juegan van primero cuando salga la caja, con precio especial.</p>
+        <div class="caja-acciones">
+          <a class="llevar grande" href="#juegos">Elegí tu juego</a>
+          <button class="lapiz" type="button" data-lista-espera="fogon" data-origen="portada">Avisame cuando salga la caja</button>
+        </div>
       </div>
     </div>
   </section>
@@ -106,6 +109,7 @@ const FILTROS = [
   @media (max-width: 1000px) { .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 700px) { .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+  .caja-acciones { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; margin-top: 6px; }
   .en-caja { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; background: var(--blanco); border-radius: 28px; padding: clamp(28px, 5vw, 56px); }
   @media (max-width: 760px) { .en-caja { grid-template-columns: 1fr; } .caja-dibujo { max-width: 220px; } }
   .caja-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
