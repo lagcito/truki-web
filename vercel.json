@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://RAILWAY-URL-PENDIENTE.up.railway.app/api/:path*" }
+  ]
+}

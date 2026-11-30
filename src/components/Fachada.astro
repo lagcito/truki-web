@@ -1,5 +1,5 @@
 ---
-import { r } from "../config";
+import { r, CUENTAS } from "../config";
 import Logo from "./Logo.astro";
 const enInicio = Astro.url.pathname.replace(/\/$/, "") === r("");
 const link = (ancla: string) => (enInicio ? ancla : r("/" + ancla));
@@ -13,6 +13,7 @@ const link = (ancla: string) => (enInicio ? ancla : r("/" + ancla));
       <a href={r("/bondi")} class="nuevo">Bondi del día</a>
       <a href={link("#probar")} class="secundario">Probá gratis</a>
       <a href={link("#compra")} class="secundario">Cómo comprar</a>
+      {CUENTAS && <a href={r("/cuenta")} class="cuenta">Mi cuenta</a>}
     </nav>
   </div>
 </header>
@@ -23,6 +24,7 @@ const link = (ancla: string) => (enInicio ? ancla : r("/" + ancla));
   .marca { display: block; line-height: 0; }
   .marca :global(svg) { height: 48px; width: auto; }
   nav { margin-left: auto; display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
+  nav a.cuenta { color: var(--tinta); font-weight: 600; }
   nav a { white-space: nowrap; text-decoration: none; color: var(--suave); transition: color .15s; }
   nav a:hover { color: var(--tinta); }
   .nuevo { color: var(--tinta) !important; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }

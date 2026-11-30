@@ -1,0 +1,87 @@
+---
+// Compra con Mercado Pago (cuando las cuentas están activas). Al tocar un botón de compra:
+// si hay sesión, va directo; si no, pide el mail adonde mandamos los juegos. La API arma el
+// pedido con el precio del servidor y devuelve el link de pago de Mercado Pago.
+import { JUEGOS, COMBOS, plata } from "../data/productos";
+const nombres = Object.fromEntries([...JUEGOS, ...COMBOS].map((p) => [p.id, { nombre: p.nombre, precio: plata(p.precio) }]));
+---
+<dialog class="compra" id="compra" aria-labelledby="compra-titulo">
+  <form id="form-compra" novalidate data-nombres={JSON.stringify(nombres)}>
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <p class="ceja">Comprar</p>
+    <h2 id="compra-titulo"><span id="compra-nombre"></span> <span class="precio" id="compra-precio"></span></h2>
+    <p class="bajada">Pagás con Mercado Pago (tarjeta, débito o dinero en cuenta). Te llega un mail con el link y queda guardado en tu cuenta para descargarlo cuando quieras.</p>
+    <label for="compra-mail">Tu mail</label>
+    <input id="compra-mail" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="vos@mail.com" />
+    <button class="llevar grande" type="submit" id="compra-ir">Ir a pagar</button>
+    <p class="estado" id="compra-estado" aria-live="polite"></p>
+    <p class="chico">El pago lo procesa Mercado Pago. No guardamos datos de tarjetas.</p>
+  </form>
+</dialog>
+
+<style>
+  .compra { border: 0; padding: 0; border-radius: 24px; width: min(440px, calc(100% - 32px)); background: var(--blanco); color: var(--tinta); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); }
+  .compra::backdrop { background: rgba(23,23,26,.45); backdrop-filter: blur(3px); }
+  form { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 22px; position: relative; }
+  .cerrar { position: absolute; right: 14px; top: 12px; width: 36px; height: 36px; border-radius: 50%; font-size: 24px; line-height: 1; color: var(--suave); }
+  .cerrar:hover { background: var(--fondo); color: var(--tinta); }
+  .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  h2 { font-size: 26px; letter-spacing: -.02em; }
+  .precio { color: var(--suave); font-weight: 600; }
+  .bajada { color: var(--suave); font-size: 15px; margin-bottom: 6px; }
+  label { font-size: 14px; font-weight: 600; }
+  input { min-height: 48px; border: 1px solid var(--linea); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; }
+  input:focus { outline: 2px solid var(--tinta); border-color: transparent; }
+  form :global(.llevar) { justify-content: center; margin-top: 6px; }
+  .estado { font-weight: 600; font-size: 15px; min-height: 1.3em; color: var(--rojo); }
+  .chico { font-size: 12px; color: var(--suave); text-align: center; }
+</style>
+
+<script>
+  import { api, origenVisita } from "../lib/api";
+  const dialogo = document.getElementById("compra") as HTMLDialogElement;
+  const form = document.getElementById("form-compra") as HTMLFormElement;
+  const mail = document.getElementById("compra-mail") as HTMLInputElement;
+  const estado = document.getElementById("compra-estado")!;
+  const ir = document.getElementById("compra-ir") as HTMLButtonElement;
+  const nombres = JSON.parse(form.dataset.nombres || "{}");
+  let producto = "";
+  origenVisita();
+
+  async function pagar(email?: string) {
+    estado.textContent = "";
+    ir.disabled = true; ir.textContent = "Abriendo Mercado Pago…";
+    try {
+      const { url } = await api<{ url: string }>("/api/compra", { datos: { productos: [producto], email, origen: origenVisita() } });
+      if ("fbq" in window) (window as any).fbq("track", "InitiateCheckout", { content_ids: [producto], currency: "ARS" });
+      location.href = url;
+    } catch (e) {
+      estado.textContent = (e as Error).message;
+      ir.disabled = false; ir.textContent = "Ir a pagar";
+    }
+  }
+
+  document.addEventListener("click", async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-comprar]");
+    if (!b) return;
+    e.preventDefault();
+    producto = b.dataset.comprar!;
+    document.getElementById("compra-nombre")!.textContent = nombres[producto]?.nombre ?? "";
+    document.getElementById("compra-precio")!.textContent = nombres[producto]?.precio ?? "";
+    estado.textContent = ""; ir.disabled = false; ir.textContent = "Ir a pagar";
+    try {
+      const yo = await api<{ usuario: { email: string } }>("/api/yo");
+      mail.value = yo.usuario.email;
+      mail.readOnly = true;
+    } catch { mail.readOnly = false; }
+    dialogo.showModal();
+    if (!mail.value) mail.focus();
+  });
+  dialogo.addEventListener("click", (e) => { if (e.target === dialogo || (e.target as HTMLElement).closest("[data-cerrar]")) dialogo.close(); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const m = mail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { estado.textContent = "A ese mail le falta algo. Revisalo y probá de nuevo."; return; }
+    pagar(m);
+  });
+</script>

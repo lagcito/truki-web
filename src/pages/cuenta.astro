@@ -1,0 +1,136 @@
+---
+// «Mi cuenta»: los juegos que tenés con sus PDF para descargar, tus fichas y tus compras.
+// Todo se carga desde la API con la sesión; sin sesión, manda a /entrar.
+import Base from "../layouts/Base.astro";
+import { r } from "../config";
+---
+<Base titulo="Mi cuenta · Truki" descripcion="Tus juegos de Truki para descargar." privada>
+  <section class="seccion envoltura cuenta" id="cuenta" aria-busy="true">
+    <p class="cargando" id="cargando">Cargando tu cuenta…</p>
+
+    <div id="contenido" hidden>
+      <div class="cabeza">
+        <div>
+          <span class="ceja">Mi cuenta</span>
+          <h1 id="saludo">Hola</h1>
+        </div>
+        <div class="fichas" title="Fichas: las sumás con cada compra">
+          <span class="ficha" aria-hidden="true"></span>
+          <span><b id="fichas">0</b> fichas</span>
+        </div>
+      </div>
+      <p class="pronto">Con cada compra sumás fichas. Muy pronto las vas a poder canjear por juegos, cartas extra y contenido especial.</p>
+
+      <h2>Mis juegos</h2>
+      <p class="vacio" id="sin-juegos" hidden>Todavía no tenés juegos. <a href={r("/#juegos")}>Mirá el estante</a> o <a href={r("/#probar")}>probá uno gratis</a>.</p>
+      <ul class="juegos" id="juegos"></ul>
+
+      <h2 id="t-pedidos" hidden>Mis compras</h2>
+      <ul class="pedidos" id="pedidos"></ul>
+
+      <div class="ajustes">
+        <a class="lapiz" id="ir-panel" href={r("/panel")} hidden>Panel de socios →</a>
+        <details>
+          <summary class="lapiz">Poner o cambiar mi clave</summary>
+          <form id="f-clave">
+            <label for="nueva">Clave nueva (8 caracteres o más)</label>
+            <input id="nueva" type="password" autocomplete="new-password" minlength="8" required />
+            <button class="llevar" type="submit">Guardar</button>
+            <p class="estado" aria-live="polite"></p>
+          </form>
+        </details>
+        <button class="lapiz" type="button" id="salir">Salir</button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cargando { color: var(--suave); }
+  .cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .ceja { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -.025em; }
+  h2 { font-size: 28px; margin: 44px 0 18px; letter-spacing: -.02em; }
+  .fichas { display: inline-flex; align-items: center; gap: 10px; background: var(--blanco); border-radius: 999px; padding: 8px 18px 8px 8px; font-size: 17px; }
+  .ficha { width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); box-shadow: inset 0 0 0 4px #E0A800, inset 0 0 0 8px var(--amarillo), inset 0 0 0 9px #E0A800; }
+  .pronto { color: var(--suave); margin-top: 12px; max-width: 60ch; }
+  .juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+  .juegos :global(li) { background: var(--blanco); border-radius: 20px; padding: 18px; display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; }
+  .juegos :global(img) { width: 96px; height: auto; }
+  .juegos :global(h3) { font-size: 20px; margin-bottom: 4px; }
+  .juegos :global(.como) { font-size: 13px; color: var(--suave); margin-bottom: 10px; }
+  .juegos :global(.archivos) { display: flex; flex-direction: column; gap: 6px; }
+  .juegos :global(.archivos a) { font-size: 14px; font-weight: 600; text-underline-offset: 4px; text-decoration-color: rgba(23,23,26,.3); }
+  .juegos :global(.archivos a::before) { content: "↓ "; }
+  .vacio { color: var(--suave); }
+  .pedidos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .pedidos :global(li) { display: flex; gap: 14px; color: var(--suave); }
+  .pedidos :global(b) { color: var(--tinta); }
+  .ajustes { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  summary { cursor: pointer; list-style: none; }
+  details form { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-width: 340px; }
+  label { font-size: 14px; font-weight: 600; }
+  input { min-height: 46px; border: 1px solid var(--linea); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; }
+  .estado { font-weight: 600; font-size: 14px; min-height: 1.2em; }
+</style>
+
+<script>
+  import { api, ErrorApi, plata } from "../lib/api";
+  import { API, r } from "../config";
+
+  interface Yo {
+    usuario: { email: string; nombre: string | null; rol: string };
+    juegos: { id: string; nombre: string; como: string; archivos: { id: number; nombre: string }[] }[];
+    fichas: number;
+    pedidos: { id: number; total: number; estado: string; creado: string }[];
+  }
+  const ESTADOS: Record<string, string> = { pagado: "pagado", pendiente: "esperando el pago", rechazado: "no se pagó", reintegrado: "reintegrado" };
+  const el = (tag: string, props: Record<string, string> = {}, ...hijos: (Node | string)[]) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) n.setAttribute(k, v);
+    n.append(...hijos);
+    return n;
+  };
+
+  async function cargar() {
+    let yo: Yo;
+    try { yo = await api<Yo>("/api/yo"); }
+    catch (e) {
+      if ((e as ErrorApi).status === 401 || (e as ErrorApi).status === 0) { location.href = r("/entrar"); return; }
+      document.getElementById("cargando")!.textContent = (e as Error).message; return;
+    }
+    document.getElementById("saludo")!.textContent = `Hola${yo.usuario.nombre ? ", " + yo.usuario.nombre : ""}`;
+    document.getElementById("fichas")!.textContent = String(yo.fichas);
+    document.getElementById("ir-panel")!.hidden = yo.usuario.rol !== "socio";
+    const lista = document.getElementById("juegos")!;
+    document.getElementById("sin-juegos")!.hidden = yo.juegos.length > 0;
+    for (const j of yo.juegos) {
+      const archivos = el("div", { class: "archivos" }, ...j.archivos.map((a) => el("a", { href: `${API}/api/archivos/${a.id}` }, a.nombre)));
+      if (!j.archivos.length) archivos.append(el("span", { class: "como" }, "Estamos subiendo los archivos: en un rato están."));
+      lista.append(el("li", {},
+        el("img", { src: r(`/img/cajas/${j.id}.webp`), alt: "", width: "96", loading: "lazy" }),
+        el("div", {}, el("h3", {}, j.nombre), el("p", { class: "como" }, j.como === "regalo" ? "Regalo" : j.como === "canje" ? "Canjeado con fichas" : "Comprado"), archivos)));
+    }
+    const pedidos = document.getElementById("pedidos")!;
+    document.getElementById("t-pedidos")!.hidden = !yo.pedidos.length;
+    for (const p of yo.pedidos) {
+      pedidos.append(el("li", {}, el("span", {}, new Date(p.creado).toLocaleDateString("es-AR")), el("b", {}, plata(p.total)), el("span", {}, ESTADOS[p.estado] ?? p.estado)));
+    }
+    document.getElementById("cargando")!.hidden = true;
+    document.getElementById("contenido")!.hidden = false;
+    document.getElementById("cuenta")!.setAttribute("aria-busy", "false");
+  }
+  cargar();
+
+  document.getElementById("salir")!.addEventListener("click", async () => {
+    await api("/api/cuenta/salir", { datos: {} }).catch(() => {});
+    location.href = r("/");
+  });
+  const f = document.getElementById("f-clave") as HTMLFormElement;
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const est = f.querySelector(".estado")!;
+    try { await api("/api/cuenta/clave", { datos: { clave: (document.getElementById("nueva") as HTMLInputElement).value } }); est.textContent = "Listo, clave guardada."; }
+    catch (err) { est.textContent = (err as Error).message; }
+  });
+</script>

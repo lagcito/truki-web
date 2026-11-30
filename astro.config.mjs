@@ -7,5 +7,5 @@ export default defineConfig({
   site: "https://lagcito.github.io",
   base: process.env.BASE ?? "/truki-web",
   trailingSlash: "ignore",
-  integrations: [sitemap({ filter: (pagina) => !pagina.includes("/404") })],
+  integrations: [sitemap({ filter: (pagina) => !/\/(404|entrar|cuenta|panel|gracias)/.test(pagina) })],
 });
