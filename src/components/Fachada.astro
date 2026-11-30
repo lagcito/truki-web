@@ -13,10 +13,22 @@ const link = (ancla: string) => (enInicio ? ancla : r("/" + ancla));
       <a href={r("/bondi")} class="nuevo">Bondi del día</a>
       <a href={link("#probar")} class="secundario">Probá gratis</a>
       <a href={link("#compra")} class="secundario">Cómo comprar</a>
-      {CUENTAS && <a href={r("/cuenta")} class="cuenta">Mi cuenta</a>}
+      {CUENTAS && <a href={r("/entrar")} class="cuenta" id="enlace-cuenta" data-cuenta={r("/cuenta")}>Iniciar sesión</a>}
     </nav>
   </div>
 </header>
+
+{CUENTAS && (
+  <script>
+    // Si ya hay sesión, «Iniciar sesión» pasa a «Mi cuenta». Sin sesión (401) queda como está.
+    import { api } from "../lib/api";
+    const a = document.getElementById("enlace-cuenta") as HTMLAnchorElement | null;
+    if (a) api<{ nombre?: string | null }>("/api/yo").then(() => {
+      a.textContent = "Mi cuenta";
+      a.href = a.dataset.cuenta!;
+    }).catch(() => {});
+  </script>
+)}
 
 <style>
   .cabecera { position: sticky; top: 0; z-index: 20; background: rgba(244,244,241,.88); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); padding-top: env(safe-area-inset-top, 0px); }
@@ -24,8 +36,9 @@ const link = (ancla: string) => (enInicio ? ancla : r("/" + ancla));
   .marca { display: block; line-height: 0; }
   .marca :global(svg) { height: 48px; width: auto; }
   nav { margin-left: auto; display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
-  nav a.cuenta { color: var(--tinta); font-weight: 600; }
-  nav a { white-space: nowrap; text-decoration: none; color: var(--suave); transition: color .15s; }
+  nav a.cuenta { color: var(--tinta); font-weight: 600; text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  nav a:not(.cuenta) { text-decoration: none; }
+  nav a { white-space: nowrap; color: var(--suave); transition: color .15s; }
   nav a:hover { color: var(--tinta); }
   .nuevo { color: var(--tinta) !important; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .nuevo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amarillo); box-shadow: 0 0 0 2px rgba(255,199,44,.35); }
