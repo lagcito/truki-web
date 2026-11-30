@@ -16,7 +16,7 @@ const { c } = Astro.props as { c: Combo };
 const juegos = c.items.map(juego);
 const ahorro = precioSuelto(c) - c.precio;
 ---
-<Base titulo={`${c.nombre}: ${juegos.length} juegos para imprimir | Truki`} descripcion={`${c.descripcion} ${juegos.map((j) => j.nombre).join(", ")}. ${juegos.length} juegos en PDF por ${plata(c.precio)}.`} jsonld={producto(c, `/combos/${c.id}`, `/img/${juegos[0].id}@2x.webp`, c.descripcion)}>
+<Base titulo={`${c.nombre}: ${juegos.length} juegos para imprimir | Truki`} descripcion={`${c.descripcion} ${juegos.map((j) => j.nombre).join(", ")}. ${juegos.length} juegos en PDF por ${plata(c.precio)}.`} jsonld={producto(c, `/combos/${c.id}`, `/img/cajas/${juegos[0].id}@2x.webp`, c.descripcion)}>
   <section class="hero envoltura">
     <div class="texto">
       <a class="lapiz volver" href={r("/#combos")}>← Todos los combos</a>

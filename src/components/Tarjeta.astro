@@ -18,7 +18,7 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
   </a>
   <div class="fila">
     <h3><a href={r(`/juegos/${j.id}`)}>{j.nombre}</a></h3>
-    <span class="precio">{plata(j.precio)}</span>
+    <span class="precio">{j.estado === "pronto" ? "Pronto" : j.estado === "regalo" ? "Gratis" : plata(j.precio)}</span>
   </div>
   <p class="gancho">{j.gancho}</p>
   <p class="para">{para} · {j.duracion}</p>

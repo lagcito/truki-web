@@ -118,6 +118,8 @@ TAPAS = {
     "salamanca": "salamanca/salamanca.pdf",
     "escape": "escape/escape_imprimible.pdf",
     "fogon": "fogon/assets-fuente/Archivos finales/Caja/Caja V3 normal.pdf",  # la versión clara
+    "chusma": "chusma/portada/portada_caso1.png",       # ya viene en proporción A5 (render.py)
+    "fogon-expansion": None,                            # sale de la tapa de Fogón con una banda
 }
 LIBROS = {"faro", "salamanca"}
 SELLOS = WEB.parent / "marca-assets" / "logo-truki" / "png"
@@ -130,6 +132,8 @@ def tapas():
     colores = {}
     with tempfile.TemporaryDirectory() as tmp:
         for k, src in TAPAS.items():
+            if src is None:
+                continue
             src = GAMES / src
             if src.suffix == ".pdf":
                 base = Path(tmp) / k
@@ -137,7 +141,9 @@ def tapas():
                                 "-singlefile", str(src), str(base)], check=True)
                 src = base.with_suffix(".png")
             im = Image.open(src).convert("RGB")
-            if k == "fogon":
+            if k == "chusma":
+                pass
+            elif k == "fogon":
                 im = tapa_fogon(im)
             elif k == "escape":
                 im = tapa_escape(im)
@@ -148,6 +154,12 @@ def tapas():
             for ancho, sufijo in ((440, ""), (880, "@2x")):
                 copia = im.resize((ancho, round(ancho * TAPA_PROPORCION)), Image.LANCZOS)
                 copia.save(dest / f"{k}{sufijo}.webp", "WEBP", quality=86)
+        # Sobre de expansión de Fogón: la tapa de Fogón con una banda «+100 preguntas».
+        base = Image.open(dest / "fogon@2x.webp").convert("RGB")
+        im = tapa_expansion(base)
+        colores["fogon-expansion"] = colores["fogon"]
+        for ancho, sufijo in ((440, ""), (880, "@2x")):
+            im.resize((ancho, round(ancho * TAPA_PROPORCION)), Image.LANCZOS).save(dest / f"fogon-expansion{sufijo}.webp", "WEBP", quality=86)
     (WEB / "src" / "data" / "tapas.json").write_text(json.dumps(colores, indent=1), encoding="utf-8")
     print("tapas:", ", ".join(sorted(colores)))
 
@@ -201,6 +213,36 @@ def tapa_fogon(im):
         t.paste(p.crop((x, 0, x + esq, esq)), (x, 0))
         t.paste(p.crop((x, h - esq, x + esq, h)), (x, alto - esq))
     return t
+
+
+def tapa_expansion(base):
+    """Fogón + sello redondo «+100 preguntas» y la palabra EXPANSIÓN debajo del título."""
+    from PIL import ImageDraw, ImageFont
+    w, h = base.size
+    ruta = WEB / "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2"
+
+    def fuente(tam):
+        fo = ImageFont.truetype(str(ruta), tam)
+        try:
+            fo.set_variation_by_axes([144, 900, 100, 0])
+        except Exception:
+            pass
+        return fo
+    naranja, crema = (232, 96, 60), (255, 249, 234)
+    lienzo = base.copy()
+    d = ImageDraw.Draw(lienzo)
+    # sello
+    r = int(w * 0.17)
+    cx, cy = int(w * 0.76), int(h * 0.23)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=naranja)
+    d.ellipse([cx - r + 10, cy - r + 10, cx + r - 10, cy + r - 10], outline=crema, width=4)
+    d.text((cx, cy - r * 0.12), "+100", font=fuente(int(r * 0.62)), fill=crema, anchor="mm")
+    d.text((cx, cy + r * 0.42), "preguntas", font=fuente(int(r * 0.24)), fill=crema, anchor="mm")
+    # banda abajo
+    by = int(h * 0.855)
+    d.rectangle([int(w * 0.12), by, int(w * 0.88), by + int(h * 0.06)], fill=naranja)
+    d.text((w // 2, by + int(h * 0.03)), "SOBRE DE EXPANSIÓN", font=fuente(int(h * 0.034)), fill=crema, anchor="mm")
+    return lienzo
 
 
 def tapa_escape(im):

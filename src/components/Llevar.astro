@@ -2,11 +2,13 @@
 // Botón de compra. Con las cuentas activas (PUBLIC_API) abre la compra con Mercado Pago
 // (Comprar.astro). Si no, lleva al carrito de Tiendanube (cart-link), y si el producto todavía
 // no está cargado en la tienda, avisa en vez de llevar a un link roto.
-import { linkCompra, plata } from "../data/productos";
-import { CUENTAS } from "../config";
+// Lo que está «pronto» (o un combo que lo trae) muestra «Avisame» en vez de comprar,
+// y lo que es «regalo» lleva al formulario del regalo.
+import { linkCompra, plata, comboPronto, type Combo } from "../data/productos";
+import { CUENTAS, r } from "../config";
 
 interface Props {
-  item: { id: string; precio: number; varianteTN: number | null };
+  item: { id: string; precio: number; varianteTN: number | null; estado?: "pronto" | "regalo"; items?: string[] };
   texto?: string;
   conPrecio?: boolean;
   grande?: boolean;
@@ -14,9 +16,21 @@ interface Props {
   claro?: boolean;
 }
 const { item, texto = "Comprar", conPrecio = false, grande = false, claro = false } = Astro.props;
-const href = CUENTAS ? null : linkCompra(item);
+const pronto = item.estado === "pronto" || (item.items ? comboPronto(item as Combo) : false);
+const regalo = item.estado === "regalo";
+const href = pronto || regalo || CUENTAS ? null : linkCompra(item);
 ---
-<a class:list={["llevar", { grande, claro }]} href={href ?? "#"} data-pendiente={href || CUENTAS ? undefined : ""} data-comprar={CUENTAS ? item.id : undefined} data-producto={item.id} data-precio={item.precio}>
-  <span class="t">{texto}</span>
-  {conPrecio && <span class="p">{plata(item.precio)}</span>}
-</a>
+{pronto ? (
+  <button class:list={["llevar", { grande, claro }]} type="button" data-lista-espera={item.id} data-modo="lanzamiento" data-origen="pronto">
+    <span class="t">Avisame cuando salga</span>
+  </button>
+) : regalo ? (
+  <a class:list={["llevar", { grande, claro }]} href={r("/#yapa")} data-producto={item.id}>
+    <span class="t">Llevátelo gratis</span>
+  </a>
+) : (
+  <a class:list={["llevar", { grande, claro }]} href={href ?? "#"} data-pendiente={href || CUENTAS ? undefined : ""} data-comprar={CUENTAS ? item.id : undefined} data-producto={item.id} data-precio={item.precio}>
+    <span class="t">{texto}</span>
+    {conPrecio && <span class="p">{plata(item.precio)}</span>}
+  </a>
+)}

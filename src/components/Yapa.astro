@@ -1,5 +1,5 @@
 ---
-// Herencia gratis a cambio del mail.
+// Faro gratis a cambio del mail (decisión del 2026-11-30; antes era Herencia).
 // PENDIENTE: conectar el formulario a un servicio de mails (Brevo, MailerLite o el de Tiendanube).
 // Mientras tanto, el formulario no manda nada y lo dice.
 import { r } from "../config";
@@ -8,8 +8,8 @@ import { r } from "../config";
   <div class="caja">
     <div class="texto">
       <span class="ceja">Gratis</span>
-      <h2>Llevate Herencia de regalo</h2>
-      <p>33 cachivaches del tío Tito que nadie quiere heredar. Se juega de 3 a 7, en 15 minutos. Dejanos tu mail y te lo mandamos completo.</p>
+      <h2>Llevate Faro de regalo</h2>
+      <p>Un diario con forma de juego para quien mantiene una luz prendida. Mirás el cielo, mirás el reloj y escribís. Dejanos tu mail y te mandamos el libro completo.</p>
       <form id="form-yapa" novalidate>
         <label class="solo-lectores" for="mail-yapa">Tu mail</label>
         <input id="mail-yapa" name="email" type="email" placeholder="Tu mail" autocomplete="email" required />
@@ -18,7 +18,7 @@ import { r } from "../config";
       </form>
     </div>
     <div class="carta" aria-hidden="true">
-      <span class="inclina" data-inclina><img src={r("/img/herencia@2x.webp")} alt="" width="880" height="1200" loading="lazy" /><span class="brillo"></span></span>
+      <img src={r("/img/cajas/faro@2x.webp")} alt="" width="600" height="786" loading="lazy" />
     </div>
   </div>
 </section>
@@ -34,7 +34,8 @@ import { r } from "../config";
   input:focus { outline: 2px solid var(--tinta); }
   form :global(.llevar) { min-height: 52px; padding: 0 24px; }
   .aviso { flex-basis: 100%; font-weight: 600; font-size: 15px; min-height: 1.3em; }
-  .carta { perspective: 900px; justify-self: center; width: min(280px, 100%); transform: rotate(6deg); }
+  .carta { justify-self: center; width: min(300px, 100%); transform: rotate(4deg); }
+  .carta img { display: block; width: 100%; height: auto; }
 </style>
 
 <script>
