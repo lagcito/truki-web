@@ -40,11 +40,8 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
           <Llevar item={j} texto="Comprar" grande />
         </div>
         <p class="como">Te llega al mail apenas se acredita el pago. Lo imprimís las veces que quieras.</p>
-        <div class="caja-aviso">
-          <p><strong>Edición en caja:</strong> estamos preparando la versión impresa. Anotate y te avisamos primero.</p>
-          <button class="boton-caja" type="button" data-lista-espera={j.id} data-origen="pagina-juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z M3 8v8l9 4 9-4V8 M12 12v8"/></svg>Avisame cuando salga</button>
-        </div>
         <div class="cuerpo">{j.descripcion.map((p) => <p>{p}</p>)}</div>
+        <p class="caja-nota">Los que ya lo juegan van primero con la edición en caja, y con precio especial. <button class="lapiz" type="button" data-lista-espera={j.id} data-origen="pagina-juego">Avisame</button></p>
         <dl class="datos">
           <div><dt>Juegan</dt><dd>{j.jugadores === "1" ? "Una persona" : j.jugadores}</dd></div>
           <div><dt>Dura</dt><dd>{j.duracion}</dd></div>
@@ -94,9 +91,8 @@ const para = j.jugadores === "1" ? "Para una persona" : `De ${j.jugadores} jugad
   .compra { display: flex; align-items: center; gap: 20px; margin-top: 8px; flex-wrap: wrap; }
   .precio { font-size: 32px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .como { font-size: 14px; color: var(--suave); }
-  .caja-aviso { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; background: var(--blanco); border-radius: 16px; padding: 16px 18px; }
-  .caja-aviso p { font-size: 14.5px; color: var(--suave); max-width: 40ch; }
-  .caja-aviso strong { color: var(--tinta); }
+  .caja-nota { font-size: 14px; color: var(--suave); }
+  .caja-nota .lapiz { font-size: 14px; }
   .cuerpo { display: flex; flex-direction: column; gap: 12px; font-size: 17px; max-width: 58ch; border-top: 1px solid var(--linea); padding-top: 22px; margin-top: 8px; }
   .datos { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 15px; max-width: 58ch; }
   .datos div { display: contents; }
