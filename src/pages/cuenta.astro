@@ -3,6 +3,7 @@
 // Todo se carga desde la API con la sesión; sin sesión, manda a /entrar.
 import Base from "../layouts/Base.astro";
 import { r } from "../config";
+import { BICHITOS } from "../data/bichitos";
 ---
 <Base titulo="Mi cuenta · Truki" descripcion="Tus juegos de Truki para descargar." privada>
   <section class="seccion envoltura cuenta" id="cuenta" aria-busy="true">
@@ -28,6 +29,20 @@ import { r } from "../config";
       <h2>Mis juegos</h2>
       <p class="vacio" id="sin-juegos" hidden>Todavía no tenés juegos. <a href={r("/#juegos")}>Mirá el estante</a> o <a href={r("/#probar")}>probá uno gratis</a>.</p>
       <ul class="juegos" id="juegos"></ul>
+
+      <h2>Mis bichitos</h2>
+      <p class="pronto">Se ganan comprando en ciertas fechas. Los que todavía no tenés aparecen apagados.</p>
+      <ul class="bichitos" id="bichitos">
+        {BICHITOS.map((b) => (
+          <li data-bichito={b.id} style={`--fondo:${b.fondo}`}>
+            <img src={r(`/img/bichitos/${b.id}.svg`)} alt="" width="120" height="120" loading="lazy" />
+            <h3>{b.nombre}</h3>
+            <p class="como">{b.como}</p>
+            <p class="nota">{b.nota}</p>
+            <span class="sello">¡Lo tenés!</span>
+          </li>
+        ))}
+      </ul>
 
       <h2 id="t-pedidos" hidden>Mis compras</h2>
       <ul class="pedidos" id="pedidos"></ul>
@@ -58,6 +73,17 @@ import { r } from "../config";
   .porotos { display: inline-flex; align-items: center; gap: 10px; background: var(--blanco); border-radius: 999px; padding: 8px 18px 8px 12px; font-size: 17px; }
   .poroto { width: 38px; height: auto; transform: rotate(-8deg); }
   .pronto { color: var(--suave); margin-top: 12px; max-width: 60ch; }
+  .bichitos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
+  .bichitos li { position: relative; background: var(--blanco); border-radius: 24px; padding: 22px 18px 20px; text-align: center; transition: transform .25s, background .25s; }
+  .bichitos img { width: 120px; height: 120px; filter: grayscale(1); opacity: .28; transition: filter .3s, opacity .3s; }
+  .bichitos h3 { font-size: 19px; margin: 6px 0 4px; }
+  .bichitos .como { font-size: 14px; color: var(--suave); margin: 0; }
+  .bichitos .nota { font-size: 12px; color: var(--suave); opacity: .8; margin: 4px 0 0; }
+  .bichitos .sello { display: none; position: absolute; top: 14px; right: 14px; background: var(--amarillo); color: var(--tinta); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 99px; transform: rotate(6deg); }
+  .bichitos li.ganado { background: var(--fondo); transform: rotate(-1.5deg); }
+  .bichitos li.ganado:nth-child(even) { transform: rotate(1.5deg); }
+  .bichitos li.ganado img { filter: none; opacity: 1; }
+  .bichitos li.ganado .sello { display: block; }
   .juegos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
   .juegos :global(li) { background: var(--blanco); border-radius: 20px; padding: 18px; display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; }
   .juegos :global(img) { width: 96px; height: auto; }
@@ -87,6 +113,7 @@ import { r } from "../config";
     juegos: { id: string; nombre: string; como: string; archivos: { id: number; nombre: string }[] }[];
     porotos: number;
     pedidos: { total: number; estado: string; creado: string }[];
+    bichitos: string[];
   }
   const ESTADOS: Record<string, string> = { pagado: "pagado", pendiente: "esperando el pago", rechazado: "no se pagó", reintegrado: "reintegrado" };
   const el = (tag: string, props: Record<string, string> = {}, ...hijos: (Node | string)[]) => {
@@ -116,6 +143,9 @@ import { r } from "../config";
       lista.append(el("li", {},
         el("img", { src: r(`/img/cajas/${j.id}.webp`), alt: "", width: "96", loading: "lazy" }),
         el("div", {}, el("h3", {}, j.nombre), el("p", { class: "como" }, j.como === "regalo" ? "Regalo" : j.como === "canje" ? "Canjeado con porotos" : "Comprado"), archivos)));
+    }
+    for (const li of document.querySelectorAll<HTMLElement>("[data-bichito]")) {
+      li.classList.toggle("ganado", yo.bichitos.includes(li.dataset.bichito!));
     }
     const pedidos = document.getElementById("pedidos")!;
     document.getElementById("t-pedidos")!.hidden = !yo.pedidos.length;
