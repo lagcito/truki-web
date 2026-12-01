@@ -47,12 +47,12 @@ Web (Astro, estática)
 
 | Tabla | Qué guarda |
 |---|---|
-| `perfiles` | Usuario: nombre, alias, rol (`cliente` o `socio`), fichas, nivel, código para invitar, origen (UTM) |
+| `perfiles` | Usuario: nombre, alias, rol (`cliente` o `socio`), porotos, nivel, código para invitar, origen (UTM) |
 | `productos` | Juegos y combos: precio, archivo, si está activo |
 | `pedidos` y `pedido_items` | Cada compra: estado, total, medio, id de Mercado Pago, origen del anuncio |
 | `biblioteca` | Qué tiene cada usuario y cómo lo consiguió (compra, regalo, canje) |
 | `descargas` | Cada descarga (para el panel y para detectar abuso) |
-| `movimientos_fichas` | Cada suma o resta de fichas, con el motivo; el saldo es la suma |
+| `porotos` | Cada suma o resta de porotos, con el motivo; el saldo es la suma |
 | `insignias` y `insignias_usuario` | Logros y quién los tiene |
 | `contenido_especial` | Expansiones, cartas extra, fondos y betas, con su requisito (nivel, insignia o compra) |
 | `cupones` y `referidos` | Descuentos e invitaciones |
@@ -65,15 +65,15 @@ Web (Astro, estática)
 - **De dónde vienen:** ventas por campaña de Meta (UTM) y **costo por venta** (gasto ÷ ventas),
   el número que decide la pauta (meta: $4.000 o menos).
 - **Usuarios:** nuevos, los que vuelven a comprar, los que descargan, y la lista de espera.
-- **Gamificación:** fichas dadas y canjeadas, insignias más comunes, invitaciones.
+- **Gamificación:** porotos dados y canjeados, insignias más comunes, invitaciones.
 - **Exportar a CSV** (para el contador: facturas del mes).
 
 ## Gamificación para clientes [propuesta para discutir]
 
 En lugar de un tablero genérico, con objetos del mundo Truki:
 
-- **Fichas** (los puntos):
-  - por compra, por ejemplo $100 = 1 ficha;
+- **Porotos** (los puntos, como los tantos del truco):
+  - por compra, por ejemplo $100 = 1 poroto;
   - por subir una foto jugando;
   - por invitar a alguien que compra;
   - por la racha del Bondi del día.
@@ -100,7 +100,7 @@ En lugar de un tablero genérico, con objetos del mundo Truki:
 
 **Enero:**
 
-4. Fichas, insignias y libreta.
+4. Porotos, insignias y libreta.
 5. Contenido especial.
 6. Invitaciones con código.
 7. Canjes.

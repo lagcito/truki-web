@@ -65,7 +65,7 @@ import { API } from "../config";
       <div class="scroll"><table id="t-pedidos"><thead><tr><th>#</th><th>Fecha</th><th>Mail</th><th>Productos</th><th>Total</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
 
       <h2>Usuarios</h2>
-      <div class="scroll"><table id="t-usuarios"><thead><tr><th>Mail</th><th>Nombre</th><th>Desde</th><th>Compras</th><th>Juegos</th><th>Fichas</th></tr></thead><tbody></tbody></table></div>
+      <div class="scroll"><table id="t-usuarios"><thead><tr><th>Mail</th><th>Nombre</th><th>Desde</th><th>Compras</th><th>Juegos</th><th>Porotos</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
   <div class="tooltip" id="tooltip" role="status" hidden></div>
@@ -202,7 +202,7 @@ import { API } from "../config";
     const tp = cuerpo("t-pedidos");
     pedidos.slice(0, 100).forEach((p) => fila(tp, [p.id, fecha(p.pagado ?? p.creado), p.email, p.productos, plata(p.total), p.estado]));
     const tu = cuerpo("t-usuarios");
-    usuarios.slice(0, 200).forEach((u) => fila(tu, [u.email, u.nombre ?? "", fecha(u.creado), u.compras, u.juegos, u.fichas]));
+    usuarios.slice(0, 200).forEach((u) => fila(tu, [u.email, u.nombre ?? "", fecha(u.creado), u.compras, u.juegos, u.porotos]));
   }
 
   cargar().then(listas);
