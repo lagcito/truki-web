@@ -110,7 +110,7 @@ TAPA_PROPORCION = 210 / 148  # alto / ancho (A5)
 TAPAS = {
     "lunfardo": "lunfardo/lunfardo_manual.pdf",
     "pulseada": "pulseada/pulseada_manual.pdf",
-    "herencia": "herencia/herencia_manual.pdf",
+    "herencia": "herencia/tapa_web.png",     # tapa propia (arte humor, 2026-12-01); ya trae título y firma
     "mudanza": "mudanza/mudanza_manual.pdf",
     "consorcio": "consorcio/consorcio_manual.pdf",
     "sabotaje": "sabotaje/sabotaje_manual.pdf",
@@ -141,7 +141,7 @@ def tapas():
                                 "-singlefile", str(src), str(base)], check=True)
                 src = base.with_suffix(".png")
             im = Image.open(src).convert("RGB")
-            if k == "chusma":
+            if k in ("chusma", "herencia"):  # ya vienen terminadas, con la firma puesta
                 pass
             elif k == "fogon":
                 im = tapa_fogon(im)
